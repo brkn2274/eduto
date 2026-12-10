@@ -124,3 +124,14 @@ eduto/
 │     └─ components/       bölümler (her birinin kendi .css dosyası var)
 └─ docs/GORSEL-PROMPTLARI.md
 ```
+
+## Render'da ücretsiz yayın (demo)
+
+Depoda `Dockerfile` ve `render.yaml` hazır.
+
+1. Projeyi GitHub'a gönderin (`git push`).
+2. [render.com](https://render.com) → GitHub ile giriş → **New → Blueprint** → bu depoyu seçin → **Apply**.
+3. Birkaç dakika sonra site `https://eduto-….onrender.com` adresinde açılır. Her `git push` siteyi kendiliğinden günceller.
+4. Yönetici anahtarı: Render → servis → **Environment** → `ADMIN_TOKEN`.
+
+**Ücretsiz planın sınırları:** 15 dakika ziyaret gelmezse site uyur ve ilk açılış yaklaşık 1 dakika sürer. Form kayıtları her yeniden başlatmada silinir. Demo için yeterlidir; gerçek yayında kalıcı depolaması olan bir sunucu kullanın.
