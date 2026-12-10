@@ -7,9 +7,10 @@ Son güncelleme: 10 Aralık 2026
 | # | Bölüm | Ne var? |
 |---|---|---|
 | 1 | **Üst menü** | Büyük altın çerçeveli logo, bölüm linkleri (Hizmetler, Yol Bulucu, Paketler, Süreç, Üniversiteler, Rehber, SSS), "Ön görüşme" düğmesi. Okudukça altta ince altın bir ilerleme çizgisi dolar. Mobilde tam ekran numaralı menü. |
-| 2 | **Giriş (hero)** | "İtalya'da okumak bir hayal değil, bir plan." başlığı, Torino fotoğrafı (kemer çerçevede), "Ücretsiz Ön Görüşme" ve "Instagram'dan yazın" düğmeleri. |
+| 2 | **Giriş (hero)** | "İtalya'da … okumak bir hayal değil, bir plan." başlığı. Başlıktaki kelime birkaç kez değişir (mimarlık, mühendislik, tıp, tasarım, ekonomi) ve "üniversite"de durur. Torino fotoğrafı (kemer çerçevede), "Ücretsiz Ön Görüşme" ve "Instagram'dan yazın" düğmeleri. Altta yavaşça kayan üniversite isimleri şeridi var; durdurma düğmesi mevcut. |
 | 3 | **Neden İtalya** | 4 madde: köklü üniversiteler, ulaşılabilir maliyet, burslar, İngilizce programlar. |
 | 4 | **Hizmetler** | 6 hizmet, her birinin altın ikonu var. Her kartta açılır **"Nasıl ilerliyoruz?"** bölümü 3 adımda süreci anlatır. Altta **"Neden Eduto?"** şeridinde 4 madde var: Torino'da yerinde destek, açık fiyat, resmi kaynaklar, taahhütsüz ilk görüşme. |
+| 4b | **Bir dosyanın yolculuğu** *(yeni)* | Hareketli örnek: Profil, Belgeler, Başvuru, Burs, Vize ve Varış kartlarının durumu "Sırada → Hazırlanıyor → Tamam" diye değişir. Yanındaki kayıt defterinde yapılan işler satır satır belirir. Bölüm ekrana gelince başlar; durdurma ve oynatma düğmesi var. "Temsili örnek" olduğu açıkça yazıyor. |
 | 5 | **Programlar** | Lisans / Yüksek Lisans sekmeleri: süre ve gereken belgeler. |
 | 6 | **Yol Bulucu** *(yeni)* | 4 soruluk mini test: seviye, alan, İngilizce, aylık bütçe. Sonuçta şunlar çıkar: bütçeye göre sıralanmış uygun üniversiteler; giriş sınavı, İngilizce, burs ve takvim notları; önerilen ilk paket. "Sonucu ön görüşmede konuşalım" düğmesi bu cevapları forma kendisi yazar. |
 | 7 | **Paketler** | Fiyat listesi: okul ve bölüm önerisi 150 €, başvuru dosyası 275 €, burs belge kontrolü 80 €, burs başvuru desteği 350 €, ev ziyareti 100 €, ön görüşme ücretsiz. Her paketin altındaki "Bu paketle başlayalım" linki formu o paket seçili olarak açar. |

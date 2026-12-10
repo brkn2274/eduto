@@ -8,6 +8,7 @@ import { Timeline } from "./components/Timeline";
 import { Cities } from "./components/Cities";
 import { Guide } from "./components/Guide";
 import { Finder } from "./components/Finder";
+import { Journey } from "./components/Journey";
 import { Universities } from "./components/Universities";
 import { Testimonials } from "./components/Testimonials";
 import { FloatWhatsApp } from "./components/FloatWhatsApp";
@@ -31,6 +32,7 @@ export default function App() {
         <Hero />
         <Reasons />
         <Services />
+        <Journey />
         <Programs />
         <Finder />
         <Pricing />

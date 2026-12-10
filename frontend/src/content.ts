@@ -13,8 +13,14 @@ export const nav = [
 
 export const hero = {
   eyebrow: "Lisans & Yüksek Lisans",
-  titleLines: ["İtalya'da okumak", "bir hayal değil,"],
+  // Line 1, then a word that changes a few times ("mimarlık okumak", "tıp okumak"…) and settles on `rotateEnd`.
+  titleStart: "İtalya'da",
+  rotate: ["mimarlık", "mühendislik", "tıp", "tasarım", "ekonomi"],
+  rotateEnd: "üniversite",
+  rotateTail: "okumak",
+  titleLines: ["bir hayal değil,"],
   titleEmphasis: "bir plan.",
+  marqueeLabel: "Başvurabileceğiniz üniversitelerden bazıları",
   lead: "Üniversite seçiminden burs başvurusuna, ön kayıttan İtalya'ya varışınıza kadar her adımda birebir yanınızdayız. İlk görüşme ücretsiz.",
   image: "hero-torino",
   imageAlt: "Gün batımında Torino ve Mole Antonelliana",
@@ -22,6 +28,25 @@ export const hero = {
     { k: "I", v: "Lisans ve yüksek lisans" },
     { k: "II", v: "Ücretsiz ön görüşme" },
     { k: "III", v: "Başvurudan varışa" },
+  ],
+};
+
+// "Bir dosyanın yolculuğu": an illustrative, animated example file (not a real student).
+export const journey = {
+  eyebrow: "Bir Dosyanın Yolculuğu",
+  eyebrowIt: "il fascicolo",
+  title: "Siz hazırlanın,",
+  titleEmphasis: "dosyanız ilerlesin.",
+  lead: "Profilden varışa bir dosya adım adım böyle ilerler. Her adımda ne yapıldığını ve sırada ne olduğunu birlikte takip ederiz.",
+  note: "Temsili bir örnektir; gerçek bir öğrenciye ait değildir.",
+  file: "Örnek dosya · Lisans · Mimarlık · Torino",
+  steps: [
+    { icon: "hizmet-profil", name: "Profil", sub: "Okul ve bölüm önerisi", month: "Eki", log: ["Profil incelendi: lise diploması, ortalama 82/100, İngilizce B2", "4 üniversite ve 6 program önerildi"] },
+    { icon: "hizmet-dosya", name: "Belgeler", sub: "Apostil ve tercüme", month: "Kas", log: ["Diploma ve transkript: apostil ve yeminli tercüme", "Belge listesi eksiksiz"] },
+    { icon: "hizmet-basvuru", name: "Başvuru", sub: "Üniversite portalları", month: "Şub", log: ["Motivasyon mektubu ve CV son okumadan geçti", "Politecnico di Torino başvurusu gönderildi"] },
+    { icon: "hizmet-burs", name: "Burs", sub: "DSU · ISEE", month: "Tem", log: ["ISEE parificato için aile belgeleri toplandı", "EDISU Piemonte burs başvurusu tamamlandı"] },
+    { icon: "hizmet-vize", name: "Vize", sub: "Ön kayıt ve randevu", month: "Ağu", log: ["Universitaly ön kaydı onaylandı", "Vize randevusu için dosya hazır"] },
+    { icon: "hizmet-varis", name: "Varış", sub: "Ev ve ilk hafta", month: "Eyl", log: ["Ev ziyareti yapıldı, kira sözleşmesi kontrol edildi", "Benvenuto a Torino."] },
   ],
 };
 

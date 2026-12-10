@@ -147,7 +147,7 @@ for (const vp of viewports) {
   const clipped = await page.evaluate(() =>
     [...document.querySelectorAll("h1, h2, h3, p, li, a, button, dt, dd, span")]
       .filter((el) => {
-        if (el.closest(".cities__track, .posts__list, .guide__tabs, .mobile-menu, .sr-only, .form__hp")) return false;
+        if (el.closest(".cities__track, .posts__list, .guide__tabs, .mobile-menu, .sr-only, .form__hp, .marquee__viewport")) return false;
         const r = el.getBoundingClientRect();
         return r.width > 0 && (r.right > window.innerWidth + 1 || r.left < -1);
       })
@@ -214,6 +214,24 @@ for (const vp of viewports) {
   const second = page.locator(".faq__list details").nth(1);
   await second.locator("summary").click();
   if (!(await second.evaluate((d) => d.open))) fail(vp.name, "faq: item did not open");
+
+  // Hero: the changing word settles on the final word; the university line can be paused
+  await page.waitForFunction(() => document.querySelector(".hero__rot-word[data-final]"), null, { timeout: 15000 }).catch(() => fail(vp.name, "hero: changing word did not settle"));
+  const marqueeBtn = page.locator(".marquee__toggle");
+  await marqueeBtn.click();
+  if ((await page.locator(".marquee__track").evaluate((el) => getComputedStyle(el).animationPlayState)) !== "paused") fail(vp.name, "marquee: pause button did not stop it");
+  await marqueeBtn.click();
+
+  // Example file: cards change status while in view, and the pause button freezes it
+  const board = page.locator(".journey__board");
+  await board.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await page.waitForTimeout(3600);
+  const done = await page.locator('.jcard[data-status="done"]').count();
+  if (done < 1) fail(vp.name, "journey: no step finished after 3.6s in view");
+  await page.locator(".jlog__play").click();
+  const frozen = await page.locator(".jlog__lines li[data-shown]").count();
+  await page.waitForTimeout(1600);
+  if ((await page.locator(".jlog__lines li[data-shown]").count()) !== frozen) fail(vp.name, "journey: pause did not stop the example");
 
   // Services: "Nasıl ilerliyoruz?" opens the steps
   const howTo = page.locator(".services__steps").first();
