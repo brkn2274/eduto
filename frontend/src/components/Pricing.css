@@ -1,0 +1,180 @@
+.pricing__titles {
+  margin-bottom: 0;
+}
+
+.pricing__grid {
+  display: grid;
+  gap: 28px;
+}
+
+/* A printed price list ("listino"): ivory card, hairlines, dotted leaders */
+.listino {
+  display: grid;
+  align-content: start;
+  gap: 0;
+  padding: clamp(24px, 3vw, 34px);
+  background: #fbf7ee;
+  background-image: var(--tex-grain);
+  background-size: 220px 220px;
+  box-shadow:
+    0 0 0 1px rgba(60, 45, 20, 0.08),
+    0 18px 36px -26px rgba(40, 30, 10, 0.45);
+}
+.listino__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ink);
+}
+.listino__head h3 {
+  font: 500 clamp(24px, 2.2vw, 28px) / 1.1 var(--serif);
+  color: var(--racing);
+}
+.listino__head p {
+  font: italic 400 16px/1 var(--serif);
+  color: var(--gold-deep);
+}
+
+.listino__item,
+.listino__free {
+  display: grid;
+  gap: 10px;
+  padding: 22px 0 24px;
+  border-bottom: 1px solid var(--line-on-light);
+}
+.listino__item:last-of-type {
+  border-bottom: 0;
+}
+
+.listino__line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-weight: 400;
+}
+.listino__name {
+  font: 500 21px/1.2 var(--serif);
+  color: var(--ink);
+}
+.listino__dots {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 1px dotted rgba(19, 35, 26, 0.4);
+  transform: translateY(-5px);
+}
+.listino__price {
+  font: 500 26px/1 var(--serif);
+  color: var(--racing);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+.listino__price--free {
+  font: italic 500 22px/1 var(--serif);
+  color: #6b4f22;
+}
+
+.listino__summary {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.listino__includes {
+  display: grid;
+  gap: 4px;
+}
+.listino__includes li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.listino__includes li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 7px;
+  height: 1px;
+  background: var(--gold-deep);
+}
+
+.listino__choose {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 12px;
+  min-height: 40px;
+  margin-top: 2px;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--racing);
+}
+.listino__choose .arrow {
+  transition: transform 0.4s var(--ease);
+}
+.listino__choose:hover .arrow {
+  transform: translateX(4px);
+}
+
+.listino__free {
+  margin-top: 8px;
+  padding: 20px;
+  border: 1px solid var(--gold);
+  background: rgba(201, 165, 92, 0.08);
+}
+.listino__cta {
+  justify-self: start;
+  margin-top: 6px;
+  white-space: normal;
+  text-align: center;
+}
+
+.pricing__note {
+  max-width: 60em;
+  margin-top: 28px;
+  font: italic 400 16px/1.5 var(--serif);
+  color: var(--ink-soft);
+}
+
+@media (min-width: 1200px) {
+  .pricing__grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+}
+@media (min-width: 700px) and (max-width: 1199px) {
+  .pricing__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .listino:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Grid and flex children may shrink below their content on narrow phones */
+.listino,
+.listino__name {
+  min-width: 0;
+}
+@media (max-width: 420px) {
+  .listino {
+    padding: 22px 18px;
+  }
+  .listino__name {
+    font-size: 19px;
+  }
+  .listino__price {
+    font-size: 23px;
+  }
+  .listino__cta {
+    justify-self: stretch;
+    justify-content: center;
+    padding-inline: 16px;
+    letter-spacing: 0.16em;
+  }
+}

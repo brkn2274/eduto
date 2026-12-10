@@ -1,0 +1,31 @@
+{
+  "name": "eduto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Eduto — İtalya'da lisans ve yüksek lisans danışmanlığı landing sayfası (React/TSX + FastAPI)",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "postinstall": "node scripts/setup-backend.mjs",
+    "setup:api": "node scripts/setup-backend.mjs",
+    "dev": "concurrently -k -n web,api -c yellow,green \"npm:dev:web\" \"npm:dev:api\"",
+    "dev:web": "npm run dev -w frontend",
+    "dev:api": "node scripts/run-backend.mjs --reload",
+    "build": "npm run build -w frontend",
+    "start": "node scripts/run-backend.mjs",
+    "preview": "npm run build && npm start",
+    "images": "node scripts/optimize-images.mjs",
+    "typecheck": "npm run typecheck -w frontend",
+    "qa": "npm run build && node scripts/qa.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "concurrently": "^10.1.0",
+    "playwright-core": "^1.65.2",
+    "sharp": "^0.35.6"
+  }
+}

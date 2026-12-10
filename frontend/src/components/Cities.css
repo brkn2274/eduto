@@ -1,0 +1,234 @@
+/* Head: title on the left, counter + arrows on the right */
+.cities__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.cities__titles {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+}
+
+.cities__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cities__counter {
+  margin-right: 14px;
+  font: 400 15px/1 var(--sans);
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.cities__counter span {
+  color: var(--racing);
+  font-weight: 500;
+}
+.cities__btn {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--line-on-light);
+  border-radius: 50%;
+  color: var(--racing);
+  transition:
+    background var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    opacity 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.cities__btn:not(:disabled):hover {
+  background: var(--racing);
+  border-color: var(--racing);
+  color: var(--ivory);
+}
+.cities__btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.cities__btn .arrow {
+  width: 18px;
+}
+.cities__btn--prev .arrow {
+  transform: scaleX(-1);
+}
+
+/* Track: native swipe with scroll-snap */
+.cities__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * 28px) / 3);
+  column-gap: 28px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.cities__track:focus-visible {
+  outline: 1px solid var(--racing);
+  outline-offset: 8px;
+}
+.cities__track::-webkit-scrollbar {
+  display: none;
+}
+
+.city {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  scroll-snap-align: start;
+}
+.city__media {
+  position: relative;
+}
+.city__image {
+  --ratio: 4 / 5;
+}
+.city__image img {
+  transition: transform 1.2s var(--ease);
+}
+.city:hover .city__image img {
+  transform: scale(1.03);
+}
+.city__index {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 9px 12px 8px;
+  background: var(--green-950);
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+.city__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.city__name {
+  font: 500 clamp(30px, 2.8vw, 36px) / 1 var(--serif);
+  color: var(--ink);
+}
+.city__region {
+  font: 500 11px/1.2 var(--sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.city__text {
+  margin-top: 8px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.city__unis {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-on-light);
+  font: italic 400 17px/1.45 var(--serif);
+  color: var(--racing);
+}
+
+.city__dsu {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+.city__dsu span {
+  margin-right: 6px;
+  font: 500 10px/1 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* Pagination: one hairline per city, visible ones in gold */
+.cities__pager {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.cities__dot {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 0;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.cities__dot-line {
+  height: 1px;
+  background: var(--line-on-light);
+  transition:
+    background var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+  transform-origin: left;
+}
+.cities__dot[data-active] .cities__dot-line {
+  height: 2px;
+  background: var(--racing);
+}
+.cities__dot-label {
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0.9;
+  transition:
+    color 0.3s,
+    opacity 0.3s;
+}
+.cities__dot[data-active] .cities__dot-label,
+.cities__dot:hover .cities__dot-label {
+  color: var(--racing);
+  opacity: 1;
+}
+
+@media (max-width: 1023px) {
+  .cities__track {
+    grid-auto-columns: calc((100% - 20px) / 2);
+    column-gap: 20px;
+  }
+}
+
+/* Mobile: one card with a peek of the next, full-bleed track */
+@media (max-width: 639px) {
+  .cities__wrap {
+    width: 100%;
+  }
+  .cities__track {
+    grid-auto-columns: 80%;
+    column-gap: 14px;
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+  .cities__pager {
+    gap: 6px;
+    padding-inline: var(--gutter);
+  }
+  .cities__dot-label {
+    display: none;
+  }
+  .cities__controls {
+    width: 100%;
+  }
+  .cities__counter {
+    margin-right: auto;
+  }
+  .cities__btn {
+    width: 46px;
+    height: 46px;
+  }
+}

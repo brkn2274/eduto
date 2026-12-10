@@ -1,0 +1,126 @@
+# Eduto: Landing Sayfası
+
+İtalya'da lisans ve yüksek lisans danışmanlığı için tek sayfalık site.
+
+- **Frontend:** React 19 + TypeScript (TSX), Vite
+- **Backend:** Python, FastAPI (form başvuruları SQLite'a kaydedilir)
+- Her şey **npm komutlarıyla** çalışır. Python sanal ortamı otomatik kurulur.
+
+## Gereksinimler
+
+- Node.js 20.12 veya üzeri
+- Python 3.10 veya üzeri
+
+## Kurulum ve çalıştırma
+
+```bash
+npm install        # frontend paketlerini kurar, backend/.venv oluşturup Python paketlerini kurar
+npm run dev        # http://localhost:5173  (site + API birlikte, değişiklikler anında yansır)
+```
+
+Canlı ortam (tek sunucu, tek port):
+
+```bash
+npm run build      # frontend'i derler (frontend/dist)
+npm start          # http://localhost:8000  (FastAPI hem siteyi hem API'yi sunar)
+```
+
+| Komut | Ne yapar |
+|---|---|
+| `npm run dev` | Vite (5173) + FastAPI (8000, otomatik yeniden yükleme) |
+| `npm run build` | Tip kontrolü + production derlemesi |
+| `npm start` | Derlenmiş siteyi ve API'yi 8000 portunda sunar |
+| `npm run preview` | `build` + `start` |
+| `npm run images` | `frontend/images-src/` içindeki görselleri WebP'ye çevirir |
+| `npm run qa` | Derler, sunucuyu açar ve sayfayı 5 ekran genişliğinde Playwright ile test eder (bkz. aşağıda) |
+| `npm run setup:api` | Python ortamını yeniden kurar |
+
+## İçeriği düzenleme
+
+Bütün metinler tek dosyada: **`frontend/src/content.ts`**. Başlıklar, hizmetler, süreç adımları, şehirler, SSS ve form metinleri buradadır; bileşenlere dokunmanız gerekmez.
+
+İletişim bilgileri: **`frontend/src/site.ts`**. Instagram hazır. WhatsApp numarası, e-posta adresi ve KVKK aydınlatma metninin adresi (`kvkkUrl`) eklerseniz sitede otomatik görünür.
+
+**Öğrenci deneyimleri:** `content.ts` içindeki `testimonials.items` listesine gerçek ve izinli bir öğrenci yorumu eklediğiniz anda görünür. Liste boşken gizlidir. Ayrıntılar ve neden yapay zekâ fotoğrafı kullanılmaması gerektiği: **[`docs/GORSEL-PROMPTLARI-2.md`](docs/GORSEL-PROMPTLARI-2.md)**.
+
+**Yol Bulucu ve Üniversiteler:** Sorular, bütçe aralıkları, üniversite kartları ve alanlara göre sınav notları `content.ts` içindeki `finder`, `universities` ve `fieldNotes` bölümlerinde. Yeni bir üniversite eklemek için listeye bir satır eklemeniz yeterli.
+
+**Ekip bölümü ("Biz kimiz"):** `content.ts` içindeki `about.people` listesine kişi eklediğiniz anda SSS'nin altında görünür. Liste boşken sayfada hiçbir şey çıkmaz. Fotoğraf isterseniz görseli `frontend/images-src/ekip-ad.png` gibi bir adla koyup `npm run images` çalıştırın ve `photo: "ekip-ad"` yazın. Fotoğraf yoksa baş harfler kemer içinde gösterilir.
+
+Paket ve fiyatlar: `content.ts` içindeki **`pricing`** bölümü. Fiyatı değiştirdiğinizde sitedeki liste, formdaki paket seçimi ve SSS cevabı birlikte güncellenir (SSS cevabındaki rakamları elle de kontrol edin).
+
+KVKK aydınlatma metni: **`frontend/public/kvkk.html`** (sitede `/kvkk`).
+
+Renkler ve tipografi: **`frontend/src/styles/tokens.css`**.
+
+## Görseller
+
+Görsel alanları ve GPT / Nano Banana promptları: **[`docs/GORSEL-PROMPTLARI.md`](docs/GORSEL-PROMPTLARI.md)**
+
+Kısaca: görseli doğru adla `frontend/images-src/` klasörüne koyun ve `npm run images` çalıştırın. Görseli olmayan alanlar zarif bir yer tutucu gösterir. Instagram bölümündeki gönderiler de aynı klasörde: `post-dogru-plan`, `post-sansa-birakma`, `post-planlayalim`. Yeni gönderi eklemek için görseli koyup `content.ts` içindeki `posts` listesine ekleyin.
+
+**İkonlar:** Hizmetler, "Neden Eduto?" ve Bilgi Rehberi'ndeki 17 ikon yerinde. GPT promptları: **[`docs/IKON-PROMPTLARI.md`](docs/IKON-PROMPTLARI.md)**. SVG dosyasını doğru adla `frontend/src/icons/` klasörüne koymanız yeterli; başka bir işlem gerekmez.
+
+## Kalite kontrolü (QA)
+
+```bash
+npm run qa
+```
+
+Siteyi derler, geçici bir sunucu açar ve Chrome ile (bilgisayarınızdaki Chrome kullanılır) 360, 390, 768, 1024 ve 1440 piksel genişlikte şunları kontrol eder: konsol hataları, kırık görseller, alternatif metinler, yatay taşma, başlık yapısı, dokunma hedefleri, şehir kaydırıcısı, rehber sayfalama, SSS, form hataları ve gönderimi, mobil menü. Ekran görüntüleri ve rapor `qa-output/` klasörüne yazılır. Çalışan bir siteyi test etmek için: `QA_URL=https://eduto.it node scripts/qa.mjs`.
+
+Yapılanlar ve sonraki adımlar: **[`docs/GELISTIRME-LISTESI.md`](docs/GELISTIRME-LISTESI.md)** (200 madde).
+
+## Form başvuruları (veritabanı)
+
+Formu dolduran her kişinin bilgileri sunucudaki tek bir dosyaya kaydedilir: `backend/data/eduto.db`. Bu bir SQLite veritabanıdır, ayrı bir program kurmanız gerekmez.
+
+**En kolay yol: yönetim sayfası.** Site açıkken tarayıcıda `/yonetim` adresine gidin (yerelde `http://localhost:8000/yonetim`, canlıda `https://eduto.it/yonetim`). `backend/.env` dosyasındaki `ADMIN_TOKEN` değerini girin. Talepleri görür, arar, seviyeye göre süzer, Excel'e (CSV) indirir ve silebilirsiniz. Bu sayfa arama motorlarına kapalıdır ve anahtar olmadan hiçbir veri göstermez.
+
+"Ön görüşme talebi" formu `POST /api/leads` adresine gider ve `backend/data/eduto.db` (SQLite) dosyasına kaydedilir. Spam'e karşı bal küpü (honeypot) alanı ve IP başına hız sınırı (10 dakikada 5 istek) vardır.
+
+Başvuruları görmek için `backend/.env.example` dosyasını `backend/.env` olarak kopyalayın ve bir `ADMIN_TOKEN` belirleyin:
+
+```bash
+# JSON
+curl -H "X-Admin-Token: <token>" http://localhost:8000/api/leads
+# Excel'de açılabilen CSV
+curl -H "X-Admin-Token: <token>" "http://localhost:8000/api/leads?format=csv" -o basvurular.csv
+```
+
+Bir kaydı silmek için (ör. KVKK silme talebi): `curl -X DELETE -H "X-Admin-Token: <token>" http://localhost:8000/api/leads/12`
+
+**Yeni başvuruda Telegram bildirimi (isteğe bağlı):** `backend/.env` içine `TELEGRAM_BOT_TOKEN` ve `TELEGRAM_CHAT_ID` yazın. Adımlar `backend/.env.example` dosyasında. Boş bırakılırsa bildirim gönderilmez, başvurular yine kaydedilir.
+
+Form ayrıca "Bizi nereden duydunuz?" bilgisini kaydeder (CSV'de `source` sütunu). Yarım kalan form ziyaretçinin tarayıcısında saklanır ve gönderilince silinir.
+
+API dokümantasyonu: `http://localhost:8000/api/docs`
+
+## Yayına almadan önce kontrol edin
+
+- **KVKK:** `/kvkk` sayfasındaki aydınlatma metni KVKK ve GDPR'ye göre hazırlandı, ancak bir hukukçuya kontrol ettirin (özellikle saklama süresi ve yurt dışı aktarım bölümleri).
+- **Bilgi Rehberi rakamları:** Vize mali yeterliliği (2026/27: 10.179,85 €/yıl), EDISU burs eşikleri, oturum izni masrafları ve son tarihler Aralık 2026'da resmî kaynaklardan kontrol edildi. Her yıl değişirler. `content.ts` içindeki `guide` bölümünde her konunun kaynak linki var; her başvuru döneminden önce güncelleyin.
+- **Görseller:** `docs/GORSEL-PROMPTLARI.md`.
+
+## Klasör yapısı
+
+```
+eduto/
+├─ package.json            npm komutları (workspace kökü)
+├─ scripts/                Python kurulumu, sunucu başlatma, görsel dönüştürme
+├─ backend/
+│  ├─ app/main.py          FastAPI uygulaması
+│  ├─ app/db.py            SQLite
+│  └─ requirements.txt
+├─ frontend/
+│  ├─ index.html           SEO ve paylaşım (OG) etiketleri
+│  ├─ public/brand/        logo, favicon, paylaşım görseli
+│  ├─ public/images/       sayfa görselleri (npm run images çıktısı)
+│  ├─ images-src/          ham görselleri buraya koyun
+│  └─ src/
+│     ├─ content.ts        ← bütün metinler
+│     ├─ site.ts           ← iletişim bilgileri
+│     ├─ styles/           tasarım değişkenleri ve temel stiller
+│     └─ components/       bölümler (her birinin kendi .css dosyası var)
+└─ docs/GORSEL-PROMPTLARI.md
+```

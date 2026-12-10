@@ -1,0 +1,18 @@
+# Render Blueprint: New → Blueprint → pick this repository.
+# Free plan: the site sleeps after 15 minutes without visitors (first visit then takes ~1 minute)
+# and the database is wiped on every restart. Fine for a demo; see README before going live.
+services:
+  - type: web
+    name: eduto
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false

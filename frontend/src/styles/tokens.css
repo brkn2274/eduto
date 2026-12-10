@@ -1,0 +1,68 @@
+/* ------------------------------------------------------------------
+   Eduto: design tokens
+   British racing green + gold (from the logo), with the Italian flag as a quiet accent
+------------------------------------------------------------------- */
+:root {
+  /* Racing green scale */
+  --green-990: #04150d;
+  --green-950: #071f14;
+  --green-900: #0a2a1b;
+  --green-850: #0d3322;
+  --green-800: #103d29;
+  --racing: #004225; /* British Racing Green */
+
+  /* Gold */
+  --gold: #c9a55c;
+  --gold-soft: #e3cc95;
+  --gold-deep: #80602d;
+
+  /* Paper */
+  --ivory: #f6f0e4;
+  --paper: #ede4d1;
+  --ink: #13231a;
+  --ink-soft: #4b5b51;
+
+  /* Il Tricolore: used only as a thin signature line */
+  --it-green: #009246;
+  --it-white: #f4f1e8;
+  --it-red: #ce2b37;
+
+  /* Lines */
+  --line-on-dark: rgba(201, 165, 92, 0.26);
+  --line-on-dark-soft: rgba(246, 240, 228, 0.1);
+  --line-on-light: rgba(19, 35, 26, 0.16);
+
+  /* Type */
+  --serif: "Cormorant Garamond", "Cormorant", "Times New Roman", serif;
+  --sans: "Jost", "Futura", "Avenir Next", system-ui, sans-serif;
+
+  /* Layout */
+  --wrap: 1240px;
+  --gutter: clamp(20px, 5.2vw, 56px);
+  --section-y: clamp(64px, 8vw, 116px);
+  --header-h: 72px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.7, 0.18, 1);
+  --dur: 0.45s;
+}
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 88px;
+  }
+}
+
+
+/* ------------------------------------------------------------------
+   Paper & grain textures (procedural SVG noise, no image downloads)
+------------------------------------------------------------------- */
+:root {
+  /* Fine tooth of uncoated paper: warm brown speckle */
+  --tex-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .14 0 0 0 1.1 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  /* Long fibres running horizontally, like laid paper */
+  --tex-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .14' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .28 0 0 0 0 .16 0 0 0 .42 -.19'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  /* Soft uneven tone across the sheet */
+  --tex-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .28 0 0 0 .3 -.09'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  /* Velvet grain for the dark greens (light speckle) */
+  --tex-velvet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='v' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .85 0 0 0 0 .7 0 0 0 .9 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)'/%3E%3C/svg%3E");
+}

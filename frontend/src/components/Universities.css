@@ -1,0 +1,145 @@
+.universities {
+  border-top: 1px solid var(--line-on-light);
+}
+.universities__titles {
+  margin-bottom: 0;
+}
+
+.universities__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.filter {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line-on-light);
+  font: 500 13px/1 var(--sans);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: rgba(251, 247, 238, 0.6);
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.filter:hover {
+  border-color: var(--racing);
+}
+.filter[aria-pressed="true"] {
+  background: var(--racing);
+  border-color: var(--racing);
+  color: var(--ivory);
+}
+
+.universities__exam {
+  max-width: 60em;
+  margin-bottom: 22px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.universities__exam span {
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-right: 6px;
+}
+.universities__exam em {
+  font: italic 400 17px/1.4 var(--serif);
+  color: var(--ink-soft);
+}
+
+.universities__grid {
+  display: grid;
+  gap: 20px;
+}
+.uni {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 22px 22px 18px;
+  background: #fbf7ee;
+  background-image: var(--tex-grain);
+  background-size: 220px 220px;
+  box-shadow:
+    0 0 0 1px rgba(60, 45, 20, 0.08),
+    0 14px 30px -24px rgba(40, 30, 10, 0.45);
+  animation: uni-in 0.5s var(--ease) both;
+}
+@keyframes uni-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.uni__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-on-light);
+}
+.uni__short {
+  font: italic 500 18px/1 var(--serif);
+  color: var(--gold-deep);
+}
+.uni__meta {
+  font: 500 10.5px/1 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.uni__name {
+  font: 500 24px/1.15 var(--serif);
+  color: var(--racing);
+}
+.uni__note {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.uni__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font: italic 400 15px/1.4 var(--serif);
+  color: var(--ink-soft);
+}
+.uni__fields span[data-match] {
+  color: var(--racing);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--gold);
+}
+.uni__link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 12px;
+  min-height: 40px;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--racing);
+}
+
+@media (min-width: 640px) {
+  .universities__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1024px) {
+  .universities__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uni {
+    animation: none;
+  }
+}

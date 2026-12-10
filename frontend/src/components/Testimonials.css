@@ -1,0 +1,48 @@
+/* Sits right after the (also dark) team section, so a hairline keeps them apart */
+.about + .testimonials {
+  border-top: 1px solid var(--line-on-dark);
+}
+.testimonials__list {
+  display: grid;
+  gap: 28px;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.story {
+  display: grid;
+  gap: 22px;
+  height: 100%;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-on-dark);
+}
+.story__quote {
+  font: italic 400 clamp(21px, 2vw, 25px) / 1.4 var(--serif);
+  color: var(--ivory);
+}
+.story__by {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  align-self: end;
+}
+.story__photo {
+  --ratio: 1 / 1;
+  width: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: none;
+}
+.story__by strong {
+  display: block;
+  font: 500 15px/1.3 var(--sans);
+  color: var(--gold);
+}
+.story__by span span {
+  font-size: 13.5px;
+  color: rgba(246, 240, 228, 0.7);
+}
+@media (min-width: 760px) {
+  .testimonials__list {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+  }
+}

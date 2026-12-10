@@ -1,0 +1,13 @@
+node_modules
+frontend/node_modules
+frontend/dist
+frontend/images-src
+backend/.venv
+backend/data
+backend/.env
+qa-output
+.taste-skill
+docs
+.git
+**/__pycache__
+**/.DS_Store

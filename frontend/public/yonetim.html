@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#071f14" />
+    <title>Başvurular · Eduto Yönetim</title>
+    <link rel="icon" type="image/png" href="/brand/favicon-64.png" />
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body { background: #f6f0e4; color: #13231a; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      header { display: flex; align-items: center; gap: 14px; padding: 14px 24px; background: #071f14; color: #c9a55c; }
+      header img { width: 36px; height: 36px; border-radius: 50%; }
+      header strong { font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 500; }
+      header span { margin-left: auto; font-size: 13px; color: rgba(246, 240, 228, 0.7); }
+      main { max-width: 1200px; margin: 0 auto; padding: 32px 20px 80px; }
+      h1 { font: 500 34px/1.1 "Cormorant Garamond", Georgia, serif; color: #004225; margin-bottom: 6px; }
+      .muted { color: #4b5b51; font-size: 14px; }
+      form.login { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; max-width: 520px; }
+      input, select { font: inherit; padding: 11px 12px; border: 1px solid rgba(19, 35, 26, 0.25); background: #fffdf8; min-width: 0; }
+      input[type="password"] { flex: 1; }
+      button, .btn { font: 500 12px/1 system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; padding: 13px 18px; border: 0; background: #004225; color: #f6f0e4; cursor: pointer; text-decoration: none; }
+      button.ghost { background: transparent; color: #004225; border: 1px solid rgba(0, 66, 37, 0.4); }
+      button.danger { background: transparent; color: #a3172b; border: 1px solid rgba(163, 23, 43, 0.35); padding: 8px 10px; }
+      .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 26px 0 16px; }
+      .toolbar input { flex: 1; min-width: 200px; }
+      .count { font: 500 28px/1 "Cormorant Garamond", Georgia, serif; color: #004225; margin-right: auto; }
+      .msg { margin-top: 14px; padding: 12px 14px; background: #fbf0ef; color: #8a1424; border: 1px solid rgba(163, 23, 43, 0.25); }
+      .hidden { display: none !important; }
+      .list { display: grid; gap: 12px; }
+      .lead { background: #fbf7ee; box-shadow: 0 0 0 1px rgba(60, 45, 20, 0.1); padding: 16px 18px; display: grid; gap: 8px; }
+      .lead__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+      .lead__name { font: 500 22px/1.2 "Cormorant Garamond", Georgia, serif; color: #13231a; }
+      .lead__date { color: #4b5b51; font-size: 13px; }
+      .lead__top button { margin-left: auto; }
+      .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+      .tag { font-size: 12.5px; padding: 3px 9px; background: rgba(0, 66, 37, 0.08); color: #004225; }
+      .tag--gold { background: rgba(201, 165, 92, 0.2); color: #5f461f; }
+      .contact a { color: #004225; margin-right: 16px; }
+      .message { white-space: pre-wrap; color: #2f3d34; border-left: 2px solid #c9a55c; padding-left: 12px; }
+      .empty { padding: 40px; text-align: center; color: #4b5b51; background: #fbf7ee; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="/brand/eduto-crest-192.webp" alt="" width="36" height="36" />
+      <strong>Eduto · Yönetim</strong>
+      <span id="who"></span>
+    </header>
+    <main>
+      <h1>Ön görüşme talepleri</h1>
+      <p class="muted">Formdan gelen başvurular. Yönetici anahtarı <code>backend/.env</code> dosyasındaki <code>ADMIN_TOKEN</code> değeridir.</p>
+
+      <form class="login" id="login">
+        <input type="password" id="token" placeholder="Yönetici anahtarı" autocomplete="current-password" required />
+        <button type="submit">Giriş</button>
+      </form>
+      <p class="msg hidden" id="error"></p>
+
+      <section id="panel" class="hidden">
+        <div class="toolbar">
+          <p class="count" id="count"></p>
+          <input type="search" id="search" placeholder="İsim, e-posta, bölüm ara…" />
+          <select id="level">
+            <option value="">Tüm seviyeler</option>
+            <option value="lisans">Lisans</option>
+            <option value="yuksek-lisans">Yüksek lisans</option>
+            <option value="henuz-karar-vermedim">Karar vermedi</option>
+          </select>
+          <button type="button" id="csv">Excel (CSV) indir</button>
+          <button type="button" class="ghost" id="refresh">Yenile</button>
+          <button type="button" class="ghost" id="logout">Çıkış</button>
+        </div>
+        <div class="list" id="list"></div>
+      </section>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const LEVELS = { lisans: "Lisans", "yuksek-lisans": "Yüksek lisans", "henuz-karar-vermedim": "Karar vermedi" };
+      let token = sessionStorage.getItem("eduto-admin") || "";
+      let rows = [];
+
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      const fmtDate = (iso) => {
+        const d = new Date(iso);
+        return isNaN(d) ? iso : d.toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" });
+      };
+
+      async function api(path, options = {}) {
+        const res = await fetch(path, { ...options, headers: { "X-Admin-Token": token, ...(options.headers || {}) } });
+        if (res.status === 401) throw new Error("Anahtar hatalı.");
+        if (res.status === 404 && path === "/api/leads") throw new Error("Yönetim kapalı: backend/.env içinde ADMIN_TOKEN tanımlı değil.");
+        if (!res.ok) throw new Error("Bir sorun oluştu (" + res.status + ").");
+        return res;
+      }
+
+      function showError(text) {
+        $("error").textContent = text;
+        $("error").classList.toggle("hidden", !text);
+      }
+
+      async function load() {
+        try {
+          const data = await (await api("/api/leads")).json();
+          rows = data.items;
+          sessionStorage.setItem("eduto-admin", token);
+          $("login").classList.add("hidden");
+          $("panel").classList.remove("hidden");
+          showError("");
+          render();
+        } catch (e) {
+          showError(e.message);
+          $("login").classList.remove("hidden");
+          $("panel").classList.add("hidden");
+        }
+      }
+
+      function render() {
+        const q = $("search").value.trim().toLocaleLowerCase("tr");
+        const level = $("level").value;
+        const shown = rows.filter(
+          (r) => (!level || r.level === level) && (!q || Object.values(r).join(" ").toLocaleLowerCase("tr").includes(q)),
+        );
+        $("count").textContent = shown.length + " talep";
+        $("list").innerHTML = shown.length
+          ? shown
+              .map((r) => {
+                const wa = (r.phone || "").replace(/[^\d]/g, "");
+                const tags = [
+                  `<span class="tag">${esc(LEVELS[r.level] || r.level)}</span>`,
+                  r.term && `<span class="tag">${esc(r.term)}</span>`,
+                  r.field && `<span class="tag">${esc(r.field)}</span>`,
+                  r.stage && `<span class="tag">${esc(r.stage)}</span>`,
+                  r.package && `<span class="tag tag--gold">${esc(r.package)}</span>`,
+                  (r.channel || r.contact_time) && `<span class="tag">Ulaşım: ${esc([r.channel, r.contact_time].filter(Boolean).join(" · "))}</span>`,
+                  r.source && `<span class="tag">Kaynak: ${esc(r.source)}</span>`,
+                ].filter(Boolean).join("");
+                return `<article class="lead">
+                  <div class="lead__top">
+                    <span class="lead__name">${esc(r.name)}</span>
+                    <span class="lead__date">#${r.id} · ${esc(fmtDate(r.created_at))}</span>
+                    <button class="danger" data-delete="${r.id}" type="button">Sil</button>
+                  </div>
+                  <div class="tags">${tags}</div>
+                  <p class="contact">
+                    <a href="mailto:${esc(r.email)}">${esc(r.email)}</a>
+                    ${r.phone ? `<a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>` : ""}
+                    ${wa.length > 7 ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+                  </p>
+                  ${r.message ? `<p class="message">${esc(r.message)}</p>` : ""}
+                </article>`;
+              })
+              .join("")
+          : `<p class="empty">${rows.length ? "Aramaya uyan talep yok." : "Henüz talep yok."}</p>`;
+      }
+
+      $("login").addEventListener("submit", (e) => {
+        e.preventDefault();
+        token = $("token").value.trim();
+        load();
+      });
+      $("search").addEventListener("input", render);
+      $("level").addEventListener("change", render);
+      $("refresh").addEventListener("click", load);
+      $("logout").addEventListener("click", () => {
+        sessionStorage.removeItem("eduto-admin");
+        token = "";
+        rows = [];
+        $("token").value = "";
+        $("panel").classList.add("hidden");
+        $("login").classList.remove("hidden");
+      });
+      $("csv").addEventListener("click", async () => {
+        try {
+          const blob = await (await api("/api/leads?format=csv")).blob();
+          const a = Object.assign(document.createElement("a"), {
+            href: URL.createObjectURL(blob),
+            download: "eduto-basvurular-" + new Date().toISOString().slice(0, 10) + ".csv",
+          });
+          a.click();
+          URL.revokeObjectURL(a.href);
+        } catch (e) {
+          showError(e.message);
+        }
+      });
+      $("list").addEventListener("click", async (e) => {
+        const id = e.target.closest("[data-delete]")?.dataset.delete;
+        if (!id) return;
+        const row = rows.find((r) => String(r.id) === id);
+        if (!confirm(`#${id} ${row?.name || ""} kalıcı olarak silinsin mi? Bu işlem geri alınamaz.`)) return;
+        try {
+          await api("/api/leads/" + id, { method: "DELETE" });
+          rows = rows.filter((r) => String(r.id) !== id);
+          render();
+        } catch (err) {
+          showError(err.message);
+        }
+      });
+
+      if (token) load();
+    </script>
+  </body>
+</html>

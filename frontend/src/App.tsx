@@ -1,0 +1,52 @@
+import { Header } from "./components/Header";
+import { Hero } from "./components/Hero";
+import { Reasons } from "./components/Reasons";
+import { Services } from "./components/Services";
+import { Programs } from "./components/Programs";
+import { Pricing } from "./components/Pricing";
+import { Timeline } from "./components/Timeline";
+import { Cities } from "./components/Cities";
+import { Guide } from "./components/Guide";
+import { Finder } from "./components/Finder";
+import { Universities } from "./components/Universities";
+import { Testimonials } from "./components/Testimonials";
+import { FloatWhatsApp } from "./components/FloatWhatsApp";
+import { Faq } from "./components/Faq";
+import { About } from "./components/About";
+import { Posts } from "./components/Posts";
+import { Contact } from "./components/Contact";
+import { Footer } from "./components/Footer";
+import { MobileBar } from "./components/MobileBar";
+import { useReveal } from "./hooks";
+
+export default function App() {
+  useReveal();
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        İçeriğe geç
+      </a>
+      <Header />
+      <main id="main">
+        <Hero />
+        <Reasons />
+        <Services />
+        <Programs />
+        <Finder />
+        <Pricing />
+        <Timeline />
+        <Cities />
+        <Universities />
+        <Guide />
+        <Faq />
+        <About />
+        <Testimonials />
+        <Posts />
+        <Contact />
+      </main>
+      <Footer />
+      <MobileBar />
+      <FloatWhatsApp />
+    </>
+  );
+}

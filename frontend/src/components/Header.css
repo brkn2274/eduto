@@ -1,0 +1,243 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  transition:
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+  border-bottom: 1px solid transparent;
+  padding-top: env(safe-area-inset-top);
+}
+.header[data-scrolled],
+.header[data-open] {
+  background: rgba(7, 31, 20, 0.94);
+  border-bottom-color: var(--line-on-dark-soft);
+  -webkit-backdrop-filter: saturate(1.2) blur(10px);
+  backdrop-filter: saturate(1.2) blur(10px);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-right: auto;
+}
+.brand__crest {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  /* a small medallion: gold edge, a thin gap, then a fine outer ring */
+  border: 1px solid var(--gold);
+  box-shadow:
+    0 0 0 3px var(--green-990),
+    0 0 0 4px rgba(201, 165, 92, 0.55),
+    0 6px 18px -6px rgba(0, 0, 0, 0.6);
+  filter: brightness(1.12) contrast(1.06);
+  transition: transform 0.5s var(--ease);
+}
+.brand:hover .brand__crest {
+  transform: rotate(-4deg) scale(1.03);
+}
+.brand__word {
+  font: 500 17px/1 var(--sans);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #d8b56a;
+  /* wide tracking leaves trailing space after the last letter */
+  margin-right: -0.42em;
+}
+@media (min-width: 1024px) {
+  .brand {
+    gap: 18px;
+  }
+  .brand__crest {
+    width: 62px;
+    height: 62px;
+  }
+  .brand__word {
+    font-size: 19px;
+  }
+}
+
+.header__nav ul {
+  display: flex;
+  gap: clamp(18px, 2.4vw, 34px);
+}
+.header__nav a {
+  position: relative;
+  font: 400 14px/1 var(--sans);
+  letter-spacing: 0.06em;
+  color: rgba(246, 240, 228, 0.78);
+  transition: color 0.3s;
+}
+.header__nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease);
+}
+.header__nav a:hover,
+.header__nav a[aria-current] {
+  color: var(--ivory);
+}
+.header__nav a:hover::after,
+.header__nav a[aria-current]::after {
+  transform: scaleX(1);
+}
+.mobile-menu__list a[aria-current] {
+  color: var(--gold);
+}
+
+.header__cta {
+  min-height: 44px;
+  padding: 0 20px;
+}
+
+/* Menu toggle: the word plus two hairlines */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 2px;
+  color: var(--ivory);
+  font: 500 12px/1 var(--sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu-toggle__lines {
+  position: relative;
+  width: 22px;
+  height: 7px;
+}
+.menu-toggle__lines::before,
+.menu-toggle__lines::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: transform var(--dur) var(--ease);
+}
+.menu-toggle__lines::before {
+  top: 0;
+}
+.menu-toggle__lines::after {
+  bottom: 0;
+}
+.header[data-open] .menu-toggle__lines::before {
+  transform: translateY(3px) rotate(45deg);
+}
+.header[data-open] .menu-toggle__lines::after {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+/* Mobile menu */
+.mobile-menu {
+  position: fixed;
+  z-index: 49;
+  inset: calc(var(--header-h) + env(safe-area-inset-top)) 0 0;
+  background: var(--green-950);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s var(--ease),
+    visibility 0.4s;
+  overflow-y: auto;
+}
+.mobile-menu[data-open] {
+  opacity: 1;
+  visibility: visible;
+}
+.mobile-menu__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  min-height: 100%;
+  padding-block: 28px calc(32px + env(safe-area-inset-bottom));
+}
+.mobile-menu__list li {
+  border-bottom: 1px solid var(--line-on-dark-soft);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.5s var(--ease);
+  transition-delay: calc(var(--i) * 45ms + 80ms);
+}
+.mobile-menu[data-open] .mobile-menu__list li {
+  opacity: 1;
+  transform: none;
+}
+.mobile-menu__list a {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 16px 0;
+  font: 500 clamp(32px, 9vw, 44px) / 1.1 var(--serif);
+  color: var(--ivory);
+}
+.mobile-menu__num {
+  font: italic 400 16px/1 var(--serif);
+  color: var(--gold);
+  min-width: 22px;
+}
+.mobile-menu__foot {
+  display: grid;
+  gap: 22px;
+}
+.mobile-menu__ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: rgba(246, 240, 228, 0.7);
+}
+
+@media (max-width: 1023px) {
+  .header__nav,
+  .header__cta {
+    display: none;
+  }
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+@media (min-width: 1024px) {
+  .mobile-menu {
+    display: none;
+  }
+}
+
+/* Reading progress: a gold hairline under the header */
+.header__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--gold);
+  transform-origin: left;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.header[data-scrolled] .header__progress {
+  opacity: 1;
+}

@@ -1,0 +1,314 @@
+// Visual + functional QA with Playwright (uses the Chrome already installed on this machine).
+//
+//   npm run qa               build, start a temporary server, run every check
+//   QA_URL=http://localhost:5173 node scripts/qa.mjs   check an already running site
+//
+// Writes full-page screenshots and a report to qa-output/. Exits with 1 if anything fails.
+import { chromium } from "playwright-core";
+import { spawn } from "node:child_process";
+import { existsSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { rootDir, venvPython, backendDir } from "./paths.mjs";
+
+const AXE = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
+const OUT = path.join(rootDir, "qa-output");
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+
+const viewports = [
+  { name: "mobile-360", width: 360, height: 780, mobile: true },
+  { name: "mobile-390", width: 390, height: 844, mobile: true },
+  { name: "tablet-768", width: 768, height: 1024, mobile: true },
+  { name: "laptop-1024", width: 1024, height: 768, mobile: false },
+  { name: "desktop-1440", width: 1440, height: 900, mobile: false },
+];
+
+const EXPECTED_404 = [];
+
+const failures = [];
+const warnings = [];
+const fail = (vp, msg) => failures.push(`[${vp}] ${msg}`);
+const warn = (vp, msg) => warnings.push(`[${vp}] ${msg}`);
+
+// ---------------------------------------------------------------- server
+let server;
+let base = process.env.QA_URL;
+if (!base) {
+  if (!existsSync(path.join(rootDir, "frontend", "dist", "index.html"))) {
+    console.error("frontend/dist yok. Önce `npm run build` çalıştırın (npm run qa bunu otomatik yapar).");
+    process.exit(1);
+  }
+  const port = 8799;
+  base = `http://127.0.0.1:${port}`;
+  try {
+    await fetch(`${base}/api/health`);
+    console.error(`Port ${port} dolu (önceki bir QA sunucusu açık kalmış olabilir). Kapatıp tekrar deneyin.`);
+    process.exit(1);
+  } catch {
+    /* free: good */
+  }
+  server = spawn(venvPython, ["-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", String(port)], {
+    cwd: backendDir,
+    stdio: "ignore",
+    env: { ...process.env, DATABASE_PATH: path.join(OUT, "qa.db") },
+  });
+  // Never leave the temporary server running, even if a check crashes.
+  process.on("exit", () => server.kill());
+  for (let i = 0; i < 60; i++) {
+    try {
+      if ((await fetch(`${base}/api/health`)).ok) break;
+    } catch {}
+    await new Promise((r) => setTimeout(r, 250));
+  }
+}
+
+// ---------------------------------------------------------------- server-level checks
+{
+  const res = await fetch(`${base}/`);
+  if (res.headers.get("x-content-type-options") !== "nosniff") fail("server", "security headers missing (X-Content-Type-Options)");
+  const missing = await fetch(`${base}/olmayan-bir-sayfa`);
+  const body = await missing.text();
+  if (missing.status !== 404 || !body.includes("bulunamadı")) fail("server", `unknown address should show the 404 page, got HTTP ${missing.status}`);
+  for (const file of ["/robots.txt", "/sitemap.xml", "/site.webmanifest", "/kvkk", "/kvkk.html", "/yonetim"]) {
+    if (!(await fetch(base + file)).ok) fail("server", `${file} is not served`);
+  }
+}
+
+const browser = await chromium.launch({ channel: "chrome", headless: true });
+
+async function scrollThrough(page) {
+  await page.evaluate(async () => {
+    const h = document.documentElement.scrollHeight;
+    for (let y = 0; y < h; y += 500) {
+      window.scrollTo({ top: y, behavior: "instant" });
+      await new Promise((r) => setTimeout(r, 40));
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+    await new Promise((r) => setTimeout(r, 900));
+  });
+}
+
+for (const vp of viewports) {
+  const context = await browser.newContext({
+    viewport: { width: vp.width, height: vp.height },
+    isMobile: vp.mobile,
+    hasTouch: vp.mobile,
+    deviceScaleFactor: 1,
+    locale: "tr-TR",
+  });
+  const page = await context.newPage();
+  page.on("console", (m) => m.type() === "error" && fail(vp.name, `console: ${m.text()}`));
+  page.on("pageerror", (e) => fail(vp.name, `page error: ${e.message}`));
+  page.on("response", (r) => {
+    if (r.status() >= 400 && !EXPECTED_404.some((re) => re.test(r.url()))) fail(vp.name, `HTTP ${r.status()} ${r.url()}`);
+  });
+
+  await page.goto(base, { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  await scrollThrough(page);
+
+  // 1. Horizontal overflow
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  if (overflow > 0) fail(vp.name, `horizontal overflow: ${overflow}px`);
+
+  // 2. Images: every visible <img> loaded and has alt
+  // Lazy images in horizontal sliders load when swiped to; only a finished-but-empty image is an error.
+  const imgs = await page.evaluate(() =>
+    [...document.querySelectorAll("img")].map((i) => ({ src: i.currentSrc || i.src, broken: i.complete && i.naturalWidth === 0, alt: i.hasAttribute("alt") })),
+  );
+  for (const i of imgs) {
+    if (i.broken) fail(vp.name, `image failed: ${i.src}`);
+    if (!i.alt) fail(vp.name, `image without alt: ${i.src}`);
+  }
+  const placeholders = await page.locator(".frame__placeholder").count();
+  if (placeholders) fail(vp.name, `${placeholders} image slot(s) still showing the placeholder`);
+
+  // 3. Document structure
+  const h1 = await page.locator("h1").count();
+  if (h1 !== 1) fail(vp.name, `expected 1 <h1>, found ${h1}`);
+
+  // 4. Tap targets on touch screens (WCAG 2.5.8 minimum 24px; we aim for 40px on primary controls)
+  if (vp.mobile) {
+    const small = await page.evaluate(() =>
+      [...document.querySelectorAll("main a, main button, .header a, .header button, .mobile-bar a")]
+        .filter((el) => {
+          const r = el.getBoundingClientRect();
+          const s = getComputedStyle(el);
+          // inline links inside running text are exempt (WCAG 2.5.8 "inline" exception)
+          return r.width > 0 && s.visibility !== "hidden" && r.height < 24 && !el.closest(".guide__sources, .footer, .check__text");
+        })
+        .map((el) => `${el.tagName.toLowerCase()}.${el.className || ""} "${el.textContent.trim().slice(0, 30)}" ${Math.round(el.getBoundingClientRect().height)}px`),
+    );
+    for (const s of small) warn(vp.name, `small tap target: ${s}`);
+  }
+
+  // 5. Text that sticks out of its container (clipped words, broken layouts)
+  const clipped = await page.evaluate(() =>
+    [...document.querySelectorAll("h1, h2, h3, p, li, a, button, dt, dd, span")]
+      .filter((el) => {
+        if (el.closest(".cities__track, .posts__list, .guide__tabs, .mobile-menu, .sr-only, .form__hp")) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && (r.right > window.innerWidth + 1 || r.left < -1);
+      })
+      .slice(0, 10)
+      .map((el) => `${el.tagName.toLowerCase()}.${el.className} "${el.textContent.trim().slice(0, 40)}"`),
+  );
+  for (const c of clipped) fail(vp.name, `element outside viewport: ${c}`);
+
+  // 6. Accessibility (axe-core, WCAG 2.1 A/AA). Paper and velvet textures are background images,
+  // which axe cannot measure contrast against, so they are switched off while it runs.
+  await page.addScriptTag({ path: AXE });
+  const axe = await page.evaluate(async () => {
+    const style = document.createElement("style");
+    style.textContent =
+      ".section--light,.section--paper,.contact__card,.post{background-image:none!important}.hero::after,.section::after,.footer::after{display:none!important}";
+    document.head.append(style);
+    const result = await window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"], resultTypes: ["violations"] });
+    style.remove();
+    return result.violations.map((v) => ({
+      id: v.id,
+      impact: v.impact,
+      help: v.help,
+      nodes: v.nodes.slice(0, 6).map((n) => `${n.target.join(" ")}${n.any[0]?.message ? ` (${n.any[0].message.slice(0, 110)})` : ""}`),
+      count: v.nodes.length,
+    }));
+  });
+  for (const v of axe) fail(vp.name, `a11y ${v.id} (${v.impact}, ${v.count}x): ${v.help}\n      ${v.nodes.join("\n      ")}`);
+
+  await page.screenshot({ path: path.join(OUT, `${vp.name}.png`), fullPage: true });
+
+  // 7. Interactions
+  // Cities pager
+  const counter = page.locator(".cities__counter");
+  const before = await counter.textContent();
+  await page.locator(".cities__btn:not(.cities__btn--prev)").click();
+  await page.waitForTimeout(900);
+  if ((await counter.textContent()) === before) fail(vp.name, "cities: next button did not move the slider");
+
+  // Cities: arrow keys on the focused slider
+  if (!vp.mobile) {
+    const atKeys = await counter.textContent();
+    await page.locator(".cities__track").focus();
+    await page.keyboard.press("ArrowLeft");
+    await page.waitForTimeout(900);
+    if ((await counter.textContent()) === atKeys) fail(vp.name, "cities: ArrowLeft did not move the slider");
+  }
+
+  // Instagram dots (phones only)
+  if (vp.width < 760 && !(await page.locator(".posts__dots").isVisible())) fail(vp.name, "posts: dots not visible on mobile");
+
+  // Guide pager
+  await page.locator(".guide__page:not(.guide__page--prev)").click();
+  if (!(await page.locator(".guide__title").textContent()).includes("vize")) fail(vp.name, "guide: next did not open the visa topic");
+  if (!page.url().endsWith("#rehber-vize")) fail(vp.name, `guide: address should end with #rehber-vize, got ${page.url()}`);
+
+  // Guide glossary tab
+  const glossaryTab = page.locator(".guide__tabs [role=tab]", { hasText: "Sözlük" });
+  await glossaryTab.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await glossaryTab.click();
+  const terms = await page.locator(".guide__terms dt").count();
+  if (terms < 10) fail(vp.name, `guide: glossary shows ${terms} terms`);
+
+  // FAQ
+  const second = page.locator(".faq__list details").nth(1);
+  await second.locator("summary").click();
+  if (!(await second.evaluate((d) => d.open))) fail(vp.name, "faq: item did not open");
+
+  // Services: "Nasıl ilerliyoruz?" opens the steps
+  const howTo = page.locator(".services__steps").first();
+  await howTo.locator("summary").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await howTo.locator("summary").click();
+  if (!(await howTo.evaluate((d) => d.open))) fail(vp.name, "services: steps did not open");
+
+  // Path finder: four answers give a result, and its button fills the form
+  const finderCard = page.locator(".finder__card");
+  await finderCard.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  for (const label of ["Lisans", "Mühendislik", null, null]) {
+    const option = label ? page.locator(".finder__option", { hasText: label }).first() : page.locator(".finder__option").first();
+    await option.click();
+  }
+  const unis = await page.locator(".finder__unis li").count();
+  if (unis < 1) fail(vp.name, "finder: result shows no universities");
+  await page.locator(".finder__actions .btn").click();
+  await page.waitForTimeout(300);
+  if ((await page.inputValue("[name=field]")) !== "Mühendislik") fail(vp.name, "finder: field was not handed to the form");
+  if (!(await page.inputValue("[name=message]")).includes("Yol Bulucu")) fail(vp.name, "finder: summary was not written into the message");
+  await page.fill("[name=message]", "");
+  await page.fill("[name=field]", "");
+
+  // Universities: a field filter narrows the list
+  const uniCards = page.locator(".universities__grid .uni");
+  const allUnis = await uniCards.count();
+  const filter = page.locator(".universities__filters button", { hasText: "Tıp" });
+  await filter.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await filter.click();
+  const someUnis = await uniCards.count();
+  if (!(someUnis > 0 && someUnis < allUnis)) fail(vp.name, `universities: filter shows ${someUnis} of ${allUnis}`);
+
+  // Floating WhatsApp button (desktop): visible mid-page, hidden at the form
+  if (vp.width >= 1024) {
+    await page.locator("#sss").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
+    await page.waitForTimeout(500);
+    if (!(await page.locator(".float-wa").evaluate((el) => getComputedStyle(el).display !== "none" && !el.hasAttribute("data-hidden")))) fail(vp.name, "float WhatsApp: not visible mid-page");
+  }
+
+  // Price list: "Bu paketle başlayalım" pre-selects the package in the form
+  const pick = page.locator(".listino__choose").first();
+  await pick.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await pick.click();
+  await page.waitForTimeout(300);
+  if (!(await page.inputValue("[name=package]")).includes("150 €")) fail(vp.name, "pricing: package was not pre-selected in the form");
+
+  // Form draft survives a reload; the term hint appears
+  await page.fill("[name=name]", "Taslak Deneme");
+  await page.waitForTimeout(100);
+  await page.reload({ waitUntil: "networkidle" });
+  if ((await page.inputValue("[name=name]")) !== "Taslak Deneme") fail(vp.name, "form: draft was not restored after reload");
+  await page.fill("[name=name]", "");
+  await page.locator("[name=term]").selectOption({ index: 1 });
+  if (!(await page.locator(".field__hint").isVisible())) fail(vp.name, "form: term hint not shown");
+
+  // Form: empty submit shows errors, valid submit shows success (API mocked, nothing stored)
+  await page.locator(".form__submit").click();
+  const errs = await page.locator(".form__error").count();
+  if (errs < 3) fail(vp.name, `form: expected validation errors, got ${errs}`);
+  await page.route("**/api/leads", (r) => r.fulfill({ status: 201, contentType: "application/json", body: '{"ok":true,"id":0}' }));
+  await page.fill("[name=name]", "Test Öğrenci");
+  await page.fill("[name=email]", "test@example.com");
+  await page.locator("label.chip").first().click();
+  await page.locator("label.check .check__box").click();
+  await page.locator(".form__submit").click();
+  const shown = await page
+    .locator(".contact__success")
+    .waitFor({ state: "visible", timeout: 4000 })
+    .then(() => true)
+    .catch(() => false);
+  if (!shown) fail(vp.name, "form: success message not shown");
+  if (shown && !(await page.evaluate(() => document.activeElement?.matches(".contact__success h3")))) fail(vp.name, "form: focus did not move to the success message");
+  if (await page.evaluate(() => localStorage.getItem("eduto-form-taslak"))) fail(vp.name, "form: draft not cleared after sending");
+
+  // Mobile menu
+  if (vp.width < 1024) {
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.locator(".menu-toggle").click();
+    await page.waitForTimeout(700);
+    const visible = await page.locator(".mobile-menu").evaluate((m) => getComputedStyle(m).visibility === "visible" && m.getBoundingClientRect().height > 200);
+    if (!visible) fail(vp.name, "mobile menu did not open");
+    await page.screenshot({ path: path.join(OUT, `${vp.name}-menu.png`) });
+    await page.keyboard.press("Escape");
+  }
+
+  await context.close();
+  console.log(`✓ ${vp.name}`);
+}
+
+await browser.close();
+server?.kill();
+
+const report = { date: new Date().toISOString(), url: base, failures, warnings };
+writeFileSync(path.join(OUT, "report.json"), JSON.stringify(report, null, 2));
+console.log(`\n${failures.length} hata, ${warnings.length} uyarı. Ekran görüntüleri: qa-output/`);
+for (const f of failures) console.log("  ✗", f);
+for (const w of warnings) console.log("  !", w);
+process.exit(failures.length ? 1 : 0);

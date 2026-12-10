@@ -1,0 +1,120 @@
+# Eduto web sitesi: tüm özellikler
+
+Son güncelleme: 10 Aralık 2026
+
+## 1. Sayfanın bölümleri (yukarıdan aşağıya)
+
+| # | Bölüm | Ne var? |
+|---|---|---|
+| 1 | **Üst menü** | Büyük altın çerçeveli logo, bölüm linkleri (Hizmetler, Yol Bulucu, Paketler, Süreç, Üniversiteler, Rehber, SSS), "Ön görüşme" düğmesi. Okudukça altta ince altın bir ilerleme çizgisi dolar. Mobilde tam ekran numaralı menü. |
+| 2 | **Giriş (hero)** | "İtalya'da okumak bir hayal değil, bir plan." başlığı, Torino fotoğrafı (kemer çerçevede), "Ücretsiz Ön Görüşme" ve "Instagram'dan yazın" düğmeleri. |
+| 3 | **Neden İtalya** | 4 madde: köklü üniversiteler, ulaşılabilir maliyet, burslar, İngilizce programlar. |
+| 4 | **Hizmetler** | 6 hizmet, her birinin altın ikonu var. Her kartta açılır **"Nasıl ilerliyoruz?"** bölümü 3 adımda süreci anlatır. Altta **"Neden Eduto?"** şeridinde 4 madde var: Torino'da yerinde destek, açık fiyat, resmi kaynaklar, taahhütsüz ilk görüşme. |
+| 5 | **Programlar** | Lisans / Yüksek Lisans sekmeleri: süre ve gereken belgeler. |
+| 6 | **Yol Bulucu** *(yeni)* | 4 soruluk mini test: seviye, alan, İngilizce, aylık bütçe. Sonuçta şunlar çıkar: bütçeye göre sıralanmış uygun üniversiteler; giriş sınavı, İngilizce, burs ve takvim notları; önerilen ilk paket. "Sonucu ön görüşmede konuşalım" düğmesi bu cevapları forma kendisi yazar. |
+| 7 | **Paketler** | Fiyat listesi: okul ve bölüm önerisi 150 €, başvuru dosyası 275 €, burs belge kontrolü 80 €, burs başvuru desteği 350 €, ev ziyareti 100 €, ön görüşme ücretsiz. Her paketin altındaki "Bu paketle başlayalım" linki formu o paket seçili olarak açar. |
+| 8 | **Süreç** | 6 adımlık takvim. Bulunduğumuz aya denk gelen adımda "Şu an" rozeti çıkar. |
+| 9 | **Şehirler** | Torino, Milano, Bologna, Roma, Padova, Firenze: fotoğraf, üniversiteler, burs kurumu. Kaydırmalı; okla, parmakla ya da klavyeyle gezilir. |
+| 10 | **Üniversiteler** *(yeni)* | 9 üniversite kartı: PoliTo, UniTo, PoliMi, Statale, Bocconi, UniBo, Sapienza, UniPd, UniFi. Her kartta şehir, devlet/özel, kısa not, alanlar ve resmi site linki var. Alana göre süzülür; seçilen alanda genellikle istenen sınav da (TOLC, CEnT-S, IMAT…) gösterilir. |
+| 11 | **Bilgi Rehberi** | Başvuru, Vize, Burs, Varış, Çalışma, **Torino** *(yeni)* ve Sözlük sekmeleri. Torino sekmesinde örnek aylık bütçe tablosu (≈ 620–945 €), ulaşım, konaklama, yemek, iklim ve sosyal hayat bilgileri var. Güncel rakamlar ve her bilginin resmi kaynak linki. Her sekmenin paylaşılabilir linki var (ör. `eduto.it/#rehber-torino`). |
+| 12 | **SSS** | 10 soru ve cevap (ücretler, İtalyanca, burs şartları, İngilizce belge, vize süresi…). |
+| 13 | **Biz kimiz** | *Şu an gizli.* Ekip bilgisi girilince kendiliğinden görünür. |
+| 14 | **Öğrenci deneyimleri** *(yeni)* | *Şu an gizli.* Gerçek bir öğrenci yorumu girilince kendiliğinden görünür. Bkz. `GORSEL-PROMPTLARI-2.md`. |
+| 15 | **Instagram** | 3 örnek gönderiniz, baskı kartı görünümünde; tıklayınca Instagram açılır. |
+| 16 | **İletişim** | Instagram, e-posta, WhatsApp, ofis adresi (harita linki), "Sonra ne olur?" 3 adım, İtalyan atasözü ve ön görüşme formu. |
+| 17 | **Alt bilgi (footer)** | Logo, motto, adres, e-posta, WhatsApp, menü, KVKK linki, başa dön. |
+
+**Bilgisayarda sabit WhatsApp düğmesi** *(yeni)*: Ziyaretçi giriş bölümünü geçince sağ altta "WhatsApp'tan yazın" düğmesi belirir. Form ve footer'a gelince gizlenir. Telefonda zaten alttaki sabit bar olduğu için orada çıkmaz.
+
+## 2. Ön görüşme formu
+
+- **Alanlar:** ad soyad, e-posta, seviye (lisans / yüksek lisans / karar vermedim), telefon, **eğitim durumu** (lise, üniversite, mezun…), **size nasıl ulaşalım** (WhatsApp, telefon, e-posta), **aranmak için uygun saat** (sabah / öğleden sonra / akşam), hedef dönem, ilgilenilen paket, ilgilenilen alan, kısa mesaj, "Bizi nereden duydunuz?" ve KVKK onayı.
+- **Yol Bulucu'dan gelince** seviye, alan, paket ve test özeti forma kendiliğinden yazılır.
+- **Zorunlu alanlar** yalnızca ad, e-posta, seviye ve onay. Gerisi isteğe bağlı.
+- **Hatalar** Türkçe ve ilgili alanın altında gösterilir.
+- **Hedef dönem seçilince** "Eylül 2027 dönemine yaklaşık 9 ay var…" gibi bir not çıkar.
+- **Yarım kalan form**, sayfa kapansa bile kaybolmaz. Bu bilgi ziyaretçinin kendi tarayıcısında durur, gönderilince silinir.
+- **Gönderince:** "Teşekkürler, [isim]" ekranı ve "Instagram'dan yaz" düğmesi.
+- **Spam koruması:** botları yakalayan gizli alan ve aynı kişiden 10 dakikada en fazla 5 gönderim.
+
+## 3. Başvurular nereye gidiyor? (veritabanı)
+
+Form gönderildiğinde bilgiler sitenin sunucusunda tek bir dosyaya kaydedilir. Ayrı bir program ya da ücretli bir hizmet yok. Bu kayıtları görmenin üç yolu var:
+
+1. **Yönetim sayfası (en kolayı):** `eduto.it/yonetim` adresine gidip yönetici anahtarını girin. Bütün talepleri kart kart görürsünüz.
+   - İsme, e-postaya veya bölüme göre arayabilirsiniz.
+   - Seviyeye göre süzebilirsiniz.
+   - Tek tıkla Excel'e (CSV) indirebilirsiniz.
+   - Bir talebi silebilirsiniz (ör. KVKK silme isteği).
+   - Telefon numarası girilmişse WhatsApp linki de çıkar.
+2. **Telegram bildirimi (isteğe bağlı):** Bir bot kurulursa her yeni talep anında Telegram'a mesaj olarak düşer.
+3. **Excel dosyası:** Yönetim sayfasındaki "Excel (CSV) indir" düğmesi.
+
+Yönetim sayfası arama motorlarına kapalıdır ve anahtar olmadan hiçbir bilgi göstermez.
+
+## 4. Mobil
+
+- Her ekran 360, 390, 768, 1024 ve 1440 piksel genişlikte otomatik test ediliyor.
+- Telefonda altta sabit bar var: "WhatsApp" ve "Ücretsiz Görüşme". Form ve footer'a gelince gizlenir.
+- Şehirler, rehber sekmeleri ve Instagram gönderileri parmakla kaydırılır.
+- Düğmeler parmakla rahat basılacak büyüklükte; küçük dokunma alanları her testte kontrol ediliyor.
+- Telefonun ana ekranına uygulama gibi eklenebilir.
+
+## 5. Tasarım detayları
+
+- **Renkler:** British racing green ve logodaki altın. İtalyan bayrağı renkleri yalnızca küçük çizgilerde.
+- **Yazı tipleri:**
+  - Cormorant Garamond (klasik, serif başlıklar).
+  - Jost (sade metinler).
+  - Türkçe karakterler tam; siteye gömülü olduğu için hızlı açılır.
+- **Dokular:**
+  - Açık bölümlerde kâğıt dokusu, koyu bölümlerde kadife.
+  - Ek dosya indirmeden kodla üretiliyor.
+  - Yüksek kontrast modunda otomatik kapanıyor.
+- **İtalyan detayları:**
+  - Her bölüm başlığının yanında İtalyanca italik bir yankı (*i servizi, il percorso, il listino…*).
+  - Formda İtalyan posta pulu.
+  - "Studiare in Italia, con metodo." mottosu.
+  - İtalyan atasözü.
+- **İkonlar:** 17 altın çizgi ikon (hizmetler, rehber ve "Neden Eduto?").
+- **Yanlış adres (404):** Markaya uygun bir "Aradığınız sayfa burada değil" sayfası.
+
+## 6. Güven, KVKK ve güvenlik
+
+- **KVKK ve GDPR aydınlatma metni:** `/kvkk` sayfasında. Form onayı ve footer bu sayfaya bağlı.
+- **Çerez:** Sitede reklam ya da takip çerezi yok.
+- **Kayıt silme:** Bir talep istenirse yönetim sayfasından kalıcı olarak silinir.
+- **Güvenlik:** Tarayıcı güvenlik başlıkları açık; sayfa başka sitelerin içine gömülemez. HTTPS'te sıkı güvenlik modu (HSTS) devrede.
+
+## 7. Google ve paylaşım (SEO)
+
+- **Arama sonuçları:** Google için kurum bilgisi (adres, e-posta, telefon, Instagram) ve SSS yapılandırılmış veri olarak işaretli. SSS'ler arama sonuçlarında soru-cevap olarak görünebilir.
+- **Link önizlemesi:** WhatsApp veya Instagram'da link paylaşılınca logolu bir önizleme görseli çıkar.
+- **Arama motoru dosyaları:** `robots.txt` ve `sitemap.xml` hazır.
+
+## 8. Hız
+
+- Fotoğraflar WebP formatında; ekrana göre küçük ya da büyük boyutu yüklenir.
+- İlk fotoğraf öncelikli yüklenir; diğerleri ekrana gelince.
+- Tekrar gelen ziyaretçide dosyalar tarayıcı önbelleğinden açılır.
+
+## 9. Nereden ne değiştirilir?
+
+| Ne | Dosya |
+|---|---|
+| Bütün metinler, paketler ve fiyatlar, SSS, rehber, ekip, üniversiteler, Yol Bulucu, öğrenci yorumları | `frontend/src/content.ts` |
+| E-posta, WhatsApp, Instagram, adres, KVKK linki | `frontend/src/site.ts` |
+| KVKK metni | `frontend/public/kvkk.html` |
+| Fotoğraflar | `frontend/images-src/` klasörüne koyup `npm run images` |
+| İkonlar | `frontend/src/icons/` |
+| Yönetici anahtarı, Telegram | `backend/.env` |
+
+## 10. Komutlar
+
+| Komut | Ne yapar |
+|---|---|
+| `npm install` | Her şeyi kurar (ilk seferde bir kez) |
+| `npm run dev` | Geliştirme modu: `http://localhost:5173` |
+| `npm run build` ve `npm start` | Canlı mod: site, API ve yönetim tek adreste, `http://localhost:8000` |
+| `npm run qa` | Siteyi 5 ekran boyutunda otomatik test eder; erişilebilirlik dahil |
+| `npm run images` | Yeni fotoğrafları siteye uygun hale getirir |

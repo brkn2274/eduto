@@ -1,0 +1,287 @@
+.finder__grid {
+  display: grid;
+  gap: 40px;
+  align-items: start;
+}
+.finder__intro .lead {
+  margin-top: 18px;
+  max-width: 30em;
+}
+/* What the result will show: a short numbered list at the foot of the card */
+.finder__preview {
+  margin-top: auto;
+  padding-top: 28px;
+}
+.finder__gets {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: gets;
+  border-top: 1px solid var(--line-on-light);
+}
+.finder__gets li {
+  counter-increment: gets;
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line-on-light);
+  color: var(--ink);
+  font-size: 15px;
+}
+.finder__gets li::before {
+  content: counter(gets, upper-roman);
+  min-width: 2.2em;
+  color: var(--gold-deep);
+  font: italic 500 17px/1 var(--serif);
+}
+.finder__visual {
+  margin-top: 32px;
+}
+.finder__image {
+  --ratio: 4 / 3;
+}
+
+/* Ivory card on green, like the contact form */
+.finder__card {
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  padding: clamp(26px, 4vw, 44px);
+  background: var(--ivory);
+  background-image: var(--tex-grain), var(--tex-fibre);
+  background-size: 220px 220px, 600px 300px;
+  color: var(--ink);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+}
+.finder__question,
+.finder__result {
+  display: grid;
+  gap: 14px;
+  flex: 1;
+  animation: finder-in 0.45s var(--ease) both;
+}
+/* The question view is a column so the preview list can sit at the foot of the card */
+.finder__question {
+  display: flex;
+  flex-direction: column;
+}
+.finder__question > .finder__back {
+  align-self: flex-start;
+}
+@keyframes finder-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.finder__progress {
+  display: flex;
+  gap: 6px;
+}
+.finder__progress span {
+  flex: 1;
+  height: 2px;
+  background: var(--line-on-light);
+  transition: background 0.4s;
+}
+.finder__progress [data-done] {
+  background: var(--racing);
+}
+.finder__progress [data-current] {
+  background: var(--gold);
+}
+.finder__count {
+  margin-top: 6px;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.finder__q {
+  font: 500 clamp(26px, 2.8vw, 34px) / 1.12 var(--serif);
+  color: var(--racing);
+}
+.finder__q em {
+  font-style: italic;
+}
+
+.finder__options {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+.finder__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 1px solid var(--line-on-light);
+  background: rgba(251, 247, 238, 0.7);
+  font: 400 16px/1.3 var(--sans);
+  color: var(--ink);
+  text-align: left;
+  transition:
+    border-color 0.3s,
+    background 0.3s,
+    color 0.3s;
+}
+.finder__option .arrow {
+  color: var(--gold-deep);
+  transition: transform 0.4s var(--ease);
+}
+.finder__option:hover,
+.finder__option[aria-pressed="true"] {
+  border-color: var(--racing);
+  background: #fffdf7;
+}
+.finder__option:hover .arrow {
+  transform: translateX(4px);
+}
+@media (min-width: 640px) {
+  .finder__options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.finder__back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  min-height: 40px;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.finder__back .arrow {
+  transform: rotate(180deg);
+  width: 16px;
+}
+
+.finder__label {
+  margin-top: 8px;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.finder__unis {
+  display: grid;
+}
+.finder__unis li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-on-light);
+}
+.finder__uni {
+  font: 500 19px/1.2 var(--serif);
+  color: var(--ink);
+}
+.finder__uni-meta {
+  grid-column: 1;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.finder__status {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  padding: 5px 9px;
+  font: 500 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a2a1d;
+  background: rgba(205, 33, 42, 0.08);
+  white-space: nowrap;
+}
+.finder__status[data-ok] {
+  color: var(--racing);
+  background: rgba(0, 66, 37, 0.08);
+}
+
+.finder__checks {
+  display: grid;
+  gap: 10px;
+}
+.finder__checks li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.finder__checks strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.finder__mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  font: 600 12px/1 var(--sans);
+  color: #fff;
+  background: #a3402e;
+}
+.finder__checks [data-ok] .finder__mark {
+  background: var(--racing);
+}
+
+.finder__suggest {
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--gold);
+  background: rgba(201, 165, 92, 0.1);
+  font-size: 15px;
+  color: var(--ink);
+}
+.finder__suggest strong {
+  font-weight: 500;
+  color: var(--racing);
+}
+.finder__disclaimer {
+  font: italic 400 15px/1.45 var(--serif);
+  color: var(--ink-soft);
+}
+.finder__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 4px;
+}
+.finder__actions .btn {
+  white-space: normal;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .finder__grid {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+  }
+  .finder__intro {
+    position: sticky;
+    top: calc(var(--header-h) + 40px);
+  }
+  /* the card is as tall as the text and photo beside it */
+  .finder__card {
+    align-self: stretch;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finder__question,
+  .finder__result {
+    animation: none;
+  }
+}
