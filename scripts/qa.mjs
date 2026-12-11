@@ -264,6 +264,16 @@ for (const vp of viewports) {
   const someUnis = await uniCards.count();
   if (!(someUnis > 0 && someUnis < allUnis)) fail(vp.name, `universities: filter shows ${someUnis} of ${allUnis}`);
 
+  // ISEE calculator: an income gives a result with a formatted number and a verdict
+  const iseeIncome = page.locator(".isee__form .isee__input input").first();
+  await iseeIncome.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await iseeIncome.fill("1200000");
+  if ((await iseeIncome.inputValue()) !== "1.200.000") fail(vp.name, `isee: income not grouped (${await iseeIncome.inputValue()})`);
+  const iseeValue = (await page.locator(".isee__value").textContent()) ?? "";
+  if (!/\d.*€/.test(iseeValue)) fail(vp.name, `isee: no result shown (${iseeValue})`);
+  if (!(await page.locator(".isee__verdict").isVisible())) fail(vp.name, "isee: verdict not shown");
+  await iseeIncome.fill("");
+
   // Floating WhatsApp button (desktop): visible mid-page, hidden at the form
   if (vp.width >= 1024) {
     await page.locator("#sss").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));

@@ -26,7 +26,7 @@
   font-variant-numeric: tabular-nums;
 }
 .cities__counter span {
-  color: var(--racing);
+  color: var(--forest);
   font-weight: 500;
 }
 .cities__btn {
@@ -36,7 +36,7 @@
   height: 52px;
   border: 1px solid var(--line-on-light);
   border-radius: 50%;
-  color: var(--racing);
+  color: var(--forest);
   transition:
     background var(--dur) var(--ease),
     color var(--dur) var(--ease),
@@ -45,8 +45,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 .cities__btn:not(:disabled):hover {
-  background: var(--racing);
-  border-color: var(--racing);
+  background: var(--forest);
+  border-color: var(--forest);
   color: var(--ivory);
 }
 .cities__btn:disabled {
@@ -73,7 +73,7 @@
   -webkit-overflow-scrolling: touch;
 }
 .cities__track:focus-visible {
-  outline: 1px solid var(--racing);
+  outline: 1px solid var(--forest);
   outline-offset: 8px;
 }
 .cities__track::-webkit-scrollbar {
@@ -106,7 +106,7 @@
   background: var(--green-950);
   font: 500 11px/1 var(--sans);
   letter-spacing: 0.16em;
-  color: var(--gold);
+  color: var(--lime);
 }
 
 .city__title {
@@ -123,7 +123,7 @@
   font: 500 11px/1.2 var(--sans);
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--gold-deep);
+  color: var(--red);
 }
 .city__text {
   margin-top: 8px;
@@ -136,7 +136,7 @@
   padding-top: 12px;
   border-top: 1px solid var(--line-on-light);
   font: italic 400 17px/1.45 var(--serif);
-  color: var(--racing);
+  color: var(--forest);
 }
 
 .city__dsu {
@@ -149,10 +149,10 @@
   font: 500 10px/1 var(--sans);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold-deep);
+  color: var(--red);
 }
 
-/* Pagination: one hairline per city, visible ones in gold */
+/* Pagination: one hairline per city, visible ones in lime */
 .cities__pager {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -178,7 +178,7 @@
 }
 .cities__dot[data-active] .cities__dot-line {
   height: 2px;
-  background: var(--racing);
+  background: var(--forest);
 }
 .cities__dot-label {
   font: 500 11px/1 var(--sans);
@@ -192,7 +192,7 @@
 }
 .cities__dot[data-active] .cities__dot-label,
 .cities__dot:hover .cities__dot-label {
-  color: var(--racing);
+  color: var(--forest);
   opacity: 1;
 }
 

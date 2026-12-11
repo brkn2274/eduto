@@ -271,6 +271,8 @@ export type GuideTopic = {
   budget?: { title: string; rows: { item: string; amount: string }[]; total: { item: string; amount: string } };
   note: string;
   sources: { label: string; url: string }[];
+  /** Optional link to a tool elsewhere on the page. */
+  cta?: { label: string; href: string };
 };
 
 // Figures were checked against official sources in December 2026. They change every
@@ -345,6 +347,7 @@ export const guide = {
         "Kirada kaldığınızı gösteren beyan ve kira sözleşmesi",
       ],
       note: "Rakamlar EDISU Piemonte (Torino) örneğidir; ISPE sınırı 57.187,53 €. Her bölgenin eşik ve tutarları farklıdır.",
+      cta: { label: "Tahmini ISEE'nizi hesaplayın", href: "#isee" },
       sources: [
         { label: "EDISU Piemonte: Borsa di studio", url: "https://www.edisu.piemonte.it/borse-e-contributi/benefici-economici/borsa-di-studio" },
         { label: "Universitaly: Borse di studio", url: "https://www.universitaly.it/it/borse-studio" },
@@ -467,6 +470,68 @@ export const guide = {
       ],
     },
   ] satisfies GuideTopic[],
+};
+
+// ISEE calculator. Rules from DPCM 159/2013 (arts. 4, 5, 8; Allegato 1) and the EDISU Piemonte
+// 2026/27 call (art. 5 amounts, art. 6 thresholds, art. 30 and Allegato E for families abroad).
+// Checked December 2026: update every year when the new call is published.
+export const iseeRules = {
+  limits: { isee: 26306.25, ispe: 57187.53 },
+  /** EUR/TRY used by EDISU: Banca d'Italia (ECB reference rate) on 31 December of the income year. */
+  rate: { value: 50.4838, date: "31.12.2025" },
+  /** Buildings abroad are valued at a conventional amount per square metre. */
+  perSqm: 500,
+  /** Equivalence scale by household size; each member beyond 5 adds `extraMember`. */
+  scale: [1, 1.57, 2.04, 2.46, 2.85],
+  extraMember: 0.35,
+  /** Scale surcharges: 3, 4, 5+ children; minor children with working parents; per disabled member. */
+  childSurcharge: { 3: 0.2, 4: 0.35, 5: 0.5 } as Record<number, number>,
+  workingParents: 0.2,
+  disability: 0.5,
+  /** Rent deducted from income: up to 7.000 €, +500 € per child after the second. */
+  rentCap: 7000,
+  rentCapPerChild: 500,
+  /** Allowances that apply to an Italian ISEE; for families abroad the CAAF may not apply them. */
+  savingsFranchise: { base: 6000, perMember: 2000, max: 10000, perChild: 1000 },
+  homeFranchise: { base: 52500, perChild: 2500, excessShare: 2 / 3 },
+  /** EDISU Piemonte 2026/27 yearly grant, fuori sede, by ISEE band (net of the 150 € meal contribution). */
+  grantFuoriSede: [
+    { upTo: 13153.12, amount: 8096.78 },
+    { upTo: 17537.5, amount: 7021.11 },
+    { upTo: 23626, amount: 5586.89 },
+    { upTo: 26306.25, amount: 3800 },
+  ],
+  /** Higher amounts for women enrolled in STEM programmes. */
+  grantFuoriSedeStem: [
+    { upTo: 17537.5, amount: 8455.33 },
+    { upTo: 23626, amount: 6734.27 },
+    { upTo: 26306.25, amount: 4152.67 },
+  ],
+};
+
+export const isee = {
+  eyebrow: "ISEE Hesaplayıcı",
+  eyebrowIt: "calcolo ISEE",
+  title: "Burs eşiğine",
+  titleEmphasis: "ne kadar yakınsınız?",
+  lead: "Ailenizin Türkiye'deki gelirini, birikimini ve evlerini girin. ISEE parificato değerinizi ve Torino'daki EDISU bursuna göre durumunuzu hemen tahmin edelim.",
+  region: "EDISU Piemonte · 2026/27 ilanı",
+  how: [
+    { k: "Gelir", v: "Hanenin bir yıllık brüt geliri, euroya çevrilir. Kirada oturuyorsanız kira düşülür." },
+    { k: "Varlık", v: "Banka hesapları ve birikimler, artı evler: Türkiye'deki her m² 500 € sayılır, kalan kredi düşülür." },
+    { k: "Ölçek", v: "Hane büyüdükçe bölen büyür: 1 kişi 1,00 · 3 kişi 2,04 · 4 kişi 2,46 · 5 kişi 2,85." },
+  ],
+  formula: "ISEE = (Gelir + %20 × Varlık) ÷ Ölçek",
+  yearNote:
+    "2026/27 ilanında Türkiye'den başvuranlar için 2025 geliri ve 31.12.2025 tarihli varlıklar esas alındı. 2027/28 için bir sonraki yılın rakamları istenecek.",
+  disclaimer:
+    "Bu bir tahmindir. Resmî ISEE parificato değerini, belgelerinize göre EDISU anlaşmalı CAAF aracılığıyla hesaplar. Eşik ve tutarlar EDISU Piemonte 2026/27 ilanına göredir; diğer bölgelerde farklıdır.",
+  sources: [
+    { label: "EDISU Piemonte: 2026/27 burs ilanı", url: "https://www.edisu.piemonte.it/borse-e-contributi/benefici-economici/borsa-di-studio" },
+    { label: "DPCM 159/2013 (ISEE)", url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.del.consiglio.dei.ministri:2013-12-05;159" },
+    { label: "Università di Parma: yurt dışındaki evler 500 €/m²", url: "https://www.unipr.it/presentazione-isee-e-documentazione-richiesta" },
+    { label: "ECB: EUR/TRY referans kuru", url: "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-try.en.html" },
+  ],
 };
 
 export const faqs = {

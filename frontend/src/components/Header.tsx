@@ -106,7 +106,7 @@ export function Header() {
             ))}
           </ol>
           <div className="mobile-menu__foot">
-            <a className="btn btn--gold" href="#iletisim" onClick={close}>
+            <a className="btn btn--lime" href="#iletisim" onClick={close}>
               Ücretsiz Ön Görüşme <Arrow />
             </a>
             <a className="mobile-menu__ig" href={site.instagram.url} target="_blank" rel="noopener">

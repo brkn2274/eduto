@@ -13,7 +13,7 @@
   align-content: start;
   gap: 0;
   padding: clamp(24px, 3vw, 34px);
-  background: #fbf7ee;
+  background: var(--ivory);
   background-image: var(--tex-grain);
   background-size: 220px 220px;
   box-shadow:
@@ -31,11 +31,11 @@
 }
 .listino__head h3 {
   font: 500 clamp(24px, 2.2vw, 28px) / 1.1 var(--serif);
-  color: var(--racing);
+  color: var(--forest);
 }
 .listino__head p {
   font: italic 400 16px/1 var(--serif);
-  color: var(--gold-deep);
+  color: var(--red);
 }
 
 .listino__item,
@@ -62,18 +62,18 @@
 .listino__dots {
   flex: 1;
   min-width: 16px;
-  border-bottom: 1px dotted rgba(19, 35, 26, 0.4);
+  border-bottom: 1px dotted rgb(var(--ink-rgb) / 0.4);
   transform: translateY(-5px);
 }
 .listino__price {
   font: 500 26px/1 var(--serif);
-  color: var(--racing);
+  color: var(--forest);
   font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
 }
 .listino__price--free {
   font: italic 500 22px/1 var(--serif);
-  color: #6b4f22;
+  color: var(--forest);
 }
 
 .listino__summary {
@@ -99,7 +99,7 @@
   top: 0.72em;
   width: 7px;
   height: 1px;
-  background: var(--gold-deep);
+  background: var(--red);
 }
 
 .listino__choose {
@@ -112,7 +112,7 @@
   font: 500 11px/1 var(--sans);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--racing);
+  color: var(--forest);
 }
 .listino__choose .arrow {
   transition: transform 0.4s var(--ease);
@@ -124,8 +124,8 @@
 .listino__free {
   margin-top: 8px;
   padding: 20px;
-  border: 1px solid var(--gold);
-  background: rgba(201, 165, 92, 0.08);
+  border: 1px solid var(--lime);
+  background: rgb(var(--lime-rgb) / 0.08);
 }
 .listino__cta {
   justify-self: start;

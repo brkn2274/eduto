@@ -27,13 +27,13 @@
   font: 500 clamp(22px, 3vw, 30px) / 1 var(--sans);
   letter-spacing: 0.5em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--lime);
   padding-left: 0.5em; /* balances the trailing letter-spacing */
 }
 .footer__rule {
   width: clamp(40px, 8vw, 96px);
   height: 1px;
-  background: var(--gold);
+  background: var(--lime);
   opacity: 0.8;
 }
 .footer__rule:last-child {
@@ -41,7 +41,7 @@
 }
 .footer__tag {
   font: italic 400 20px/1.3 var(--serif);
-  color: rgba(246, 240, 228, 0.66);
+  color: rgb(var(--ivory-rgb) / 0.66);
 }
 
 .footer__nav {
@@ -54,11 +54,11 @@
 .footer__nav a {
   font-size: 14px;
   letter-spacing: 0.06em;
-  color: rgba(246, 240, 228, 0.7);
+  color: rgb(var(--ivory-rgb) / 0.7);
   transition: color 0.3s;
 }
 .footer__nav a:hover {
-  color: var(--gold);
+  color: var(--lime);
 }
 
 .footer__bottom {
@@ -71,10 +71,10 @@
   border-top: 1px solid var(--line-on-dark-soft);
   font-size: 13px;
   letter-spacing: 0.04em;
-  color: rgba(246, 240, 228, 0.5);
+  color: rgb(var(--ivory-rgb) / 0.7);
 }
 .footer__bottom a:hover {
-  color: var(--gold);
+  color: var(--lime);
 }
 
 @media (max-width: 639px) {
@@ -88,7 +88,7 @@
   font: 500 10.5px/1 var(--sans);
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--lime);
   opacity: 0.8;
 }
 .footer__links {
@@ -122,11 +122,11 @@
   display: inline-flex;
   align-items: center;
   min-height: 32px;
-  color: rgba(246, 240, 228, 0.78);
+  color: rgb(var(--ivory-rgb) / 0.78);
   transition: color 0.3s;
 }
 .footer__contact a:hover {
-  color: var(--gold);
+  color: var(--lime);
 }
 .footer__legal {
   text-decoration: underline;

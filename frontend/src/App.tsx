@@ -7,6 +7,7 @@ import { Pricing } from "./components/Pricing";
 import { Timeline } from "./components/Timeline";
 import { Cities } from "./components/Cities";
 import { Guide } from "./components/Guide";
+import { Isee } from "./components/Isee";
 import { Finder } from "./components/Finder";
 import { Journey } from "./components/Journey";
 import { Universities } from "./components/Universities";
@@ -40,6 +41,7 @@ export default function App() {
         <Cities />
         <Universities />
         <Guide />
+        <Isee />
         <Faq />
         <About />
         <Testimonials />

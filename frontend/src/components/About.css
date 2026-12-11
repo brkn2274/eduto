@@ -23,7 +23,7 @@
   border: 1px solid var(--line-on-dark);
   border-radius: 999px 999px 0 0;
   font: italic 400 34px/1 var(--serif);
-  color: var(--gold);
+  color: var(--lime);
 }
 .person__name {
   font: 500 clamp(26px, 2.6vw, 32px) / 1.1 var(--serif);
@@ -34,19 +34,19 @@
   font: 500 11px/1.4 var(--sans);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--lime);
 }
 .person__bio {
   margin-top: 14px;
   max-width: 34em;
   font-size: 15.5px;
   line-height: 1.7;
-  color: rgba(246, 240, 228, 0.78);
+  color: rgb(var(--ivory-rgb) / 0.78);
 }
 .person__detail {
   margin-top: 12px;
   font: italic 400 16px/1.4 var(--serif);
-  color: var(--gold-soft);
+  color: var(--lime-soft);
 }
 
 @media (min-width: 760px) {

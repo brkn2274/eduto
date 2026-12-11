@@ -8,7 +8,7 @@ type HeadingProps = {
   id?: string;
 };
 
-/** Eyebrow + serif title; the last part is italic (gold on dark, racing green on light). */
+/** Eyebrow + serif title; the last part is italic (lime on dark, forest green on light). */
 export function Heading({ eyebrow, eyebrowIt, title, emphasis, as: Tag = "h2", id }: HeadingProps) {
   return (
     <>

@@ -1,26 +1,41 @@
 /* ------------------------------------------------------------------
    Eduto: design tokens
-   British racing green + gold (from the logo), with the Italian flag as a quiet accent
+   Forest green, lime and a red accent on warm cream (from the Instagram
+   templates), with the Italian flag as a quiet accent.
+   Each colour also has an "-rgb" twin for translucent use:
+   rgb(var(--lime-rgb) / 0.3)
 ------------------------------------------------------------------- */
 :root {
-  /* Racing green scale */
-  --green-990: #04150d;
-  --green-950: #071f14;
-  --green-900: #0a2a1b;
-  --green-850: #0d3322;
-  --green-800: #103d29;
-  --racing: #004225; /* British Racing Green */
+  /* Green scale: dark sections, from deepest to lightest */
+  --green-990: #1b3c23;
+  --green-950: #224629;
+  --green-900: #274e2e;
+  --green-850: #2b5532;
+  --green-800: #305c37;
+  --forest: #2f5d37; /* headlines and buttons on cream */
+  --green-990-rgb: 27 60 35;
+  --green-950-rgb: 34 70 41;
+  --green-800-rgb: 48 92 55;
+  --forest-rgb: 47 93 55;
 
-  /* Gold */
-  --gold: #c9a55c;
-  --gold-soft: #e3cc95;
-  --gold-deep: #80602d;
+  /* Lime: the highlighter tape. Accent on green, highlight behind text on cream */
+  --lime: #b2ce56;
+  --lime-soft: #d3e79a;
+  --lime-rgb: 178 206 86;
+  --lime-soft-rgb: 211 231 154;
 
-  /* Paper */
-  --ivory: #f6f0e4;
-  --paper: #ede4d1;
-  --ink: #13231a;
-  --ink-soft: #4b5b51;
+  /* Red: small accents on cream (wordmark, ticks, labels) */
+  --red: #b12f3b;
+  --red-rgb: 177 47 59;
+
+  /* Cream */
+  --ivory: #f8ebd1;
+  --paper: #f1e2c3;
+  --ink: #17351f;
+  --ink-soft: #4a5d4c;
+  --ivory-rgb: 248 235 209;
+  --ink-rgb: 23 53 31;
+  --ink-soft-rgb: 74 93 76;
 
   /* Il Tricolore: used only as a thin signature line */
   --it-green: #009246;
@@ -28,9 +43,9 @@
   --it-red: #ce2b37;
 
   /* Lines */
-  --line-on-dark: rgba(201, 165, 92, 0.26);
-  --line-on-dark-soft: rgba(246, 240, 228, 0.1);
-  --line-on-light: rgba(19, 35, 26, 0.16);
+  --line-on-dark: rgb(var(--lime-rgb) / 0.3);
+  --line-on-dark-soft: rgb(var(--ivory-rgb) / 0.12);
+  --line-on-light: rgb(var(--ink-rgb) / 0.16);
 
   /* Type */
   --serif: "Cormorant Garamond", "Cormorant", "Times New Roman", serif;

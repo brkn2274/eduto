@@ -8,7 +8,7 @@
   grid-template-columns: 1fr 1.25fr;
   gap: 10px;
   padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-  background: rgba(4, 21, 13, 0.96);
+  background: rgb(var(--green-990-rgb) / 0.96);
   border-top: 1px solid var(--line-on-dark);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -27,11 +27,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 .mobile-bar__ig {
-  color: var(--gold);
+  color: var(--lime);
   border: 1px solid var(--line-on-dark);
 }
 .mobile-bar__cta {
-  background: var(--gold);
+  background: var(--lime);
   color: var(--green-950);
 }
 

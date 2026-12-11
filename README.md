@@ -100,6 +100,7 @@ API dokümantasyonu: `http://localhost:8000/api/docs`
 
 - **KVKK:** `/kvkk` sayfasındaki aydınlatma metni KVKK ve GDPR'ye göre hazırlandı, ancak bir hukukçuya kontrol ettirin (özellikle saklama süresi ve yurt dışı aktarım bölümleri).
 - **Bilgi Rehberi rakamları:** Vize mali yeterliliği (2026/27: 10.179,85 €/yıl), EDISU burs eşikleri, oturum izni masrafları ve son tarihler Aralık 2026'da resmî kaynaklardan kontrol edildi. Her yıl değişirler. `content.ts` içindeki `guide` bölümünde her konunun kaynak linki var; her başvuru döneminden önce güncelleyin.
+- **ISEE hesaplayıcı:** Eşikler, burs tutarları, kur ve ölçek `content.ts` içindeki `iseeRules` bölümünde; EDISU Piemonte 2026/27 ilanından (art. 5, 6, 30, Allegato E) ve DPCM 159/2013'ten alındı. Her yıl yeni EDISU ilanı çıkınca (genelde haziran–temmuz) eşikleri, burs tablolarını ve kuru (gelir yılının 31 Aralık kuru) güncelleyin. Hesap `frontend/src/isee.ts` dosyasında.
 - **Görseller:** `docs/GORSEL-PROMPTLARI.md`.
 
 ## Klasör yapısı

@@ -4,42 +4,42 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#071f14" />
+    <meta name="theme-color" content="#224629" />
     <title>Başvurular · Eduto Yönetim</title>
     <link rel="icon" type="image/png" href="/brand/favicon-64.png" />
     <style>
       * { box-sizing: border-box; margin: 0; }
-      body { background: #f6f0e4; color: #13231a; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-      header { display: flex; align-items: center; gap: 14px; padding: 14px 24px; background: #071f14; color: #c9a55c; }
+      body { background: #f8ebd1; color: #17351f; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      header { display: flex; align-items: center; gap: 14px; padding: 14px 24px; background: #224629; color: #b2ce56; }
       header img { width: 36px; height: 36px; border-radius: 50%; }
       header strong { font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 500; }
-      header span { margin-left: auto; font-size: 13px; color: rgba(246, 240, 228, 0.7); }
+      header span { margin-left: auto; font-size: 13px; color: rgba(248, 235, 209, 0.7); }
       main { max-width: 1200px; margin: 0 auto; padding: 32px 20px 80px; }
-      h1 { font: 500 34px/1.1 "Cormorant Garamond", Georgia, serif; color: #004225; margin-bottom: 6px; }
-      .muted { color: #4b5b51; font-size: 14px; }
+      h1 { font: 500 34px/1.1 "Cormorant Garamond", Georgia, serif; color: #2f5d37; margin-bottom: 6px; }
+      .muted { color: #4a5d4c; font-size: 14px; }
       form.login { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; max-width: 520px; }
-      input, select { font: inherit; padding: 11px 12px; border: 1px solid rgba(19, 35, 26, 0.25); background: #fffdf8; min-width: 0; }
+      input, select { font: inherit; padding: 11px 12px; border: 1px solid rgba(23, 53, 31, 0.25); background: #fffbf2; min-width: 0; }
       input[type="password"] { flex: 1; }
-      button, .btn { font: 500 12px/1 system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; padding: 13px 18px; border: 0; background: #004225; color: #f6f0e4; cursor: pointer; text-decoration: none; }
-      button.ghost { background: transparent; color: #004225; border: 1px solid rgba(0, 66, 37, 0.4); }
-      button.danger { background: transparent; color: #a3172b; border: 1px solid rgba(163, 23, 43, 0.35); padding: 8px 10px; }
+      button, .btn { font: 500 12px/1 system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; padding: 13px 18px; border: 0; background: #2f5d37; color: #f8ebd1; cursor: pointer; text-decoration: none; }
+      button.ghost { background: transparent; color: #2f5d37; border: 1px solid rgba(47, 93, 55, 0.4); }
+      button.danger { background: transparent; color: #b12f3b; border: 1px solid rgba(177, 47, 59, 0.35); padding: 8px 10px; }
       .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 26px 0 16px; }
       .toolbar input { flex: 1; min-width: 200px; }
-      .count { font: 500 28px/1 "Cormorant Garamond", Georgia, serif; color: #004225; margin-right: auto; }
-      .msg { margin-top: 14px; padding: 12px 14px; background: #fbf0ef; color: #8a1424; border: 1px solid rgba(163, 23, 43, 0.25); }
+      .count { font: 500 28px/1 "Cormorant Garamond", Georgia, serif; color: #2f5d37; margin-right: auto; }
+      .msg { margin-top: 14px; padding: 12px 14px; background: #f8e3e1; color: #962632; border: 1px solid rgba(177, 47, 59, 0.25); }
       .hidden { display: none !important; }
       .list { display: grid; gap: 12px; }
-      .lead { background: #fbf7ee; box-shadow: 0 0 0 1px rgba(60, 45, 20, 0.1); padding: 16px 18px; display: grid; gap: 8px; }
+      .lead { background: #fbf2df; box-shadow: 0 0 0 1px rgba(60, 45, 20, 0.1); padding: 16px 18px; display: grid; gap: 8px; }
       .lead__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
-      .lead__name { font: 500 22px/1.2 "Cormorant Garamond", Georgia, serif; color: #13231a; }
-      .lead__date { color: #4b5b51; font-size: 13px; }
+      .lead__name { font: 500 22px/1.2 "Cormorant Garamond", Georgia, serif; color: #17351f; }
+      .lead__date { color: #4a5d4c; font-size: 13px; }
       .lead__top button { margin-left: auto; }
       .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-      .tag { font-size: 12.5px; padding: 3px 9px; background: rgba(0, 66, 37, 0.08); color: #004225; }
-      .tag--gold { background: rgba(201, 165, 92, 0.2); color: #5f461f; }
-      .contact a { color: #004225; margin-right: 16px; }
-      .message { white-space: pre-wrap; color: #2f3d34; border-left: 2px solid #c9a55c; padding-left: 12px; }
-      .empty { padding: 40px; text-align: center; color: #4b5b51; background: #fbf7ee; }
+      .tag { font-size: 12.5px; padding: 3px 9px; background: rgba(47, 93, 55, 0.08); color: #2f5d37; }
+      .tag--gold { background: rgba(178, 206, 86, 0.2); color: #b12f3b; }
+      .contact a { color: #2f5d37; margin-right: 16px; }
+      .message { white-space: pre-wrap; color: #2c4232; border-left: 2px solid #b2ce56; padding-left: 12px; }
+      .empty { padding: 40px; text-align: center; color: #4a5d4c; background: #fbf2df; }
     </style>
   </head>
   <body>

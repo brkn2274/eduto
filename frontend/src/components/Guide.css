@@ -18,7 +18,7 @@
   font: 500 11px/1 var(--sans);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--lime);
 }
 .guide__updated::before {
   content: "";
@@ -34,7 +34,7 @@
   gap: clamp(28px, 4vw, 56px);
 }
 
-/* Image with a gold passe-partout */
+/* Image with a lime passe-partout */
 .guide__visual {
   position: relative;
   padding: 0 12px 12px 0;
@@ -76,7 +76,7 @@
   font: 500 12.5px/1 var(--sans);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(246, 240, 228, 0.6);
+  color: rgb(var(--ivory-rgb) / 0.7);
   transition: color 0.3s;
   -webkit-tap-highlight-color: transparent;
 }
@@ -90,7 +90,7 @@
   right: 16px;
   bottom: -1px;
   height: 2px;
-  background: var(--gold);
+  background: var(--lime);
   transform: scaleX(0);
   transition: transform var(--dur) var(--ease);
 }
@@ -101,7 +101,7 @@
   color: var(--ivory);
 }
 .guide__tabs button[aria-selected="true"] {
-  color: var(--gold);
+  color: var(--lime);
 }
 .guide__tabs button[aria-selected="true"]::after {
   transform: scaleX(1);
@@ -131,9 +131,9 @@
   gap: 16px;
 }
 .guide__icon {
-  flex: none;
   width: 40px;
   height: 40px;
+  color: var(--lime);
 }
 .guide__title {
   font: 500 clamp(28px, 3vw, 38px) / 1.1 var(--serif);
@@ -142,7 +142,7 @@
 .guide__text {
   max-width: 44em;
   font-size: 16.5px;
-  color: rgba(246, 240, 228, 0.74);
+  color: rgb(var(--ivory-rgb) / 0.74);
 }
 
 .guide__facts {
@@ -161,14 +161,14 @@
 }
 .guide__facts dt {
   font: 500 clamp(28px, 3.4vw, 42px) / 1.05 var(--serif);
-  color: var(--gold);
+  color: var(--lime);
   font-variant-numeric: lining-nums;
 }
 .guide__facts dd {
   margin-top: 6px;
   font-size: 13.5px;
   line-height: 1.45;
-  color: rgba(246, 240, 228, 0.62);
+  color: rgb(var(--ivory-rgb) / 0.7);
 }
 
 .guide__steps {
@@ -181,7 +181,7 @@
   padding: 12px 0 12px 34px;
   border-bottom: 1px solid var(--line-on-dark-soft);
   font-size: 15.5px;
-  color: rgba(246, 240, 228, 0.86);
+  color: rgb(var(--ivory-rgb) / 0.86);
   counter-increment: step;
 }
 .guide__steps li::before {
@@ -190,7 +190,7 @@
   left: 0;
   top: 11px;
   font: italic 400 17px/1.4 var(--serif);
-  color: var(--gold);
+  color: var(--lime);
 }
 
 .guide__terms {
@@ -203,18 +203,18 @@
 }
 .guide__terms dt {
   font: italic 500 19px/1.25 var(--serif);
-  color: var(--gold);
+  color: var(--lime);
 }
 .guide__terms dd {
   margin-top: 3px;
   font-size: 14.5px;
   line-height: 1.55;
-  color: rgba(246, 240, 228, 0.78);
+  color: rgb(var(--ivory-rgb) / 0.78);
 }
 
 .guide__note {
   font: italic 400 17px/1.45 var(--serif);
-  color: var(--gold-soft);
+  color: var(--lime-soft);
   opacity: 0.85;
 }
 .guide__sources {
@@ -228,10 +228,10 @@
   font: 500 10.5px/1 var(--sans);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(246, 240, 228, 0.5);
+  color: rgb(var(--ivory-rgb) / 0.7);
 }
 .guide__sources a {
-  color: rgba(246, 240, 228, 0.78);
+  color: rgb(var(--ivory-rgb) / 0.78);
   text-decoration: underline;
   text-decoration-color: var(--line-on-dark);
   text-underline-offset: 4px;
@@ -240,8 +240,8 @@
     text-decoration-color 0.3s;
 }
 .guide__sources a:hover {
-  color: var(--gold);
-  text-decoration-color: var(--gold);
+  color: var(--lime);
+  text-decoration-color: var(--lime);
 }
 
 /* Pager: previous / count / next */
@@ -262,7 +262,7 @@
   font: 500 12px/1 var(--sans);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--lime);
   justify-self: end;
   transition: opacity 0.3s;
   -webkit-tap-highlight-color: transparent;
@@ -283,7 +283,7 @@
 .guide__count {
   font: 400 14px/1 var(--sans);
   letter-spacing: 0.14em;
-  color: rgba(246, 240, 228, 0.55);
+  color: rgb(var(--ivory-rgb) / 0.7);
   font-variant-numeric: tabular-nums;
 }
 
@@ -335,7 +335,7 @@
   font: 500 11px/1 var(--sans);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--lime);
 }
 .guide__budget th,
 .guide__budget td {
@@ -344,7 +344,7 @@
   font-size: 15px;
   text-align: left;
   font-weight: 400;
-  color: rgba(246, 240, 228, 0.82);
+  color: rgb(var(--ivory-rgb) / 0.82);
 }
 .guide__budget td {
   text-align: right;
@@ -356,5 +356,9 @@
   border-top: 1px solid var(--line-on-dark);
   padding-top: 14px;
   font: 500 20px/1.2 var(--serif);
-  color: var(--gold);
+  color: var(--lime);
+}
+.guide__tool {
+  margin-top: 4px;
+  align-self: flex-start;
 }

@@ -9,17 +9,17 @@
   justify-items: start;
 }
 
-/* The board: a velvet-green panel lit by a warm gold glow */
+/* The board: a velvet-green panel lit by a soft lime glow */
 .journey__board {
   margin-top: clamp(28px, 4vw, 48px);
   padding: clamp(16px, 3vw, 36px);
-  border: 1px solid rgba(201, 165, 92, 0.35);
+  border: 1px solid rgb(var(--lime-rgb) / 0.35);
   background:
-    radial-gradient(90% 120% at 100% 110%, rgba(201, 165, 92, 0.3), transparent 55%),
-    radial-gradient(70% 90% at 0% 0%, rgba(16, 61, 41, 0.9), transparent 60%),
+    radial-gradient(90% 120% at 100% 110%, rgb(var(--lime-rgb) / 0.3), transparent 55%),
+    radial-gradient(70% 90% at 0% 0%, rgb(var(--green-800-rgb) / 0.9), transparent 60%),
     var(--tex-velvet),
     var(--green-900);
-  box-shadow: 0 40px 80px -50px rgba(4, 21, 13, 0.8);
+  box-shadow: 0 40px 80px -50px rgb(var(--green-990-rgb) / 0.8);
 }
 .journey__bar {
   display: flex;
@@ -29,7 +29,7 @@
   gap: 8px 16px;
   margin-bottom: clamp(14px, 2vw, 22px);
   font: 400 13px/1.4 var(--sans);
-  color: rgba(246, 240, 228, 0.8);
+  color: rgb(var(--ivory-rgb) / 0.8);
 }
 .journey__crumb {
   display: flex;
@@ -37,7 +37,7 @@
   gap: 4px 10px;
 }
 .journey__brand {
-  color: var(--gold);
+  color: var(--lime);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   font-size: 11px;
@@ -46,7 +46,7 @@
 .journey__sample {
   padding: 3px 9px;
   border: 1px solid var(--line-on-dark);
-  color: var(--gold-soft);
+  color: var(--lime-soft);
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -84,16 +84,16 @@
     box-shadow 0.5s;
 }
 .jcard[data-active] {
-  border-color: var(--gold);
+  border-color: var(--lime);
   transform: translateY(-2px);
   box-shadow:
-    0 0 0 3px rgba(201, 165, 92, 0.22),
+    0 0 0 3px rgb(var(--lime-rgb) / 0.22),
     0 16px 30px -18px rgba(0, 0, 0, 0.8);
 }
 .jcard__icon {
   width: 30px;
   height: 30px;
-  filter: brightness(0.62) saturate(1.2);
+  color: var(--forest);
 }
 .jcard__text {
   display: grid;
@@ -101,7 +101,7 @@
 }
 .jcard__name {
   font: 500 19px/1.15 var(--serif);
-  color: var(--racing);
+  color: var(--forest);
 }
 .jcard__sub {
   font-size: 12.5px;
@@ -118,19 +118,19 @@
   font: 500 10.5px/1 var(--sans);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  background: rgba(19, 35, 26, 0.07);
+  background: rgb(var(--ink-rgb) / 0.07);
   color: var(--ink-soft);
   transition:
     background 0.4s,
     color 0.4s;
 }
 .jcard[data-status="working"] .jcard__chip {
-  background: rgba(201, 165, 92, 0.22);
-  color: #5e4520;
+  background: rgb(var(--lime-rgb) / 0.22);
+  color: var(--green-950);
 }
 .jcard[data-status="done"] .jcard__chip {
-  background: rgba(0, 66, 37, 0.1);
-  color: var(--racing);
+  background: rgb(var(--forest-rgb) / 0.1);
+  color: var(--forest);
 }
 .jcard__spin {
   width: 9px;
@@ -151,9 +151,9 @@
   display: grid;
   grid-template-rows: auto 1fr auto;
   min-width: 0;
-  border: 1px solid rgba(201, 165, 92, 0.22);
-  background: rgba(4, 21, 13, 0.92);
-  color: rgba(246, 240, 228, 0.88);
+  border: 1px solid rgb(var(--lime-rgb) / 0.22);
+  background: rgb(var(--green-990-rgb) / 0.92);
+  color: rgb(var(--ivory-rgb) / 0.88);
   font: 400 12.5px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 .jlog__head,
@@ -165,14 +165,14 @@
   padding: 10px 16px;
 }
 .jlog__head {
-  border-bottom: 1px solid rgba(246, 240, 228, 0.08);
-  color: rgba(246, 240, 228, 0.62);
+  border-bottom: 1px solid rgb(var(--ivory-rgb) / 0.08);
+  color: rgb(var(--ivory-rgb) / 0.7);
 }
 .jlog__head > span {
   white-space: nowrap;
 }
 .jlog__state {
-  color: var(--gold-soft);
+  color: var(--lime-soft);
 }
 @media (max-width: 599px) {
   .jlog__no {
@@ -186,7 +186,7 @@
   }
 }
 .jlog__state[data-done] {
-  color: #8fd3a6;
+  color: var(--lime-soft);
 }
 .jlog__lines {
   display: grid;
@@ -210,24 +210,24 @@
   transform: none;
 }
 .jlog__month {
-  color: var(--gold);
+  color: var(--lime);
 }
 .jlog__mark {
-  color: rgba(246, 240, 228, 0.5);
+  color: rgb(var(--ivory-rgb) / 0.66);
 }
 .jlog__lines li[data-final] .jlog__mark,
 .jlog__lines li[data-final] span:last-child {
-  color: #8fd3a6;
+  color: var(--lime-soft);
 }
 .jlog__lines li:last-child span:last-child {
   font-family: var(--serif);
   font-style: italic;
   font-size: 16px;
   line-height: 1.3;
-  color: var(--gold-soft);
+  color: var(--lime-soft);
 }
 .jlog__foot {
-  border-top: 1px solid rgba(246, 240, 228, 0.08);
+  border-top: 1px solid rgb(var(--ivory-rgb) / 0.08);
 }
 .jlog__play {
   display: grid;
@@ -237,12 +237,12 @@
   height: 40px;
   margin: -6px 0 -6px -8px;
   border-radius: 50%;
-  color: var(--gold);
+  color: var(--lime);
   background: transparent;
   transition: background 0.3s;
 }
 .jlog__play:hover {
-  background: rgba(201, 165, 92, 0.16);
+  background: rgb(var(--lime-rgb) / 0.16);
 }
 .jlog__segments {
   display: flex;
@@ -253,14 +253,14 @@
   position: relative;
   flex: 1;
   height: 2px;
-  background: rgba(246, 240, 228, 0.16);
+  background: rgb(var(--ivory-rgb) / 0.16);
   overflow: hidden;
 }
 .jlog__segments i::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--gold);
+  background: var(--lime);
   transform: scaleX(var(--p, 0));
   transform-origin: left;
   transition: transform 0.7s linear;

@@ -25,7 +25,7 @@ export function Hero() {
             {hero.lead}
           </p>
           <div className="hero__actions" data-reveal style={{ ["--delay" as string]: "0.3s" }}>
-            <a className="btn btn--gold" href="#iletisim">
+            <a className="btn btn--lime" href="#iletisim">
               Ücretsiz Ön Görüşme <Arrow />
             </a>
             <a className="link" href={site.instagram.dm} target="_blank" rel="noopener">

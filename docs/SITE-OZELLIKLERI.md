@@ -6,10 +6,10 @@ Son güncelleme: 10 Aralık 2026
 
 | # | Bölüm | Ne var? |
 |---|---|---|
-| 1 | **Üst menü** | Büyük altın çerçeveli logo, bölüm linkleri (Hizmetler, Yol Bulucu, Paketler, Süreç, Üniversiteler, Rehber, SSS), "Ön görüşme" düğmesi. Okudukça altta ince altın bir ilerleme çizgisi dolar. Mobilde tam ekran numaralı menü. |
+| 1 | **Üst menü** | Büyük çerçeveli logo, bölüm linkleri (Hizmetler, Yol Bulucu, Paketler, Süreç, Üniversiteler, Rehber, SSS), "Ön görüşme" düğmesi. Okudukça altta ince limon yeşili bir ilerleme çizgisi dolar. Mobilde tam ekran numaralı menü. |
 | 2 | **Giriş (hero)** | "İtalya'da … okumak bir hayal değil, bir plan." başlığı. Başlıktaki kelime birkaç kez değişir (mimarlık, mühendislik, tıp, tasarım, ekonomi) ve "üniversite"de durur. Torino fotoğrafı (kemer çerçevede), "Ücretsiz Ön Görüşme" ve "Instagram'dan yazın" düğmeleri. Altta yavaşça kayan üniversite isimleri şeridi var; durdurma düğmesi mevcut. |
 | 3 | **Neden İtalya** | 4 madde: köklü üniversiteler, ulaşılabilir maliyet, burslar, İngilizce programlar. |
-| 4 | **Hizmetler** | 6 hizmet, her birinin altın ikonu var. Her kartta açılır **"Nasıl ilerliyoruz?"** bölümü 3 adımda süreci anlatır. Altta **"Neden Eduto?"** şeridinde 4 madde var: Torino'da yerinde destek, açık fiyat, resmi kaynaklar, taahhütsüz ilk görüşme. |
+| 4 | **Hizmetler** | 6 hizmet, her birinin çizgi ikonu var. Her kartta açılır **"Nasıl ilerliyoruz?"** bölümü 3 adımda süreci anlatır. Altta **"Neden Eduto?"** şeridinde 4 madde var: Torino'da yerinde destek, açık fiyat, resmi kaynaklar, taahhütsüz ilk görüşme. |
 | 4b | **Bir dosyanın yolculuğu** *(yeni)* | Hareketli örnek: Profil, Belgeler, Başvuru, Burs, Vize ve Varış kartlarının durumu "Sırada → Hazırlanıyor → Tamam" diye değişir. Yanındaki kayıt defterinde yapılan işler satır satır belirir. Bölüm ekrana gelince başlar; durdurma ve oynatma düğmesi var. "Temsili örnek" olduğu açıkça yazıyor. |
 | 5 | **Programlar** | Lisans / Yüksek Lisans sekmeleri: süre ve gereken belgeler. |
 | 6 | **Yol Bulucu** *(yeni)* | 4 soruluk mini test: seviye, alan, İngilizce, aylık bütçe. Sonuçta şunlar çıkar: bütçeye göre sıralanmış uygun üniversiteler; giriş sınavı, İngilizce, burs ve takvim notları; önerilen ilk paket. "Sonucu ön görüşmede konuşalım" düğmesi bu cevapları forma kendisi yazar. |
@@ -18,6 +18,7 @@ Son güncelleme: 10 Aralık 2026
 | 9 | **Şehirler** | Torino, Milano, Bologna, Roma, Padova, Firenze: fotoğraf, üniversiteler, burs kurumu. Kaydırmalı; okla, parmakla ya da klavyeyle gezilir. |
 | 10 | **Üniversiteler** *(yeni)* | 9 üniversite kartı: PoliTo, UniTo, PoliMi, Statale, Bocconi, UniBo, Sapienza, UniPd, UniFi. Her kartta şehir, devlet/özel, kısa not, alanlar ve resmi site linki var. Alana göre süzülür; seçilen alanda genellikle istenen sınav da (TOLC, CEnT-S, IMAT…) gösterilir. |
 | 11 | **Bilgi Rehberi** | Başvuru, Vize, Burs, Varış, Çalışma, **Torino** *(yeni)* ve Sözlük sekmeleri. Torino sekmesinde örnek aylık bütçe tablosu (≈ 620–945 €), ulaşım, konaklama, yemek, iklim ve sosyal hayat bilgileri var. Güncel rakamlar ve her bilginin resmi kaynak linki. Her sekmenin paylaşılabilir linki var (ör. `eduto.it/#rehber-torino`). |
+| 11b | **ISEE Hesaplayıcı** *(yeni)* | Aile büyüklüğü, Türkiye'deki yıllık gelir, kira, birikim ve evlerin m²'si girilince tahmini ISEE parificato değerini anında gösterir. Bunu EDISU Piemonte 2026/27 eşiğiyle (26.306,25 €; varlık için ISPE 57.187,53 €) karşılaştırır ve kirada kalan öğrenci için tahmini yıllık bursu verir (kız öğrenci + STEM tutarı ayrı). Formül DPCM 159/2013'ten: (gelir + %20 × varlık) ÷ eşdeğerlik ölçeği; yurt dışındaki evler m² başına 500 €, kur 31.12.2025 ECB/Banca d'Italia (50,4838 TL). Muafiyetlerin uygulanıp uygulanmayacağı belli olmadığı için sonuç bir aralık olarak gösterilir. "Burs dosyamı hazırlayalım" düğmesi sonucu ve Burs Başvuru Desteği paketini forma yazar. Rehber'in Burs sekmesinde de bağlantısı var. |
 | 12 | **SSS** | 10 soru ve cevap (ücretler, İtalyanca, burs şartları, İngilizce belge, vize süresi…). |
 | 13 | **Biz kimiz** | *Şu an gizli.* Ekip bilgisi girilince kendiliğinden görünür. |
 | 14 | **Öğrenci deneyimleri** *(yeni)* | *Şu an gizli.* Gerçek bir öğrenci yorumu girilince kendiliğinden görünür. Bkz. `GORSEL-PROMPTLARI-2.md`. |
@@ -63,7 +64,7 @@ Yönetim sayfası arama motorlarına kapalıdır ve anahtar olmadan hiçbir bilg
 
 ## 5. Tasarım detayları
 
-- **Renkler:** British racing green ve logodaki altın. İtalyan bayrağı renkleri yalnızca küçük çizgilerde.
+- **Renkler:** Instagram şablonlarıyla aynı palet: orman yeşili `#2F5D37` ve koyu yeşil `#224629`, limon yeşili vurgu `#B2CE56`, krem `#F8EBD1`, kırmızı vurgu `#B12F3B`. Limon yeşili yalnızca koyu zeminde yazı olarak kullanılır; krem zeminde vurgu yazıları kırmızı veya orman yeşilidir. İtalyan bayrağı renkleri yalnızca küçük çizgilerde. Renk kodları `frontend/src/styles/tokens.css` içinde.
 - **Yazı tipleri:**
   - Cormorant Garamond (klasik, serif başlıklar).
   - Jost (sade metinler).
@@ -77,7 +78,7 @@ Yönetim sayfası arama motorlarına kapalıdır ve anahtar olmadan hiçbir bilg
   - Formda İtalyan posta pulu.
   - "Studiare in Italia, con metodo." mottosu.
   - İtalyan atasözü.
-- **İkonlar:** 17 altın çizgi ikon (hizmetler, rehber ve "Neden Eduto?").
+- **İkonlar:** 17 çizgi ikon; bulundukları yerin rengini alır (koyu zeminde limon yeşili, krem zeminde orman yeşili) (hizmetler, rehber ve "Neden Eduto?").
 - **Yanlış adres (404):** Markaya uygun bir "Aradığınız sayfa burada değil" sayfası.
 
 ## 6. Güven, KVKK ve güvenlik
@@ -103,7 +104,7 @@ Yönetim sayfası arama motorlarına kapalıdır ve anahtar olmadan hiçbir bilg
 
 | Ne | Dosya |
 |---|---|
-| Bütün metinler, paketler ve fiyatlar, SSS, rehber, ekip, üniversiteler, Yol Bulucu, öğrenci yorumları | `frontend/src/content.ts` |
+| Bütün metinler, paketler ve fiyatlar, SSS, rehber, ekip, üniversiteler, Yol Bulucu, ISEE hesaplayıcının rakamları (`iseeRules`), öğrenci yorumları | `frontend/src/content.ts` |
 | E-posta, WhatsApp, Instagram, adres, KVKK linki | `frontend/src/site.ts` |
 | KVKK metni | `frontend/public/kvkk.html` |
 | Fotoğraflar | `frontend/images-src/` klasörüne koyup `npm run images` |

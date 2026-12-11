@@ -80,12 +80,12 @@ ol {
 }
 
 ::selection {
-  background: var(--gold);
+  background: var(--lime);
   color: var(--green-950);
 }
 
 :focus-visible {
-  outline: 1px solid var(--gold);
+  outline: 1px solid var(--lime);
   outline-offset: 4px;
 }
 
@@ -95,7 +95,7 @@ ol {
   top: -60px;
   z-index: 100;
   padding: 12px 18px;
-  background: var(--gold);
+  background: var(--lime);
   color: var(--green-950);
   font-size: 14px;
   transition: top 0.2s;
@@ -154,7 +154,7 @@ ol {
   font: 500 12px/1.2 var(--sans);
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--lime);
 }
 /* The leading hairline is kept for the hero only, so it stays special */
 .eyebrow--rule {
@@ -172,16 +172,16 @@ ol {
   font: italic 400 16px/1 var(--serif);
   letter-spacing: 0.01em;
   text-transform: none;
-  color: var(--gold-soft);
+  color: var(--lime-soft);
   opacity: 0.8;
 }
 .section--light .eyebrow,
 .section--paper .eyebrow {
-  color: var(--gold-deep);
+  color: var(--red);
 }
 .section--light .eyebrow__it,
 .section--paper .eyebrow__it {
-  color: var(--gold-deep);
+  color: var(--red);
   opacity: 1;
 }
 
@@ -197,18 +197,18 @@ ol {
 .display em {
   font-style: italic;
   font-weight: 400;
-  color: var(--gold);
+  color: var(--lime);
 }
 .section--light .title em,
 .section--paper .title em {
-  color: var(--racing);
+  color: var(--forest);
 }
 
 .lead {
   max-width: 34em;
   font-size: clamp(17px, 1.5vw, 19px);
   line-height: 1.7;
-  color: rgba(246, 240, 228, 0.74);
+  color: rgb(var(--ivory-rgb) / 0.74);
 }
 .section--light .lead,
 .section--paper .lead {
@@ -238,8 +238,8 @@ ol {
 ------------------------------------------------------------------- */
 .btn {
   --btn-bg: transparent;
-  --btn-fg: var(--gold);
-  --btn-bd: var(--gold);
+  --btn-fg: var(--lime);
+  --btn-bd: var(--lime);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -259,26 +259,26 @@ ol {
     border-color var(--dur) var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
-.btn--gold {
-  --btn-bg: var(--gold);
+.btn--lime {
+  --btn-bg: var(--lime);
   --btn-fg: var(--green-950);
 }
-.btn--gold:hover {
+.btn--lime:hover {
   --btn-bg: transparent;
-  --btn-fg: var(--gold);
+  --btn-fg: var(--lime);
 }
 .btn--ghost:hover {
-  --btn-bg: var(--gold);
+  --btn-bg: var(--lime);
   --btn-fg: var(--green-950);
 }
 .btn--ink {
-  --btn-bg: var(--racing);
+  --btn-bg: var(--forest);
   --btn-fg: var(--ivory);
-  --btn-bd: var(--racing);
+  --btn-bd: var(--forest);
 }
 .btn--ink:hover {
   --btn-bg: transparent;
-  --btn-fg: var(--racing);
+  --btn-fg: var(--forest);
 }
 .btn[disabled] {
   opacity: 0.6;
@@ -325,7 +325,7 @@ ol {
   font: 500 12.5px/1 var(--sans);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--lime);
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   transition: background-size var(--dur) var(--ease);
 }
@@ -334,7 +334,7 @@ ol {
 }
 .section--light .link,
 .section--paper .link {
-  color: var(--racing);
+  color: var(--forest);
 }
 
 /* ------------------------------------------------------------------
@@ -388,7 +388,7 @@ ol {
   display: grid;
   place-items: center;
   background:
-    repeating-linear-gradient(135deg, rgba(201, 165, 92, 0.07) 0 1px, transparent 1px 13px),
+    repeating-linear-gradient(135deg, rgb(var(--lime-rgb) / 0.07) 0 1px, transparent 1px 13px),
     var(--green-850);
 }
 .frame__placeholder::after {
@@ -408,7 +408,7 @@ ol {
   font: 500 10.5px/1.4 var(--sans);
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--lime);
   text-align: center;
 }
 
@@ -511,4 +511,15 @@ ol {
   .footer::after {
     display: none;
   }
+}
+
+/* Line icons (ui/Icon.tsx): the SVG is a mask, the colour comes from `color`. */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }

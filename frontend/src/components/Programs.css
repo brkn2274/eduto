@@ -19,7 +19,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .programs__tabs button[aria-selected="true"] {
-  color: var(--racing);
+  color: var(--forest);
 }
 .programs__indicator {
   position: absolute;
@@ -27,7 +27,7 @@
   bottom: -1px;
   width: 50%;
   height: 2px;
-  background: var(--racing);
+  background: var(--forest);
   transform: translateX(calc(var(--x) * 100%));
   transition: transform 0.5s var(--ease);
 }
@@ -49,13 +49,13 @@
 
 .programs__italian {
   font: italic 400 22px/1.2 var(--serif);
-  color: var(--gold-deep);
+  color: var(--red);
 }
 .programs__duration {
   margin: 4px 0 22px;
   font: 500 clamp(68px, 9vw, 112px) / 0.95 var(--serif);
   letter-spacing: -0.03em;
-  color: var(--racing);
+  color: var(--forest);
 }
 .programs__note {
   max-width: 28em;
@@ -76,7 +76,7 @@
   font: 500 12px/1.2 var(--sans);
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--gold-deep);
+  color: var(--red);
 }
 .programs__reqs ul {
   margin-bottom: 24px;
@@ -96,7 +96,7 @@
   left: 0;
   top: 12px;
   font: italic 400 19px/1.4 var(--serif);
-  color: var(--gold-deep);
+  color: var(--red);
 }
 
 @media (min-width: 960px) {

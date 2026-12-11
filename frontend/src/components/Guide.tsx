@@ -150,6 +150,11 @@ export function Guide() {
                 )}
 
                 <p className="guide__note">{topic.note}</p>
+                {topic.cta && (
+                  <a className="link guide__tool" href={topic.cta.href}>
+                    {topic.cta.label} <Arrow />
+                  </a>
+                )}
                 <p className="guide__sources">
                   <span>Kaynak</span>
                   {topic.sources.map((src) => (

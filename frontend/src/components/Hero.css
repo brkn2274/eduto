@@ -3,7 +3,7 @@
   padding-top: calc(var(--header-h) + env(safe-area-inset-top) + clamp(28px, 5vw, 64px));
   padding-bottom: clamp(36px, 4vw, 56px);
   background:
-    radial-gradient(120% 80% at 88% -10%, rgba(16, 61, 41, 0.85), transparent 62%),
+    radial-gradient(120% 80% at 88% -10%, rgb(var(--green-800-rgb) / 0.85), transparent 62%),
     var(--green-950);
   overflow: hidden;
 }
@@ -77,7 +77,7 @@
   font: 400 11.5px/1 var(--sans);
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(246, 240, 228, 0.56);
+  color: rgb(var(--ivory-rgb) / 0.7);
 }
 
 .hero__ledger {
@@ -93,12 +93,12 @@
   border-bottom: 1px solid var(--line-on-dark-soft);
   font-size: 15px;
   letter-spacing: 0.04em;
-  color: rgba(246, 240, 228, 0.82);
+  color: rgb(var(--ivory-rgb) / 0.82);
 }
 .hero__ledger-k {
   min-width: 26px;
   font: italic 400 20px/1 var(--serif);
-  color: var(--gold);
+  color: var(--lime);
 }
 
 @media (max-width: 599px) {
@@ -186,7 +186,7 @@
 .hero__rot-word {
   font-style: italic;
   font-weight: 400;
-  color: var(--gold-soft);
+  color: var(--lime-soft);
   animation: rot-in 0.7s var(--ease) both;
 }
 @keyframes rot-in {
@@ -214,7 +214,7 @@
   font: 500 11px/1.2 var(--sans);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(246, 240, 228, 0.7);
+  color: rgb(var(--ivory-rgb) / 0.7);
 }
 .marquee__viewport {
   overflow: hidden;
@@ -241,7 +241,7 @@
   align-items: center;
   white-space: nowrap;
   font: italic 400 clamp(19px, 2vw, 24px) / 1.4 var(--serif);
-  color: rgba(246, 240, 228, 0.86);
+  color: rgb(var(--ivory-rgb) / 0.86);
 }
 .marquee__list li::after {
   content: "";
@@ -249,7 +249,7 @@
   height: 5px;
   margin: 0 clamp(18px, 2.4vw, 30px);
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--lime);
   opacity: 0.8;
 }
 @keyframes marquee {
@@ -264,14 +264,14 @@
   height: 40px;
   border: 1px solid var(--line-on-dark);
   border-radius: 50%;
-  color: var(--gold);
+  color: var(--lime);
   background: transparent;
   transition:
     background 0.3s,
     color 0.3s;
 }
 .marquee__toggle:hover {
-  background: var(--gold);
+  background: var(--lime);
   color: var(--green-990);
 }
 

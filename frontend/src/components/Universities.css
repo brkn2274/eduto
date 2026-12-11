@@ -18,18 +18,18 @@
   font: 500 13px/1 var(--sans);
   letter-spacing: 0.04em;
   color: var(--ink);
-  background: rgba(251, 247, 238, 0.6);
+  background: rgb(var(--ivory-rgb) / 0.6);
   transition:
     background 0.3s,
     color 0.3s,
     border-color 0.3s;
 }
 .filter:hover {
-  border-color: var(--racing);
+  border-color: var(--forest);
 }
 .filter[aria-pressed="true"] {
-  background: var(--racing);
-  border-color: var(--racing);
+  background: var(--forest);
+  border-color: var(--forest);
   color: var(--ivory);
 }
 
@@ -44,7 +44,7 @@
   font: 500 11px/1 var(--sans);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold-deep);
+  color: var(--red);
   margin-right: 6px;
 }
 .universities__exam em {
@@ -61,7 +61,7 @@
   align-content: start;
   gap: 10px;
   padding: 22px 22px 18px;
-  background: #fbf7ee;
+  background: var(--ivory);
   background-image: var(--tex-grain);
   background-size: 220px 220px;
   box-shadow:
@@ -85,7 +85,7 @@
 }
 .uni__short {
   font: italic 500 18px/1 var(--serif);
-  color: var(--gold-deep);
+  color: var(--red);
 }
 .uni__meta {
   font: 500 10.5px/1 var(--sans);
@@ -95,7 +95,7 @@
 }
 .uni__name {
   font: 500 24px/1.15 var(--serif);
-  color: var(--racing);
+  color: var(--forest);
 }
 .uni__note {
   font-size: 14.5px;
@@ -110,10 +110,10 @@
   color: var(--ink-soft);
 }
 .uni__fields span[data-match] {
-  color: var(--racing);
+  color: var(--forest);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: var(--gold);
+  text-decoration-color: var(--lime);
 }
 .uni__link {
   display: inline-flex;
@@ -124,7 +124,7 @@
   font: 500 11px/1 var(--sans);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--racing);
+  color: var(--forest);
 }
 
 @media (min-width: 640px) {

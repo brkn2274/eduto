@@ -10,7 +10,7 @@
 }
 .header[data-scrolled],
 .header[data-open] {
-  background: rgba(7, 31, 20, 0.94);
+  background: rgb(var(--green-950-rgb) / 0.94);
   border-bottom-color: var(--line-on-dark-soft);
   -webkit-backdrop-filter: saturate(1.2) blur(10px);
   backdrop-filter: saturate(1.2) blur(10px);
@@ -33,11 +33,11 @@
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  /* a small medallion: gold edge, a thin gap, then a fine outer ring */
-  border: 1px solid var(--gold);
+  /* a small medallion: lime edge, a thin gap, then a fine outer ring */
+  border: 1px solid var(--lime);
   box-shadow:
     0 0 0 3px var(--green-990),
-    0 0 0 4px rgba(201, 165, 92, 0.55),
+    0 0 0 4px rgb(var(--lime-rgb) / 0.55),
     0 6px 18px -6px rgba(0, 0, 0, 0.6);
   filter: brightness(1.12) contrast(1.06);
   transition: transform 0.5s var(--ease);
@@ -49,7 +49,7 @@
   font: 500 17px/1 var(--sans);
   letter-spacing: 0.42em;
   text-transform: uppercase;
-  color: #d8b56a;
+  color: var(--lime);
   /* wide tracking leaves trailing space after the last letter */
   margin-right: -0.42em;
 }
@@ -74,7 +74,7 @@
   position: relative;
   font: 400 14px/1 var(--sans);
   letter-spacing: 0.06em;
-  color: rgba(246, 240, 228, 0.78);
+  color: rgb(var(--ivory-rgb) / 0.78);
   transition: color 0.3s;
 }
 .header__nav a::after {
@@ -84,7 +84,7 @@
   right: 0;
   bottom: -8px;
   height: 1px;
-  background: var(--gold);
+  background: var(--lime);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--dur) var(--ease);
@@ -98,7 +98,7 @@
   transform: scaleX(1);
 }
 .mobile-menu__list a[aria-current] {
-  color: var(--gold);
+  color: var(--lime);
 }
 
 .header__cta {
@@ -131,7 +131,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: var(--gold);
+  background: var(--lime);
   transition: transform var(--dur) var(--ease);
 }
 .menu-toggle__lines::before {
@@ -195,7 +195,7 @@
 }
 .mobile-menu__num {
   font: italic 400 16px/1 var(--serif);
-  color: var(--gold);
+  color: var(--lime);
   min-width: 22px;
 }
 .mobile-menu__foot {
@@ -208,7 +208,7 @@
   gap: 14px;
   font-size: 14px;
   letter-spacing: 0.08em;
-  color: rgba(246, 240, 228, 0.7);
+  color: rgb(var(--ivory-rgb) / 0.7);
 }
 
 @media (max-width: 1023px) {
@@ -226,14 +226,14 @@
   }
 }
 
-/* Reading progress: a gold hairline under the header */
+/* Reading progress: a lime hairline under the header */
 .header__progress {
   position: absolute;
   left: 0;
   right: 0;
   bottom: -1px;
   height: 1px;
-  background: var(--gold);
+  background: var(--lime);
   transform-origin: left;
   opacity: 0;
   transition: opacity 0.4s;

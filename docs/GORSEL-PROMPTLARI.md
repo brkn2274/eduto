@@ -151,7 +151,7 @@ Meticulous, calm arrangement with generous negative space.
 > **Hizmet ve rehber ikonları** (12 adet) için ayrı dosya: **[`IKON-PROMPTLARI.md`](IKON-PROMPTLARI.md)**. Bu bölüm logo, favicon ve şehir çizimleri içindir.
 
 ### 6.1 Kurallar (bütün SVG'ler için)
-- **Tek renk:** altın `#C9A55C` (koyu zemin) veya racing green `#004225` (açık zemin).
+- **Tek renk:** limon yeşili `#B2CE56`; site ikonu bulunduğu yerin yazı rengine boyar, o yüzden tek renk yeterli.
 - **Çizgi (stroke) tabanlı**, dolgu yok; `stroke-width` 1–1.5, `stroke-linecap="round"`, `stroke-linejoin="round"`.
 - `viewBox` kare olsun (örn. `0 0 48 48`), `width`/`height` yazmayın; boyutu CSS versin.
 - Gradient, gölge veya filtre kullanmayın.
@@ -170,7 +170,7 @@ Meticulous, calm arrangement with generous negative space.
 ```text
 Write clean, hand-optimised SVG code (no raster, no embedded images) for a minimal line-art emblem.
 Subject: the Mole Antonelliana in Turin, frontal view: square base with a row of small arched windows, a tall ribbed four-sided dome, a slim multi-tier spire ending in a small star. Behind it, a thin semicircle arc (like a rising sun) and two very low mountain lines on each side.
-Rules: viewBox="0 0 48 48", stroke-only (fill="none"), stroke="#C9A55C", stroke-width="1.25", stroke-linecap="round", stroke-linejoin="round". Maximum 25 path elements. Perfect left-right symmetry. It must stay legible at 24×24 pixels, so simplify details. No text.
+Rules: viewBox="0 0 48 48", stroke-only (fill="none"), stroke="#B2CE56", stroke-width="1.25", stroke-linecap="round", stroke-linejoin="round". Maximum 25 path elements. Perfect left-right symmetry. It must stay legible at 24×24 pixels, so simplify details. No text.
 Return only the SVG code.
 ```
 

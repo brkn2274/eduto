@@ -56,7 +56,7 @@ Bu promptun sonuna, ana dosyadaki **"1. Ortak sanat yönetimi"** bloğunu aynen 
 
 ## 2. İkonlar (isteğe bağlı yeniden üretim)
 
-Beş ikonu mevcut setle aynı kurallarla (48×48, `#C9A55C`, 1.25 çizgi) SVG kodu olarak çizdim ve siteye ekledim. Kendi setinizle birebir aynı elden çıkmış gibi görünmelerini isterseniz GPT ile yeniden üretebilirsiniz:
+Beş ikonu mevcut setle aynı kurallarla (48×48, `#B2CE56`, 1.25 çizgi) SVG kodu olarak çizdim ve siteye ekledim. Kendi setinizle birebir aynı elden çıkmış gibi görünmelerini isterseniz GPT ile yeniden üretebilirsiniz:
 
 1. [IKON-PROMPTLARI.md](IKON-PROMPTLARI.md) dosyasındaki **"2. Ortak stil"** mesajını gönderin.
 2. Ardından aşağıdaki promptları sırayla gönderin.

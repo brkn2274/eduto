@@ -27,7 +27,7 @@ You are drawing a set of 11 matching line icons for "Eduto", a classic, elegant 
 
 Strict rules for EVERY icon in this set:
 - Output only clean, hand-written SVG code. No raster images, no <image>, no <text>, no fonts, no CSS classes, no <style>, no gradients, no filters, no masks.
-- Root element: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#C9A55C" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">. Do not set width or height.
+- Root element: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#B2CE56" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">. Do not set width or height.
 - Stroke-only monoline drawing: every shape uses fill="none". Uniform line weight everywhere.
 - Keep a 4-unit safe margin: nothing outside the 4–44 area.
 - Maximum 12 path/line/circle/rect elements per icon. Prefer few, confident lines.
@@ -157,7 +157,7 @@ Logo işareti, favicon ve şehir çizimleri için: **[`GORSEL-PROMPTLARI.md` →
 - [x] Dosya adı tablodakiyle **birebir** aynı mı? (küçük harf, Türkçe karakter yok, `.svg`)
 - [x] `<svg ... viewBox="0 0 48 48">` var mı, `width`/`height` yok mu?
 - [x] İçinde `<image>`, `<text>`, `<style>` yok mu?
-- [x] Renk `#C9A55C` mi?
+- [x] Renk `#B2CE56` mi?
 - [x] 32 piksele küçültünce hâlâ ne olduğu anlaşılıyor mu?
 - [x] `npm run qa` hatasız mı?
 

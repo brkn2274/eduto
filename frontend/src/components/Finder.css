@@ -32,7 +32,7 @@
 .finder__gets li::before {
   content: counter(gets, upper-roman);
   min-width: 2.2em;
-  color: var(--gold-deep);
+  color: var(--red);
   font: italic 500 17px/1 var(--serif);
 }
 .finder__visual {
@@ -87,21 +87,21 @@
   transition: background 0.4s;
 }
 .finder__progress [data-done] {
-  background: var(--racing);
+  background: var(--forest);
 }
 .finder__progress [data-current] {
-  background: var(--gold);
+  background: var(--lime);
 }
 .finder__count {
   margin-top: 6px;
   font: 500 11px/1 var(--sans);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold-deep);
+  color: var(--red);
 }
 .finder__q {
   font: 500 clamp(26px, 2.8vw, 34px) / 1.12 var(--serif);
-  color: var(--racing);
+  color: var(--forest);
 }
 .finder__q em {
   font-style: italic;
@@ -120,7 +120,7 @@
   min-height: 52px;
   padding: 0 18px;
   border: 1px solid var(--line-on-light);
-  background: rgba(251, 247, 238, 0.7);
+  background: rgb(var(--ivory-rgb) / 0.7);
   font: 400 16px/1.3 var(--sans);
   color: var(--ink);
   text-align: left;
@@ -130,13 +130,13 @@
     color 0.3s;
 }
 .finder__option .arrow {
-  color: var(--gold-deep);
+  color: var(--red);
   transition: transform 0.4s var(--ease);
 }
 .finder__option:hover,
 .finder__option[aria-pressed="true"] {
-  border-color: var(--racing);
-  background: #fffdf7;
+  border-color: var(--forest);
+  background: #fffbf2;
 }
 .finder__option:hover .arrow {
   transform: translateX(4px);
@@ -197,13 +197,13 @@
   font: 500 10.5px/1 var(--sans);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #7a2a1d;
-  background: rgba(205, 33, 42, 0.08);
+  color: var(--red);
+  background: rgb(var(--red-rgb) / 0.08);
   white-space: nowrap;
 }
 .finder__status[data-ok] {
-  color: var(--racing);
-  background: rgba(0, 66, 37, 0.08);
+  color: var(--forest);
+  background: rgb(var(--forest-rgb) / 0.08);
 }
 
 .finder__checks {
@@ -231,23 +231,23 @@
   border-radius: 50%;
   font: 600 12px/1 var(--sans);
   color: #fff;
-  background: #a3402e;
+  background: var(--red);
 }
 .finder__checks [data-ok] .finder__mark {
-  background: var(--racing);
+  background: var(--forest);
 }
 
 .finder__suggest {
   margin-top: 6px;
   padding: 12px 14px;
-  border: 1px solid var(--gold);
-  background: rgba(201, 165, 92, 0.1);
+  border: 1px solid var(--lime);
+  background: rgb(var(--lime-rgb) / 0.1);
   font-size: 15px;
   color: var(--ink);
 }
 .finder__suggest strong {
   font-weight: 500;
-  color: var(--racing);
+  color: var(--forest);
 }
 .finder__disclaimer {
   font: italic 400 15px/1.45 var(--serif);
