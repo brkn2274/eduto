@@ -4,9 +4,9 @@ Tasarım ve içerik üzerine 200 madde, rakip sitelerin incelemesinden sonra ekl
 
 | İşaret | Anlamı | Adet |
 |---|---|---|
-| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 176 |
+| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 182 |
 | ⏳ | Sizin kararınızı veya bilginizi bekliyor | 6 |
-| 🔜 | Önerilen sonraki adım | 59 |
+| 🔜 | Önerilen sonraki adım | 58 |
 
 Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, yatay telefon, %200 yakınlaştırma) ve ek sayfalarda 0 hata, 0 uyarı; axe-core erişilebilirlik taraması temiz.
 
@@ -130,7 +130,7 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 104. ✅ Formda doğru klavyeler açılıyor: e-postada @ klavyesi, telefonda rakam klavyesi; otomatik doldurma etiketleri tanımlı.
 105. ✅ iPhone'daki çentik ve alt çubuk için güvenli alan (safe-area) boşlukları.
 106. ✅ Mobilde Instagram kartlarının altında kaçıncı gönderide olunduğunu gösteren çizgiler.
-107. 🔜 Kaydırmalı kartlarda ilk açılışta bir kez gösterilen küçük “kaydır” ipucu.
+107. ✅ Kaydırmalı kartlarda ilk açılışta bir kez gösterilen küçük “kaydır” ipucu (şehirler ve gönderiler; yalnızca dokunmatik ekranda, sekme başına bir kez, “hareketi azalt” açıkken yok).
 108. 🔜 Gerçek cihaz testi: iPhone SE ve orta segment bir Android. Playwright yalnızca Chrome motorunu test ediyor.
 109. ✅ Telefon yatay tutulduğunda görünüm kontrolü. **Yapıldı:** QA'ya yatay telefon görünümü (844×390) eklendi; yatayda alt çubuk küçülüyor, menü iki sütun olup tek ekrana sığıyor.
 110. 🔜 Mobilde formu adımlara bölmek: 1) ad ve e-posta, 2) seviye, 3) detaylar.
@@ -295,3 +295,11 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 239. ✅ Kartlarda fareyi takip eden hafif ışık (hizmetler, üniversiteler, paketler); fiyat kartları üzerine gelince hafifçe kalkıp ince limon yeşili kenar alıyor. Yalnızca fare ile; dokunmatik ekranlarda yok.
 240. ✅ Hero'daki "başvuru dönemi" etiketinin noktası nefes alır gibi yanıp sönüyor; "hareketi azalt" açıkken durur.
 241. ✅ QA: SSS linkinin cevabı açması ve e-posta önerisi test ediliyor; nadiren takılan bir tıklama testi sağlamlaştırıldı.
+
+## Aralık 2026: 5. tur
+
+242. ✅ ISEE hesaplayıcı mobil menüde ("Rehber"in altında) ve alt bilgide. Masaüstü menüye sığmadığı için orada yok.
+243. ✅ Paketlerde "Burs" başlığının altında "Önce ISEE'nizi hesaplayın" linki: burs hizmeti almadan önce şansını görmek isteyen için.
+244. ✅ Program bulucunun sonucunda ISEE hesaplayıcıya link.
+245. ✅ Fiyat listesi arama motorlarına yapılandırılmış veri (OfferCatalog) olarak da veriliyor; fiyatlar tek yerden (`content.ts`) okunuyor.
+246. ✅ JavaScript kapalıysa boş sayfa yerine Eduto'nun kısa tanıtımı ile WhatsApp, e-posta ve Instagram bağlantıları görünüyor.

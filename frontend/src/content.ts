@@ -1,13 +1,15 @@
 // All the site's copy. To change the text, edit this file.
 // `image` fields are file names under frontend/public/images/ (see docs/GORSEL-PROMPTLARI.md).
 
-export const nav = [
+// `inHeader: false` items are only in the mobile menu and the footer (the desktop bar has room for seven).
+export const nav: { href: string; label: string; inHeader?: false }[] = [
   { href: "#hizmetler", label: "Hizmetler" },
   { href: "#yol-bulucu", label: "Yol Bulucu" },
   { href: "#paketler", label: "Paketler" },
   { href: "#surec", label: "Süreç" },
   { href: "#universiteler", label: "Üniversiteler" },
   { href: "#rehber", label: "Rehber" },
+  { href: "#isee", label: "ISEE Hesaplayıcı", inHeader: false },
   { href: "#sss", label: "SSS" },
 ];
 
@@ -725,6 +727,7 @@ export const pricing = {
       id: "burs",
       title: "Burs",
       titleIt: "borsa di studio",
+      tool: { label: "Önce ISEE'nizi hesaplayın", href: "#isee" },
       packages: [
         {
           id: "burs-kontrol",
@@ -756,7 +759,7 @@ export const pricing = {
         },
       ],
     },
-  ] satisfies { id: string; title: string; titleIt: string; packages: Package[] }[],
+  ] satisfies { id: string; title: string; titleIt: string; tool?: { label: string; href: string }; packages: Package[] }[],
   footnote: "Fiyatlar Euro cinsindendir. Üniversite başvuru ücretleri ve resmi harçlar (vize, oturum izni gibi) doğrudan ilgili kuruma ödenir ve paketlere dahil değildir.",
 };
 

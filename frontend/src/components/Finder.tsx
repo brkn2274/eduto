@@ -179,6 +179,9 @@ function Result({ answers, onRestart }: { answers: Required<Answers>; onRestart:
       <p className="finder__suggest">
         Önerilen ilk adım: <strong>{packageLabel(firstPackage)}</strong>
       </p>
+      <a className="link finder__isee" href="#isee">
+        Burs şansınızı hesaplayın (ISEE) <Arrow />
+      </a>
       <p className="finder__disclaimer">{finder.disclaimer}</p>
 
       <div className="finder__actions">

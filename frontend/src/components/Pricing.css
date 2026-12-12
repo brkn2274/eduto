@@ -178,3 +178,13 @@
     letter-spacing: 0.16em;
   }
 }
+
+/* "Önce tahmini ISEE'nizi hesaplayın" under the Burs heading */
+.listino__tool {
+  justify-self: start;
+  padding-block: 10px;
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  color: var(--forest);
+}

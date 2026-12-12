@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type RefObject } from "react";
 
 /** Adds .is-visible to every [data-reveal] element as it enters the viewport. */
 export function useReveal() {
@@ -75,4 +75,39 @@ export function useSpotlight(selector = ".services__item, .uni, .listino") {
       cancelAnimationFrame(frame);
     };
   }, [selector]);
+}
+
+/**
+ * Sideways lists on touch screens (cities, Instagram posts): the first time the list comes into view it
+ * nudges left and back once, so it is clear there is more to swipe. Once per tab, never with reduced motion.
+ */
+export function useSwipeHint(ref: RefObject<HTMLElement | null>, key: string) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    if (!window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const storeKey = `eduto-ipucu-${key}`;
+    try {
+      if (sessionStorage.getItem(storeKey)) return;
+    } catch {
+      /* storage unavailable: show it anyway */
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        if (el.scrollWidth <= el.clientWidth + 4 || el.scrollLeft > 4) return;
+        el.classList.add("swipe-hint");
+        el.addEventListener("animationend", () => el.classList.remove("swipe-hint"), { once: true });
+        try {
+          sessionStorage.setItem(storeKey, "1");
+        } catch {
+          /* fine */
+        }
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, key]);
 }

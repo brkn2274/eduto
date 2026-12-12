@@ -4,9 +4,11 @@ import { site } from "../site";
 import { Frame } from "./ui/Frame";
 import { Arrow, Heading } from "./ui/Heading";
 import "./Posts.css";
+import { useSwipeHint } from "../hooks";
 
 export function Posts() {
   const listRef = useRef<HTMLUListElement>(null);
+  useSwipeHint(listRef, "instagram");
   const [current, setCurrent] = useState(0);
 
   // On phones the cards scroll sideways; the dots show which one is in view.

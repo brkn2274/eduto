@@ -285,3 +285,10 @@
     animation: none;
   }
 }
+
+/* Link to the ISEE calculator in the result (the card is cream, so forest instead of lime) */
+.finder__isee {
+  justify-self: start;
+  margin-top: 4px;
+  color: var(--forest);
+}

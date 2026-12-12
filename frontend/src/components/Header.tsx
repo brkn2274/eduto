@@ -75,7 +75,7 @@ export function Header() {
 
         <nav className="header__nav" aria-label="Ana menü">
           <ul>
-            {nav.map((item) => (
+            {nav.filter((item) => item.inHeader !== false).map((item) => (
               <li key={item.href}>
                 <a href={item.href} aria-current={current === item.href ? "location" : undefined}>
                   {item.label}

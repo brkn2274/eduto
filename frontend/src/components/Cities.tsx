@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { cities } from "../content";
 import { Frame } from "./ui/Frame";
 import { Heading } from "./ui/Heading";
+import { useSwipeHint } from "../hooks";
 import "./Cities.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -11,6 +12,7 @@ export function Cities() {
   const [first, setFirst] = useState(0);
   const [perView, setPerView] = useState(1);
   const total = cities.items.length;
+  useSwipeHint(trackRef, "sehirler");
 
   const measure = useCallback(() => {
     const track = trackRef.current;

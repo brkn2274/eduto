@@ -695,3 +695,18 @@ ol {
     transform: none;
   }
 }
+
+/* One-time "swipe me" nudge on sideways lists (hooks.ts → useSwipeHint) */
+@keyframes swipe-hint {
+  0%,
+  100% {
+    transform: none;
+  }
+  35%,
+  55% {
+    transform: translateX(-34px);
+  }
+}
+.swipe-hint {
+  animation: swipe-hint 1.3s var(--ease) 0.3s 1;
+}

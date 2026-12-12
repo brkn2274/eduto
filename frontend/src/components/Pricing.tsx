@@ -30,6 +30,11 @@ export function Pricing() {
                 <h3 id={`listino-${g.id}`}>{g.title}</h3>
                 <p lang="it">{g.titleIt}</p>
               </header>
+              {"tool" in g && g.tool && (
+                <a className="link listino__tool" href={g.tool.href}>
+                  {g.tool.label} <Arrow />
+                </a>
+              )}
 
               {g.packages.map((p) => (
                 <article className="listino__item" key={p.id}>
