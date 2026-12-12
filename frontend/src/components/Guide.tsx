@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { guide } from "../content";
 import { Frame } from "./ui/Frame";
 import { Arrow, Heading } from "./ui/Heading";
+import { CopyLink } from "./ui/CopyLink";
 import { Icon } from "./ui/Icon";
 import "./Guide.css";
 
@@ -142,7 +143,8 @@ export function Guide() {
                   <dl className="guide__terms">
                     {topic.terms.map((t) => (
                       <div key={t.term}>
-                        <dt lang="it">{t.term}</dt>
+                        {/* Only the glossary terms are Italian; the Torino tab's headings are Turkish */}
+                        <dt lang={topic.id === "sozluk" ? "it" : undefined}>{t.term}</dt>
                         <dd>{t.meaning}</dd>
                       </div>
                     ))}
@@ -158,11 +160,12 @@ export function Guide() {
                 <p className="guide__sources">
                   <span>Kaynak</span>
                   {topic.sources.map((src) => (
-                    <a key={src.url} href={src.url} target="_blank" rel="noopener" lang="it">
+                    <a key={src.url} href={src.url} target="_blank" rel="noopener">
                       {src.label}
                     </a>
                   ))}
                 </p>
+                <CopyLink hash={`rehber-${topic.id}`} title={topic.title} className="guide__copy" />
               </div>
 
               <nav className="guide__pager" aria-label="Rehber sayfaları">

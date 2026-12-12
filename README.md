@@ -101,6 +101,8 @@ Form ayrıca "Bizi nereden duydunuz?" bilgisini kaydeder (CSV'de `source` sütun
 
 **Instagram bio linki:** `https://eduto.onrender.com/?utm_source=instagram` yazın. Bu linkten gelenlerde "Bizi nereden duydunuz?" alanı kendiliğinden "Instagram" olarak seçilir; böylece başvuruların kaçının Instagram'dan geldiğini görürsünüz. Google reklamları için `?utm_source=google` kullanılabilir.
 
+**SSS ve rehber linkleri:** Her SSS cevabının ve rehber konusunun altında "Bağlantıyı kopyala" var. Instagram DM'de soru soran birine doğrudan o cevabın linkini gönderebilirsiniz (ör. `https://eduto.onrender.com/#sss-burs-tahmini`, `https://eduto.onrender.com/#rehber-vize`). Link açılınca cevap kendiliğinden açılır.
+
 **WhatsApp yedeği:** Form gönderildikten sonra ziyaretçiye "WhatsApp'tan da gönder" düğmesi çıkar; cevaplar hazır bir mesaj olarak `site.ts` içindeki numaraya gider. Form sunucuya ulaşamazsa (ör. ücretsiz Render uyanırken) hata mesajının yanında aynı bağlantı görünür. Ücretsiz planda veritabanı silinebildiği için bu, başvuruların kaybolmamasını sağlar.
 
 API dokümantasyonu: `http://localhost:8000/api/docs`

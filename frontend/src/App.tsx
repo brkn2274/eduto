@@ -19,10 +19,11 @@ import { Posts } from "./components/Posts";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { MobileBar } from "./components/MobileBar";
-import { useReveal } from "./hooks";
+import { useReveal, useSpotlight } from "./hooks";
 
 export default function App() {
   useReveal();
+  useSpotlight();
   return (
     <>
       <a className="skip-link" href="#main">

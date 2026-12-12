@@ -470,7 +470,8 @@ ol {
 }
 
 /* ------------------------------------------------------------------
-   Textures: paper on light sections, velvet grain on dark ones
+   Textures: paper with wood-like fibres on light sections, velvet grain on dark ones.
+   These are a deliberate part of the look; QA checks they are still applied.
 ------------------------------------------------------------------- */
 .section--light,
 .section--paper,
@@ -490,8 +491,12 @@ ol {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--tex-velvet) 0 0 / 200px 200px;
-  opacity: 0.35;
+  /* light velvet speckle + dark speckle + wood-like fibres (keep: part of the look, see docs/SITE-OZELLIKLERI.md) */
+  background:
+    var(--tex-velvet) 0 0 / 200px 200px,
+    var(--tex-shade) 0 0 / 220px 220px,
+    var(--tex-fibre-dark) 0 0 / 600px 300px;
+  opacity: 0.5;
   pointer-events: none;
 }
 .footer {
@@ -582,5 +587,111 @@ ol {
     content: " (" attr(href) ")";
     font-size: 9pt;
     word-break: break-all;
+  }
+}
+
+/* "Bağlantıyı kopyala" under an FAQ answer or a guide topic (ui/CopyLink.tsx) */
+.copy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--forest);
+  cursor: pointer;
+}
+.copy-link::before {
+  content: "#";
+  font: italic 500 16px/1 var(--serif);
+  letter-spacing: 0;
+}
+.copy-link span {
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--forest-rgb) / 0.35);
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--dur) var(--ease);
+}
+.copy-link:hover span {
+  text-decoration-color: currentColor;
+}
+.section--deep .copy-link,
+.guide .copy-link {
+  color: var(--lime-soft);
+}
+.guide .copy-link span {
+  text-decoration-color: rgb(var(--lime-soft-rgb) / 0.4);
+}
+
+/* ------------------------------------------------------------------
+   Cursor light on cards (hooks.ts → useSpotlight). Mouse only; the glow
+   sits between the card's paper/velvet and its text.
+------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  .services__item,
+  .uni,
+  .listino {
+    position: relative;
+    isolation: isolate;
+  }
+  .services__item::before,
+  .uni::before,
+  .listino::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--lime-rgb) / 0.13), transparent 70%);
+    transition: opacity 0.45s var(--ease);
+  }
+  .uni::before,
+  .listino::before {
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--lime-rgb) / 0.28), transparent 70%);
+  }
+  .services__item:hover::before,
+  .uni:hover::before,
+  .listino:hover::before {
+    opacity: 1;
+  }
+
+  /* Price cards lift a little and get a thin lime edge */
+  .listino {
+    transition:
+      transform 0.45s var(--ease),
+      box-shadow 0.45s var(--ease);
+  }
+  .listino:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 0 0 1px rgb(var(--lime-rgb) / 0.75),
+      0 26px 44px -26px rgba(40, 30, 10, 0.5);
+  }
+}
+
+/* The live dot in "2027/28 başvuru dönemi" breathes (stops with reduced motion) */
+@keyframes live-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgb(var(--lime-rgb) / 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(var(--lime-rgb) / 0);
+  }
+}
+.hero__season::before {
+  animation: live-dot 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__season::before {
+    animation: none;
+  }
+  .listino:hover {
+    transform: none;
   }
 }

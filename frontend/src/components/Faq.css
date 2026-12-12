@@ -65,8 +65,11 @@ details[open] .faq__icon::after {
 
 .faq__a p {
   max-width: 40em;
-  padding: 0 40px 22px 0;
+  padding: 0 40px 10px 0;
   color: var(--ink-soft);
+}
+.faq__copy {
+  margin-bottom: 16px;
 }
 
 /* Smooth open/close where the browser supports it */

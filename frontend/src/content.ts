@@ -550,50 +550,62 @@ export const faqs = {
   titleEmphasis: "sorular.",
   items: [
     {
+      id: "italyanca",
       q: "İtalyanca bilmem gerekiyor mu?",
       a: "Hayır. Pek çok lisans ve yüksek lisans programı tamamen İngilizce. İtalyanca programlar için genellikle B1–B2 seviyesinde belge istenir. Günlük hayatınız için temel düzeyde İtalyanca öğrenmenizi öneririz.",
     },
     {
+      id: "maliyet",
       q: "İtalya'da okumanın maliyeti nedir?",
       a: "Devlet üniversitelerinde katkı payı aile gelirine göre hesaplanır ve özel üniversitelere kıyasla oldukça düşüktür. Yaşam maliyeti ise şehre göre değişir. Ön görüşmede bütçenize göre gerçekçi bir tablo çıkarıyoruz.",
     },
     {
+      id: "burs-sartlari",
       q: "Burs almak için şartlar neler?",
       a: "DSU bölgesel bursları ağırlıklı olarak aile gelir ve varlıklarına (ISEE parificato) ve ilerleyen yıllarda akademik başarınıza bağlıdır. Belgelerin Türkiye'de hazırlanıp tercüme ve apostil işlemlerinin yapılması gerekir. Süreci baştan sona birlikte yürütüyoruz.",
     },
     {
+      id: "ne-zaman",
       q: "Ne zaman başlamalıyım?",
       a: "Eylül döneminde başlamak istiyorsanız ideal olarak 10–12 ay önce. Başvuru pencereleri üniversiteye göre kasım ile nisan arasında açılır. Erken başlamak hem seçenekleri hem burs şansını artırır.",
     },
     {
+      id: "mezun-olmadan",
       q: "Henüz mezun olmadım, başvurabilir miyim?",
       a: "Evet. Çoğu üniversite son sınıf öğrencilerinden başvuru kabul eder. Diplomanızı kayıt aşamasında teslim edersiniz.",
     },
     {
+      id: "on-gorusme",
       q: "Ön görüşme ücretli mi?",
       a: "Hayır, ilk görüşme ücretsizdir. Hedeflerinizi ve profilinizi dinliyor, size uygun yol haritasını ve hizmet kapsamını konuşuyoruz. Herhangi bir taahhüt gerekmez.",
     },
     {
+      id: "bolumler",
       q: "Hangi bölümler için destek veriyorsunuz?",
       a: "Mühendislik ve mimarlıktan işletme, tasarım, beşeri ve sağlık bilimlerine kadar bütün alanlarda lisans ve yüksek lisans başvurularına destek veriyoruz. Tıp gibi giriş sınavı olan programlarda sınav takvimini de birlikte planlıyoruz.",
     },
     {
+      id: "ingilizce",
       q: "İngilizce yeterlilik belgesi şart mı?",
       a: "İngilizce programların çoğu B2 düzeyini belgelemenizi ister; IELTS, TOEFL ya da üniversitenin kabul ettiği diğer sertifikalar olabilir. Gereken puan programa göre değişir. Belgeniz yoksa başvuru takviminize göre sınav hazırlığını birlikte planlarız.",
     },
     {
+      id: "vize-suresi",
       q: "Vize süreci ne kadar sürer?",
       a: "Universitaly ön kaydınız üniversite tarafından onaylandıktan sonra konsolosluk randevusu alınır. Randevu yoğunluğu yaz aylarında artar; bu yüzden ön kaydı erken tamamlamak ve dosyayı randevudan önce hazır etmek en önemli adımdır. 2027/28 için son başvuru tarihi 31 Ekim 2027'dir.",
     },
     {
+      id: "burs-tahmini",
       q: "Burs alıp alamayacağımı önceden öğrenebilir miyim?",
       a: "Yaklaşık olarak evet. Bölgesel burslar ailenin gelir ve varlıklarından hesaplanan ISEE değerine bakar; Torino'daki EDISU için 2026/27 sınırı 26.306,25 €'dur. Sayfadaki ISEE hesaplayıcıya ailenizin yıllık gelirini, birikimini ve evlerini girerek tahmini değerinizi ve olası burs tutarını görebilirsiniz. Kesin değeri, belgeleriniz hazır olduğunda CAF hesaplar.",
     },
     {
+      id: "denklik",
       q: "Dichiarazione di Valore mı, CIMEA belgesi mi?",
       a: "İkisi de diplomanızın İtalya'daki karşılığını gösterir. Dichiarazione di Valore İtalyan konsolosluğundan alınır ve randevu gerektirir; CIMEA belgesi ise CIMEA'nın sitesinden çevrim içi istenir. Çoğu üniversite CIMEA belgesini Dichiarazione di Valore yerine kabul ediyor, ama kabul ettiği belgeyi her üniversite kendi ilanında yazar. Hangisinin size daha hızlı olacağına başvurduğunuz üniversitelere göre birlikte karar veririz.",
     },
     {
+      id: "ucret",
       q: "Danışmanlık ücreti nasıl belirleniyor?",
       a: "Hizmetlerimiz paketler halinde ve fiyatları sitede açıkça yazıyor: okul ve bölüm önerisi 150 €, başvuru dosyası 275 €, burs belge kontrolü 80 €, burs başvuru desteği 350 €, ev ziyareti 100 €. Ön görüşme ücretsizdir; ihtiyacınıza uygun paketi birlikte seçeriz. Sürpriz maliyet yok.",
     },

@@ -50,3 +50,29 @@ export function useAnyInView(selectors: string[], rootMargin = "0px") {
   }, [selectors.join("|"), rootMargin]);
   return inView;
 }
+
+/**
+ * Cursor light on cards: the hovered card gets --mx / --my (pointer position inside it) and CSS draws
+ * a soft radial glow there. Mouse and trackpad only; one listener for the whole page.
+ */
+export function useSpotlight(selector = ".services__item, .uni, .listino") {
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let frame = 0;
+    const onMove = (e: PointerEvent) => {
+      const card = (e.target as Element | null)?.closest<HTMLElement>(selector);
+      if (!card) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${Math.round(e.clientX - r.left)}px`);
+        card.style.setProperty("--my", `${Math.round(e.clientY - r.top)}px`);
+      });
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      document.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(frame);
+    };
+  }, [selector]);
+}

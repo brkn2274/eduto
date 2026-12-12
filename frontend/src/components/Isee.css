@@ -478,3 +478,25 @@
     transition: none;
   }
 }
+
+/* "≈ 23.771 €" under a lira amount, "≈ 60.000 € sayılır" under square metres */
+.isee__eur {
+  margin-top: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+.isee__print {
+  justify-self: start;
+  min-height: 40px;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+@media print {
+  .isee__print,
+  .isee__cta,
+  .isee__reset {
+    display: none !important;
+  }
+}

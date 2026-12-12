@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent,
 import { contact, pricing, proverb, upcomingTerms } from "../content";
 import { PREFILL_EVENT, type Prefill } from "./Finder";
 import { PACKAGE_EVENT, packageLabel } from "./Pricing";
+import { emailSuggestion } from "../email";
 import { site, whatsappUrl } from "../site";
 import { Arrow, Heading, Tricolore } from "./ui/Heading";
 import "./Contact.css";
@@ -251,6 +252,7 @@ export function Contact() {
   }
 
   const firstName = form.name.trim().split(/\s+/)[0];
+  const mailHint = emailSuggestion(form.email);
   const summaryUrl = whatsappSummary(form, levels.find((l) => l.value === form.level)?.label ?? "");
 
   return (
@@ -361,18 +363,29 @@ export function Contact() {
                 <Field label="Ad Soyad" error={errors.name}>
                   <input name="name" autoComplete="name" value={form.name} onChange={set("name")} aria-invalid={!!errors.name} required />
                 </Field>
-                <Field label="E-posta" error={errors.email}>
-                  <input
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    value={form.email}
-                    onChange={set("email")}
-                    aria-invalid={!!errors.email}
-                    required
-                  />
-                </Field>
+                <div className="form__email">
+                  <Field label="E-posta" error={errors.email}>
+                    <input
+                      name="email"
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      value={form.email}
+                      onChange={set("email")}
+                      aria-invalid={!!errors.email}
+                      aria-describedby={mailHint ? "email-hint" : undefined}
+                      required
+                    />
+                  </Field>
+                  {mailHint && (
+                    <p className="form__suggest" id="email-hint" aria-live="polite">
+                      Bunu mu demek istediniz?{" "}
+                      <button type="button" onClick={() => setForm((f) => ({ ...f, email: mailHint }))}>
+                        {mailHint}
+                      </button>
+                    </p>
+                  )}
+                </div>
               </div>
 
               <fieldset className="form__choice">

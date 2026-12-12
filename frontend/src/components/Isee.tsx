@@ -141,7 +141,7 @@ export function Isee() {
 
               <fieldset>
                 <legend>Gelir</legend>
-                <Money label="Hanenin yıllık brüt geliri" hint="bütün çalışanların ve emeklilerin toplamı" value={v.income} onChange={(n) => set("income", n)} />
+                <Money label="Hanenin yıllık brüt geliri" hint="bütün çalışanların ve emeklilerin toplamı" value={v.income} rate={v.rate} onChange={(n) => set("income", n)} />
                 <div className="isee__choice" role="radiogroup" aria-label="Ailenin oturduğu ev">
                   <span className="isee__choice-label">Aileniz nerede oturuyor?</span>
                   <div>
@@ -153,17 +153,17 @@ export function Isee() {
                     ))}
                   </div>
                 </div>
-                {v.housing === "rent" && <Money label="Yıllık kira" hint="gelirden düşülür" value={v.rent} onChange={(n) => set("rent", n)} />}
+                {v.housing === "rent" && <Money label="Yıllık kira" hint="gelirden düşülür" value={v.rent} rate={v.rate} onChange={(n) => set("rent", n)} />}
               </fieldset>
 
               <fieldset>
                 <legend>Varlıklar</legend>
-                <Money label="Banka hesapları ve birikimler" hint="yıl sonundaki toplam" value={v.savings} onChange={(n) => set("savings", n)} />
+                <Money label="Banka hesapları ve birikimler" hint="yıl sonundaki toplam" value={v.savings} rate={v.rate} onChange={(n) => set("savings", n)} />
                 <div className="isee__row">
                   {v.housing === "own" && <Area label="Oturduğunuz ev" value={v.homeSqm} onChange={(n) => set("homeSqm", n)} />}
                   <Area label="Başka ev, dükkân, yazlık" hint="toplam" value={v.otherSqm} onChange={(n) => set("otherSqm", n)} />
                 </div>
-                <Money label="Evler için kalan kredi borcu" hint="varsa" value={v.mortgage} onChange={(n) => set("mortgage", n)} />
+                <Money label="Evler için kalan kredi borcu" hint="varsa" value={v.mortgage} rate={v.rate} onChange={(n) => set("mortgage", n)} />
               </fieldset>
 
               <details className="isee__more">
@@ -309,6 +309,9 @@ export function Isee() {
                 <a className="btn btn--lime isee__cta" href="#iletisim" onClick={prefill}>
                   Burs dosyamı hazırlayalım <Arrow />
                 </a>
+                <button type="button" className="link isee__print" onClick={() => window.print()}>
+                  Sonucu yazdır ya da PDF olarak kaydet
+                </button>
               </>
             )}
             <p className="isee__note">{isee.yearNote}</p>
@@ -340,7 +343,7 @@ function Stepper({ label, hint, value, min, max, onChange }: { label: string; hi
   );
 }
 
-function Money({ label, hint, value, onChange }: { label: string; hint?: string; value: number; onChange: (n: number) => void }) {
+function Money({ label, hint, value, rate, onChange }: { label: string; hint?: string; value: number; rate: number; onChange: (n: number) => void }) {
   const id = useId();
   return (
     <div className="isee__field">
@@ -348,9 +351,14 @@ function Money({ label, hint, value, onChange }: { label: string; hint?: string;
         {label} {hint && <span className="isee__hint">{hint}</span>}
       </label>
       <div className="isee__input">
-        <input id={id} inputMode="numeric" autoComplete="off" placeholder="0" maxLength={15} value={grouped(value)} onChange={(e) => onChange(digits(e.target.value))} />
+        <input id={id} inputMode="numeric" autoComplete="off" placeholder="0" maxLength={15} value={grouped(value)} onChange={(e) => onChange(digits(e.target.value))} aria-describedby={value > 0 ? `${id}-eur` : undefined} />
         <span>TL</span>
       </div>
+      {value > 0 && rate > 0 && (
+        <span className="isee__eur" id={`${id}-eur`}>
+          ≈ {eur(value / rate)}
+        </span>
+      )}
     </div>
   );
 }
@@ -363,9 +371,14 @@ function Area({ label, hint, value, onChange }: { label: string; hint?: string; 
         {label} {hint && <span className="isee__hint">{hint}</span>}
       </label>
       <div className="isee__input">
-        <input id={id} inputMode="numeric" autoComplete="off" placeholder="0" maxLength={7} value={grouped(value)} onChange={(e) => onChange(digits(e.target.value))} />
+        <input id={id} inputMode="numeric" autoComplete="off" placeholder="0" maxLength={7} value={grouped(value)} onChange={(e) => onChange(digits(e.target.value))} aria-describedby={value > 0 ? `${id}-eur` : undefined} />
         <span>m²</span>
       </div>
+      {value > 0 && (
+        <span className="isee__eur" id={`${id}-eur`}>
+          ≈ {eur(value * iseeRules.perSqm)} sayılır
+        </span>
+      )}
     </div>
   );
 }

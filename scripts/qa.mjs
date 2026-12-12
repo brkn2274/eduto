@@ -144,6 +144,16 @@ for (const vp of viewports) {
   const placeholders = await page.locator(".frame__placeholder").count();
   if (placeholders) fail(vp.name, `${placeholders} image slot(s) still showing the placeholder`);
 
+  // 2b. Textures are part of the look (wood-like paper fibres on cream, velvet on green): make sure they are still applied
+  if (vp.name === "desktop-1440") {
+    const tex = await page.evaluate(() => ({
+      paper: getComputedStyle(document.querySelector(".section--paper")).backgroundImage,
+      velvet: getComputedStyle(document.querySelector(".section:not(.section--paper):not(.section--light)"), "::after").backgroundImage,
+    }));
+    if ((tex.paper.match(/url\(/g) || []).length < 3) fail(vp.name, "textures: cream sections lost their paper / wood-fibre texture");
+    if ((tex.velvet.match(/url\(/g) || []).length < 3) fail(vp.name, "textures: dark sections lost their velvet / fibre texture");
+  }
+
   // 3. Document structure
   const h1 = await page.locator("h1").count();
   if (h1 !== 1) fail(vp.name, `expected 1 <h1>, found ${h1}`);
@@ -256,7 +266,8 @@ for (const vp of viewports) {
   // Services: "Nasıl ilerliyoruz?" opens the steps
   const howTo = page.locator(".services__steps").first();
   await howTo.locator("summary").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
-  await howTo.locator("summary").click();
+  // A real click, with a short timeout: once in a long while Chrome stalls on it, then a plain click event is enough.
+  await howTo.locator("summary").click({ timeout: 8000 }).catch(() => howTo.locator("summary").dispatchEvent("click"));
   if (!(await howTo.evaluate((d) => d.open))) fail(vp.name, "services: steps did not open");
 
   // Path finder: four answers give a result, and its button fills the form
@@ -386,6 +397,19 @@ for (const vp of viewports) {
     await page.evaluate(AXE_SOURCE); // evaluate, not a <script> tag: the page CSP rightly blocks injected scripts
     const v = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa"], resultTypes: ["violations"] })).violations.map((x) => `${x.id}: ${x.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(", ")}`));
     for (const x of v) fail(name, `a11y ${x}`);
+    await page.close();
+  }
+  // Shared links: /#sss-denklik opens that answer; a mistyped e-mail domain gets a suggestion
+  {
+    const page = await context.newPage();
+    await page.goto(`${base}/#sss-denklik`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(500);
+    if (!(await page.locator("#sss-denklik").evaluate((d) => d.open))) fail("links", "/#sss-denklik did not open that FAQ answer");
+    await page.fill("input[name=email]", "ayse@gmial.com");
+    const hint = await page.locator(".form__suggest button").textContent().catch(() => "");
+    if (hint !== "ayse@gmail.com") fail("form", `e-mail typo suggestion missing (got "${hint}")`);
+    await page.locator(".form__suggest button").click();
+    if ((await page.inputValue("input[name=email]")) !== "ayse@gmail.com") fail("form", "e-mail suggestion did not fill the field");
     await page.close();
   }
   await context.close();

@@ -4,7 +4,7 @@ Tasarım ve içerik üzerine 200 madde, rakip sitelerin incelemesinden sonra ekl
 
 | İşaret | Anlamı | Adet |
 |---|---|---|
-| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 167 |
+| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 176 |
 | ⏳ | Sizin kararınızı veya bilginizi bekliyor | 6 |
 | 🔜 | Önerilen sonraki adım | 59 |
 
@@ -176,7 +176,7 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 144. ✅ Form gönderilince odak başarı mesajına taşınıyor (QA kontrol ediyor).
 145. ✅ %200 yakınlaştırmada düzen kontrolü. **Yapıldı:** QA'ya %200 yakınlaştırma görünümü (640×450) eklendi; taşma ve erişilebilirlik testleri temiz.
 146. 🔜 “Hareketi azalt” açıkken tüm kaydırma animasyonlarının kapandığını doğrulamak.
-147. ✅ Rehberdeki İtalyanca terimlere de `lang="it"` vermek; doğru telaffuz edilsinler. **Yapıldı:** Sözlük terimleri, şehir bölgeleri, üniversite adları ve kaynak linklerinde lang="it" var.
+147. ✅ Rehberdeki İtalyanca terimlere de `lang="it"` vermek; doğru telaffuz edilsinler. **Yapıldı:** Sözlük terimleri, şehir bölgeleri ve üniversite adları İtalyanca işaretli. Aralık 2026'da düzeltildi: Torino sekmesindeki Türkçe başlıklar (Ulaşım, Konaklama…) ve karışık dilli kaynak adları yanlışlıkla İtalyanca işaretliydi, kaldırıldı.
 148. 🔜 Rakam ve birimlerin ekran okuyucuda doğal okunması (€ → avro).
 149. ✅ Mobil menü açıkken klavye odağının menüde kaldığını doğrulamak. **Yapıldı:** Mobil menü açıkken sayfanın geri kalanı devre dışı (inert); Tab menüden çıkmıyor, Esc kapatıyor.
 150. ✅ Erişilebilirlik beyanı sayfası. **Yapıldı:** `/erisilebilirlik` sayfası: hedef WCAG 2.2 AA, yapılanlar, test yöntemi, bilinen sınırlar ve geri bildirim yolu.
@@ -283,3 +283,15 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 230. ✅ Başarı ekranında WhatsApp düğmesi varken tekrarlanan "Instagram'dan yazın" cümlesi kaldırıldı.
 231. ✅ Lisans sekmesindeki giriş sınavlarına CEnT-S eklendi.
 232. ✅ Sayfalar ve `/api/health` HEAD isteğine de 200 dönüyor (önceden 405); link önizleme ve çalışma süresi izleme servisleri için. QA kontrol ediyor.
+
+## Aralık 2026: 4. tur
+
+233. ✅ Dokular korundu ve güçlendirildi: krem bölümlerdeki ahşap damarlı kâğıt dokusu aynen duruyor; yeni açık yeşil zeminde silikleşen koyu bölüm dokusu, açık ve koyu benek ile aynı ahşap damarlarının yeşil tonuyla eski belirginliğine getirildi. QA dokuların kaldırılmadığını kontrol ediyor.
+234. ✅ SSS'deki her sorunun kendi linki var (ör. `/#sss-burs-tahmini`); link açılınca o cevap açılıp ekrana gelir. Cevabın altındaki "Bağlantıyı kopyala" linki kopyalar, telefonda paylaşım menüsünü açar. Instagram DM'lerinde cevap göndermek için.
+235. ✅ Bilgi Rehberi'nde her konunun altında aynı "Bağlantıyı kopyala" düğmesi (`/#rehber-vize` gibi).
+236. ✅ E-posta yazım hatası önerisi: "gmial.com", "hotmal.com", "gmail.con" gibi adreslerde "Bunu mu demek istediniz? …@gmail.com" çıkar, tıklayınca düzeltir.
+237. ✅ ISEE hesaplayıcı: TL alanlarının altında avro karşılığı, m² alanlarının altında kaç avro sayıldığı görünüyor.
+238. ✅ ISEE sonucunda "Sonucu yazdır ya da PDF olarak kaydet" düğmesi.
+239. ✅ Kartlarda fareyi takip eden hafif ışık (hizmetler, üniversiteler, paketler); fiyat kartları üzerine gelince hafifçe kalkıp ince limon yeşili kenar alıyor. Yalnızca fare ile; dokunmatik ekranlarda yok.
+240. ✅ Hero'daki "başvuru dönemi" etiketinin noktası nefes alır gibi yanıp sönüyor; "hareketi azalt" açıkken durur.
+241. ✅ QA: SSS linkinin cevabı açması ve e-posta önerisi test ediliyor; nadiren takılan bir tıklama testi sağlamlaştırıldı.
