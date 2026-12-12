@@ -86,6 +86,7 @@ if (!base) {
 {
   const res = await fetch(`${base}/`);
   if (res.headers.get("x-content-type-options") !== "nosniff") fail("server", "security headers missing (X-Content-Type-Options)");
+  if ((await fetch(`${base}/`, { method: "HEAD" })).status !== 200) fail("server", "HEAD / should answer 200 (link previews and uptime monitors use it)");
   const missing = await fetch(`${base}/olmayan-bir-sayfa`);
   const body = await missing.text();
   if (missing.status !== 404 || !body.includes("bulunamadı")) fail("server", `unknown address should show the 404 page, got HTTP ${missing.status}`);

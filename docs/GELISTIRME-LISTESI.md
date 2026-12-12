@@ -4,7 +4,7 @@ Tasarım ve içerik üzerine 200 madde, rakip sitelerin incelemesinden sonra ekl
 
 | İşaret | Anlamı | Adet |
 |---|---|---|
-| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 166 |
+| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 167 |
 | ⏳ | Sizin kararınızı veya bilginizi bekliyor | 6 |
 | 🔜 | Önerilen sonraki adım | 59 |
 
@@ -282,3 +282,4 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 229. ✅ Uygulama manifestine açıklama, kapsam ve kategori; sayfaya hreflang etiketleri.
 230. ✅ Başarı ekranında WhatsApp düğmesi varken tekrarlanan "Instagram'dan yazın" cümlesi kaldırıldı.
 231. ✅ Lisans sekmesindeki giriş sınavlarına CEnT-S eklendi.
+232. ✅ Sayfalar ve `/api/health` HEAD isteğine de 200 dönüyor (önceden 405); link önizleme ve çalışma süresi izleme servisleri için. QA kontrol ediyor.

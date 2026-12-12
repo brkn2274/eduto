@@ -230,7 +230,7 @@ def _notify(lead_id: int, lead: LeadIn) -> None:
 # ---------------------------------------------------------------- routes
 
 
-@app.get("/api/health")
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 def health() -> dict[str, str]:
     return {"status": "ok"}
 
@@ -293,7 +293,8 @@ PAGE_ALIASES = {"yonetim": "yonetim.html", "kvkk": "kvkk.html", "erisilebilirlik
 if DIST.is_dir():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
-    @app.get("/{path:path}", include_in_schema=False)
+    # HEAD too: link previews and uptime monitors often check a page with HEAD before (or instead of) GET.
+    @app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     def spa(path: str) -> FileResponse:
         if path.startswith("api/"):
             raise HTTPException(status_code=404)
