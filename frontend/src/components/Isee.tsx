@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { isee, iseeRules, pricing } from "../content";
-import { computeIsee, grantFor, verdict, type Housing, type IseeInput } from "../isee";
+import { computeIsee, grantFor, parseRate, verdict, type Housing, type IseeInput } from "../isee";
 import { PREFILL_EVENT, type Prefill } from "./Finder";
 import { packageLabel } from "./Pricing";
 import { Arrow, Heading } from "./ui/Heading";
@@ -45,7 +45,7 @@ export function Isee() {
   const iseeText = same ? eur(r.iseeHigh) : `${eur(r.iseeLow)} – ${eur(r.iseeHigh)}`;
   const grantHigh = grantFor(r.iseeHigh, stem);
   const grantLow = grantFor(r.iseeLow, stem);
-  const grantText = grantHigh === grantLow ? eur(grantHigh) : `${eur(grantHigh)} – ${eur(grantLow)}`;
+  const grantText = grantHigh === grantLow ? eur(grantHigh) : grantHigh === 0 ? `en fazla ${eur(grantLow)}` : `${eur(grantHigh)} – ${eur(grantLow)}`;
 
   // Gauge: 0 … 1.6 × threshold (or the value, if higher)
   const max = Math.max(iseeRules.limits.isee * 1.6, r.iseeHigh * 1.05);
@@ -60,11 +60,19 @@ export function Isee() {
     window.dispatchEvent(new CustomEvent(PREFILL_EVENT, { detail }));
   };
 
-  const verdictText = {
-    below: "EDISU eşiğinin altında görünüyorsunuz.",
-    edge: "Sınırdasınız: sonuç hangi indirimlerin uygulandığına bağlı.",
-    above: "EDISU eşiğinin üstünde görünüyorsunuz.",
-  }[state];
+  // Say which of the two limits is the problem when only one of them is.
+  const iseeOk = r.iseeLow <= iseeRules.limits.isee;
+  const ispeOk = r.ispeLow <= iseeRules.limits.ispe;
+  const verdictText =
+    state === "below"
+      ? "EDISU eşiğinin altında görünüyorsunuz."
+      : state === "edge"
+        ? r.iseeHigh <= iseeRules.limits.isee
+          ? "ISEE uygun; varlık göstergesi (ISPE) ise hangi indirimlerin uygulandığına göre sınırda."
+          : "Sınırdasınız: sonuç hangi indirimlerin uygulandığına bağlı."
+        : iseeOk && !ispeOk
+          ? "ISEE uygun, ancak varlık göstergesi (ISPE) sınırı aşıyor."
+          : "EDISU eşiğinin üstünde görünüyorsunuz.";
 
   return (
     <section className="section section--paper isee" id="isee" aria-labelledby="isee-title">
@@ -134,8 +142,8 @@ export function Isee() {
                         value={rateText}
                         onChange={(e) => {
                           setRateText(e.target.value);
-                          const n = Number(e.target.value.replace(/\./g, "").replace(",", "."));
-                          if (n > 0) set("rate", n);
+                          const n = parseRate(e.target.value);
+                          if (n > 0 && n < 10000) set("rate", n);
                         }}
                       />
                       <span>TL</span>
@@ -297,7 +305,7 @@ function Money({ label, hint, value, onChange }: { label: string; hint?: string;
         {label} {hint && <span className="isee__hint">{hint}</span>}
       </label>
       <div className="isee__input">
-        <input id={id} inputMode="numeric" autoComplete="off" placeholder="0" value={grouped(value)} onChange={(e) => onChange(digits(e.target.value))} />
+        <input id={id} inputMode="numeric" autoComplete="off" placeholder="0" maxLength={15} value={grouped(value)} onChange={(e) => onChange(digits(e.target.value))} />
         <span>TL</span>
       </div>
     </div>
@@ -312,7 +320,7 @@ function Area({ label, hint, value, onChange }: { label: string; hint?: string; 
         {label} {hint && <span className="isee__hint">{hint}</span>}
       </label>
       <div className="isee__input">
-        <input id={id} inputMode="numeric" autoComplete="off" placeholder="0" value={grouped(value)} onChange={(e) => onChange(digits(e.target.value))} />
+        <input id={id} inputMode="numeric" autoComplete="off" placeholder="0" maxLength={7} value={grouped(value)} onChange={(e) => onChange(digits(e.target.value))} />
         <span>m²</span>
       </div>
     </div>

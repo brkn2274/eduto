@@ -91,6 +91,36 @@ function termHint(term: string, now = new Date()): string {
   return `${lead} süre kısa, bazı üniversitelerde son tarihler geçmiş olabilir. Hemen konuşalım.`;
 }
 
+/** ?utm_source=instagram (bio link) or ?ref=google → the matching "Bizi nereden duydunuz?" answer. */
+function sourceFromUrl(): string {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const from = (q.get("utm_source") || q.get("ref") || "").toLowerCase();
+    if (from.startsWith("ig") || from.includes("instagram")) return "Instagram";
+    if (from.includes("google")) return "Google";
+  } catch {
+    /* no window.location (tests) */
+  }
+  return "";
+}
+
+/** The answers as a WhatsApp message, so a request also reaches us when the form cannot be sent. */
+function whatsappSummary(f: FormState, levelLabel: string): string {
+  if (!site.whatsapp) return "";
+  const lines = [
+    "Merhaba! Sitedeki ön görüşme formunu doldurdum:",
+    `Ad: ${f.name.trim()}`,
+    f.email.trim() && `E-posta: ${f.email.trim()}`,
+    f.phone.trim() && `Telefon: ${f.phone.trim()}`,
+    levelLabel && `Seviye: ${levelLabel}`,
+    f.field.trim() && `Alan: ${f.field.trim()}`,
+    f.term && `Dönem: ${f.term}`,
+    f.package && `Paket: ${f.package}`,
+    f.message.trim() && `Not: ${f.message.trim().slice(0, 400)}`,
+  ].filter(Boolean);
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
 const levels: { value: Level; label: string }[] = [
   { value: "lisans", label: "Lisans" },
   { value: "yuksek-lisans", label: "Yüksek Lisans" },
@@ -124,7 +154,10 @@ function validate(f: FormState): Errors {
 }
 
 export function Contact() {
-  const [form, setForm] = useState<FormState>(loadDraft);
+  const [form, setForm] = useState<FormState>(() => {
+    const draft = loadDraft();
+    return draft.source ? draft : { ...draft, source: sourceFromUrl() };
+  });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const terms = useMemo(() => [...upcomingTerms(), "Henüz belli değil"], []);
@@ -218,6 +251,7 @@ export function Contact() {
   }
 
   const firstName = form.name.trim().split(/\s+/)[0];
+  const summaryUrl = whatsappSummary(form, levels.find((l) => l.value === form.level)?.label ?? "");
 
   return (
     <section className="section contact" id="iletisim" aria-labelledby="contact-title">
@@ -288,10 +322,21 @@ export function Contact() {
               <p>
                 Profilinizi inceleyip en kısa sürede size dönüş yapacağız. Acil bir sorunuz varsa Instagram'dan doğrudan yazabilirsiniz.
               </p>
+              {summaryUrl && (
+                <p className="contact__success-wa">
+                  Daha hızlı dönüş için cevaplarınızı WhatsApp'tan da iletebilirsiniz; mesaj hazır, yalnızca göndermeniz yeterli.
+                </p>
+              )}
               <div className="contact__success-actions">
-                <a className="btn btn--ink" href={site.instagram.dm} target="_blank" rel="noopener">
-                  Instagram'dan yaz <Arrow />
-                </a>
+                {summaryUrl ? (
+                  <a className="btn btn--ink" href={summaryUrl} target="_blank" rel="noopener">
+                    WhatsApp'tan da gönder <Arrow />
+                  </a>
+                ) : (
+                  <a className="btn btn--ink" href={site.instagram.dm} target="_blank" rel="noopener">
+                    Instagram'dan yaz <Arrow />
+                  </a>
+                )}
                 <a className="link" href={site.instagram.url} target="_blank" rel="noopener">
                   @{site.instagram.handle} takip edin <Arrow />
                 </a>
@@ -468,6 +513,14 @@ export function Contact() {
               {errors.form && (
                 <p className="form__error form__error--block" role="alert">
                   {errors.form}
+                  {summaryUrl && (
+                    <>
+                      {" "}
+                      <a className="form__error-link" href={summaryUrl} target="_blank" rel="noopener">
+                        Cevaplarınızı WhatsApp'tan gönderin
+                      </a>
+                    </>
+                  )}
                 </p>
               )}
 

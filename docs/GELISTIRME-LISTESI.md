@@ -1,12 +1,12 @@
 # Eduto: Geliştirme Listesi
 
-Tasarım ve içerik üzerine 200 madde ve rakip sitelerin incelemesinden sonra eklenenler. Her maddenin durumu dürüstçe işaretlendi:
+Tasarım ve içerik üzerine 200 madde, rakip sitelerin incelemesinden sonra eklenenler ve Aralık 2026'daki yeni palet turu. Her maddenin durumu dürüstçe işaretlendi:
 
 | İşaret | Anlamı | Adet |
 |---|---|---|
-| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 127 |
-| ⏳ | Sizin kararınızı veya bilginizi bekliyor | 6 |
-| 🔜 | Önerilen sonraki adım | 76 |
+| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 151 |
+| ⏳ | Sizin kararınızı veya bilginizi bekliyor | 7 |
+| 🔜 | Önerilen sonraki adım | 63 |
 
 Son kontrol: Aralık 2026. QA sonucu 5 ekran genişliğinde (360, 390, 768, 1024, 1440) 0 hata, 0 uyarı; axe-core erişilebilirlik taraması temiz.
 
@@ -22,12 +22,12 @@ Son kontrol: Aralık 2026. QA sonucu 5 ekran genişliğinde (360, 390, 768, 1024
 8. ✅ Neden İtalya: dergi sayfası düzeni; görsel tam yükseklikte, maddeler 2×2.
 9. ✅ Hizmetler: Romen rakamı ve ikon yuvası, daha sıkı kartlar; ikon olsun olmasın başlıklar aynı hizada.
 10. ✅ Süreç: masaüstünde 3×2 ızgara, tablette 2 sütun, mobilde dikey zaman çizgisi.
-11. ✅ Süreç: içinde bulunulan aya göre yalnızca tek bir adımda “Şu an” rozeti ve altın daire.
+11. ✅ Süreç: içinde bulunulan aya göre yalnızca tek bir adımda “Şu an” rozeti ve limon yeşili daire.
 12. ✅ Şehirler: sayaç (01–03 / 06), yuvarlak ileri/geri düğmeleri, şehir adlı sayfalama çizgileri.
 13. ✅ Şehir kartlarında yeşil numara etiketi.
 14. ✅ Bilgi Rehberi: yapışkan görsel, numaralı sekmeler, “önceki · 02 / 05 · sonraki” sayfalama.
 15. ✅ İletişim formuna İtalyan posta pulu: dişli kenar, üç renk şerit, “gratuito / Ücretsiz ön görüşme”.
-16. ✅ Header'ın altında okuma ilerlemesini gösteren ince altın çizgi.
+16. ✅ Header'ın altında okuma ilerlemesini gösteren ince limon yeşili çizgi.
 17. ✅ Footer'a motto eklendi: “Studiare in Italia, con metodo.”
 18. ✅ İletişim bölümüne İtalyan atasözü ve Türkçe karşılığı: “Chi ben comincia è a metà dell'opera.”
 19. ✅ Instagram gönderileri baskı kartı gibi: ince pasparto, altta hesap çubuğu ve “Aç →”.
@@ -37,7 +37,7 @@ Son kontrol: Aralık 2026. QA sonucu 5 ekran genişliğinde (360, 390, 768, 1024
 23. 🔜 Şehir kartlarında fotoğrafın üzerine gelince logo tarzında çizgi şehir illüstrasyonu.
 24. 🔜 Bölüm geçişlerinde ince altın ayraç (kitap süsü). Yalnızca 1–2 yerde, abartmadan.
 25. 🔜 Hero görselinin kemerine çok ince ikinci bir altın kontur (çerçeve içinde çerçeve).
-26. 🔜 Rakam ağırlıklı içerikler (maliyet tablosu eklenirse) için eşit genişlikli rakamlar.
+26. ✅ Rakam ağırlıklı içerikler (maliyet tablosu eklenirse) için eşit genişlikli rakamlar. **Yapıldı:** Fiyat listesi ve ISEE hesaplayıcıda eşit genişlikli rakamlar kullanılıyor.
 27. 🔜 Aynı tipografiyle basılabilir broşür (PDF): fuarlar ve veli görüşmeleri için.
 28. 🔜 Instagram şablonları ile site için tek sayfalık marka kılavuzu (renk, font, pul, ok).
 29. ✅ Markaya özel 404 sayfası (“Strada sbagliata.”); bilinmeyen adresler artık doğru 404 kodu dönüyor.
@@ -56,10 +56,10 @@ Son kontrol: Aralık 2026. QA sonucu 5 ekran genişliğinde (360, 390, 768, 1024
 39. 🔜 Pul motifini Instagram şablonlarında da kullanmak; site ile hesap aynı dili konuşur.
 40. ✅ Yüksek kontrast modunda kâğıt ve kadife dokular otomatik kapanıyor.
 41. 🔜 Form gönderildiğinde mühürlü zarf görselli “Başvurunuz alındı” ekranı.
-42. 🔜 Her şehir kartına o şehre özgü tek bir İtalyanca kelime (portici, Duomo, le due torri…).
+42. ✅ Her şehir kartına o şehre özgü tek bir İtalyanca kelime (portici, Duomo, le due torri…). **Yapıldı:** Her şehir kartında o şehre özgü bir İtalyanca kelime var: i portici, la Madonnina, le due torri, i sampietrini, il Bo, il Cupolone.
 43. ✅ Footer'da ofis adresi, e-posta ve WhatsApp satırı.
 44. 🔜 Rehberde kenar notu (marginalia) tarzında kısa ipuçları.
-45. 🔜 Mevsime göre değişen küçük detay: başvuru döneminde hero etiketinde “Başvurular açık”.
+45. ✅ Mevsime göre değişen küçük detay: başvuru döneminde hero etiketinde “Başvurular açık”. **Yapıldı:** Hero'da kasım–haziran arasında "2027/28 başvuru dönemi" etiketi çıkıyor; yıl kendiliğinden ilerliyor (content.ts → applicationSeason).
 
 ## İçerik
 
@@ -87,15 +87,15 @@ Son kontrol: Aralık 2026. QA sonucu 5 ekran genişliğinde (360, 390, 768, 1024
 67. ✅ Rehbere “Torino” sekmesi: kaynaklı örnek aylık bütçe tablosu (≈ 620–945 €), ulaşım (GTT, Piemove), konaklama, yemek, iklim. Diğer şehirler sonraki adım.
 68. ✅ Sınavlar: TOLC, CEnT-S, IMAT ve semestre filtro sözlükte; Üniversiteler bölümünde alana göre “genellikle istenen sınav” notu.
 69. 🔜 Yüksek lisans için not ortalaması ve ders eşleşmesi (CFU) açıklaması.
-70. 🔜 Dichiarazione di Valore ile CIMEA arasındaki fark, tek ekranda.
-71. 🔜 Codice fiscale nasıl alınır: adım adım.
-72. 🔜 Konaklama: yurt, ev arkadaşlığı, sözleşme türleri (contratto transitorio, 4+4).
+70. ✅ Dichiarazione di Valore ile CIMEA arasındaki fark, tek ekranda. **Yapıldı:** SSS'ye "Dichiarazione di Valore mı, CIMEA belgesi mi?" sorusu eklendi.
+71. ✅ Codice fiscale nasıl alınır: adım adım. **Yapıldı:** Sözlükte codice fiscale'nin nereden alındığı yazıyor (Agenzia delle Entrate, bazı konsolosluklar).
+72. ✅ Konaklama: yurt, ev arkadaşlığı, sözleşme türleri (contratto transitorio, 4+4). **Yapıldı:** Sözlüğe kira sözleşmesi türleri eklendi: contratto per studenti (6–36 ay), transitorio (1–18 ay), 4+4 ve 3+2.
 73. 🔜 Bölüm sayfaları: Mimarlık, Mühendislik, İşletme, Tıp.
 74. 🔜 Şehir sayfaları: “Torino'da okumak”, “Milano'da okumak”…
 75. 🔜 Veliler için bölüm: güvenlik, bütçe, süreç boyunca iletişim.
 76. 🔜 Başvuru takvimini PDF ya da takvime eklenebilir dosya (.ics) olarak sunmak.
 77. ✅ “Yol Bulucu”: 4 soruluk mini test (seviye, alan, İngilizce, bütçe); sonuçta uygun üniversiteler, kontrol listesi, önerilen paket; cevaplar forma kendiliğinden yazılır.
-78. 🔜 Yaklaşık burs hesaplayıcı (ISEE tahmini), açık bir uyarı notuyla.
+78. ✅ Yaklaşık burs hesaplayıcı (ISEE tahmini), açık bir uyarı notuyla. **Yapıldı:** ISEE hesaplayıcı eklendi (EDISU Piemonte 2026/27 ilanı, DPCM 159/2013), açık uyarı notuyla.
 79. ✅ Rehbere 16 terimlik “Sözlük” sekmesi eklendi: pre-iscrizione, Dichiarazione di Valore, CIMEA, CFU, ISEE parificato, codice fiscale…
 80. 🔜 “Notlar” bölümü: Instagram gönderilerinin uzun, aranabilir sürümleri.
 
@@ -109,7 +109,7 @@ Son kontrol: Aralık 2026. QA sonucu 5 ekran genişliğinde (360, 390, 768, 1024
 86. 🔜 Her rakamın yanında küçük bir kaynak tarihi (ör. “2026/27 genelgesi”).
 87. 🔜 Bakanlık genelgesi yayınlandığında (genellikle bahar) vize ve mali yeterlilik rakamlarını güncellemek.
 88. 🔜 Burs ilanları (bando) yayınlandığında (genellikle yaz) eşikleri güncellemek.
-89. 🔜 İçerikte tarih alanı tutup 12 aydan eski bilgi kalırsa QA'nın uyarı vermesi.
+89. ✅ İçerikte tarih alanı tutup 12 aydan eski bilgi kalırsa QA'nın uyarı vermesi. **Yapıldı:** `npm run qa` artık rehber 12 aydan, ISEE kuru 20 aydan eskiyse uyarı veriyor.
 90. 🔜 Türkiye'deki İtalyan konsoloslukları ve randevu süreci, resmi linklerle.
 91. 🔜 Apostil ve yeminli tercüme: Türkiye'de nerede, ne kadar sürede.
 92. 🔜 Türkiye'ye dönüşte YÖK denkliği: öğrencilerin sık sorduğu bir konu.
@@ -172,24 +172,24 @@ Son kontrol: Aralık 2026. QA sonucu 5 ekran genişliğinde (360, 390, 768, 1024
 140. ✅ QA'ya axe-core eklendi: her çalıştırmada WCAG 2.1 AA (kontrast, etiketler, ARIA) 5 ekran genişliğinde ölçülüyor.
 141. ✅ axe'in bulduğu kontrast sorunları düzeltildi: İtalyanca etiketler, şehir isimleri, “isteğe bağlı” notları, footer mottosu.
 142. 🔜 VoiceOver ile baştan sona dinleme testi.
-143. 🔜 Şehir kaydırıcısında değişen aralığın ekran okuyucuya duyurulması.
+143. ✅ Şehir kaydırıcısında değişen aralığın ekran okuyucuya duyurulması. **Yapıldı:** Şehir sayacı (01–03 / 06) aria-live ile duyuruluyor.
 144. ✅ Form gönderilince odak başarı mesajına taşınıyor (QA kontrol ediyor).
 145. 🔜 %200 yakınlaştırmada düzen kontrolü.
 146. 🔜 “Hareketi azalt” açıkken tüm kaydırma animasyonlarının kapandığını doğrulamak.
-147. 🔜 Rehberdeki İtalyanca terimlere de `lang="it"` vermek; doğru telaffuz edilsinler.
+147. ✅ Rehberdeki İtalyanca terimlere de `lang="it"` vermek; doğru telaffuz edilsinler. **Yapıldı:** Sözlük terimleri, şehir bölgeleri, üniversite adları ve kaynak linklerinde lang="it" var.
 148. 🔜 Rakam ve birimlerin ekran okuyucuda doğal okunması (€ → avro).
-149. 🔜 Mobil menü açıkken klavye odağının menüde kaldığını doğrulamak.
+149. ✅ Mobil menü açıkken klavye odağının menüde kaldığını doğrulamak. **Yapıldı:** Mobil menü açıkken sayfanın geri kalanı devre dışı (inert); Tab menüden çıkmıyor, Esc kapatıyor.
 150. 🔜 Erişilebilirlik beyanı sayfası.
 
 ## SEO ve paylaşım
 
-151. ✅ Asıl adres (canonical) tanımlı: https://eduto.it/
+151. ✅ Asıl adres (canonical) tanımlı: https://eduto.onrender.com/
 152. ✅ Open Graph ve Twitter kart etiketleri; paylaşım görseli 1200×630 ve tam adresle.
 153. ✅ Kurum için yapılandırılmış veri (EducationalOrganization), Instagram bağlantısıyla.
 154. ✅ SSS için yapılandırılmış veri (FAQPage); Google'da soru-cevap olarak görünebilir.
 155. ✅ Meta açıklama ve tarayıcı tema rengi.
 156. ✅ `robots.txt` ve `sitemap.xml` eklendi; /api/ arama motorlarına kapalı.
-157. ⏳ Alan adı: gönderilerinizde eduto.it görünüyor, siteye de o yazıldı. Farklıysa index.html, site.ts, robots.txt ve sitemap.xml güncellenmeli.
+157. ✅ Alan adı düzeltildi: eduto.it kayıtlı bir alan adı değil (Aralık 2026 kontrolü), bu yüzden paylaşım görseli ve Google adresi çalışmıyordu. Artık her yerde https://eduto.onrender.com yazıyor. Kendi alan adınızı alırsanız index.html, site.ts, robots.txt, sitemap.xml ve kvkk.html içinde değiştirin.
 158. 🔜 Google Search Console ve Bing Webmaster kaydı.
 159. 🔜 Google İşletme Profili (Via Camerana 8 adresiyle) açmak: haritada ve aramada görünür olmak için.
 160. 🔜 “Torino'da mimarlık okumak” gibi uzun aramalar için bölüm ve şehir sayfaları.
@@ -197,9 +197,9 @@ Son kontrol: Aralık 2026. QA sonucu 5 ekran genişliğinde (360, 390, 768, 1024
 162. 🔜 Rehber sayfaları için Article / HowTo yapılandırılmış verisi.
 163. 🔜 Instagram görsellerinin alternatif metinlerini gönderi metinleriyle zenginleştirmek.
 164. 🔜 İngilizce veya İtalyanca sürüm eklenirse hreflang etiketleri.
-165. 🔜 WhatsApp önizlemesi için kare paylaşım görseli.
+165. ✅ WhatsApp önizlemesi için kare paylaşım görseli. **Yapıldı:** Yeni paylaşım görseli: önemli kısım ortadaki kare alanda, WhatsApp'ın kare kırpmasında da okunuyor (`npm run og`).
 166. 🔜 Çerezsiz analitik (Plausible veya Umami): ziyaret ve form dönüşümü.
-167. 🔜 Instagram bio linkine kaynak etiketi (UTM); ziyaretlerin nereden geldiği ölçülür.
+167. ✅ Instagram bio linkine kaynak etiketi (UTM); ziyaretlerin nereden geldiği ölçülür. **Yapıldı:** Instagram bio linki `?utm_source=instagram` ile verilirse formdaki "Bizi nereden duydunuz?" alanı kendiliğinden "Instagram" olur.
 168. ✅ Forma “Bizi nereden duydunuz?” alanı (Instagram, Google, tavsiye, diğer); veritabanına ve CSV'ye kaydediliyor.
 169. 🔜 Çok sayfalı yapıya geçilirse iç linkleme ve breadcrumb.
 170. 🔜 Her yeni rehber içeriğinde sitemap tarihini güncellemek.
@@ -254,3 +254,18 @@ Son kontrol: Aralık 2026. QA sonucu 5 ekran genişliğinde (360, 390, 768, 1024
 207. ⏳ “Öğrenci deneyimleri” bölümü hazır ve gizli: gerçek, izinli yorum girilince görünür.
 208. 🔜 Ön görüşme için takvimden saat seçimi (Calendly benzeri).
 209. 🔜 Kısa video yorumlar (öğrenci izniyle) ve blog / “Notlar” bölümü.
+
+## Aralık 2026: yeni renk paleti ve 2. tur
+
+210. ✅ Renk paleti Instagram şablonlarına göre değişti: koyu yeşil `#224629`, orman yeşili `#2F5D37`, limon yeşili `#B2CE56`, krem `#F8EBD1`, kırmızı `#B12F3B`. 404, KVKK, yönetim sayfaları ve manifest dahil.
+211. ✅ Yeni koyu yeşil daha açık olduğu için alt bilgi ve kaynak satırlarındaki soluk yazılar koyulaştırıldı (axe kontrast testi temiz).
+212. ✅ İkonlar CSS maskesiyle çiziliyor: koyu zeminde limon yeşili, krem kartlarda orman yeşili.
+213. ✅ ISEE hesaplayıcı: kur alanı hem "50,48" hem "50.48" yazımını doğru okuyor.
+214. ✅ ISEE hesaplayıcı: yalnızca varlık sınırı (ISPE) aşıldığında bunu açıkça söylüyor; burs aralığının alt ucu 0 ise "en fazla … €" yazıyor.
+215. ✅ Form gönderildikten sonra "WhatsApp'tan da gönder" düğmesi: cevaplar hazır mesaj olarak gelir. Ücretsiz Render'da veritabanı silinebildiği için başvuru kaybolmaz.
+216. ✅ Form sunucuya ulaşamazsa hata mesajının yanında aynı WhatsApp bağlantısı çıkıyor.
+217. ✅ SSS'ye "Burs alıp alamayacağımı önceden öğrenebilir miyim?" eklendi; hesaplayıcıya yönlendiriyor. Google'daki soru-cevap verisine de kendiliğinden giriyor.
+218. ✅ Paylaşım görseli yeni paletle ve sitenin fontlarıyla yeniden üretildi; artık Türkçe başlık da içeriyor.
+219. ✅ GPT için yeni görsel promptları: yeni renkli logo amblemi ve SVG sürümü ([GORSEL-PROMPTLARI-3.md](GORSEL-PROMPTLARI-3.md)).
+220. ⏳ Logo görseli hâlâ altın renkli. Yeni renkli amblem hazır olunca menü, alt bilgi, favicon ve paylaşım görseli ondan yeniden üretilir.
+221. ⏳ Ücretsiz Render'da Telegram bildirimini açmak (Render → Environment). Açık değilse yeniden başlatmada silinen başvuruların haberi gelmez.

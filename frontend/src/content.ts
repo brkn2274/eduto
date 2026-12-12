@@ -212,6 +212,7 @@ export const cities = {
       dsu: "EDISU Piemonte",
       region: "Piemonte",
       image: "city-torino",
+      word: { it: "i portici", tr: "Şehrin kilometrelerce süren revaklı kaldırımları; yağmurda bile şemsiyesiz yürünür." },
       unis: ["Politecnico di Torino", "Università di Torino"],
       text: "Logomuzdaki Mole'nin şehri. Mühendislik, otomotiv ve tasarımın sakin başkenti; yaşam maliyeti büyük şehirlere göre makul.",
     },
@@ -220,6 +221,7 @@ export const cities = {
       dsu: "Üniversitelerin kendi DSU ofisleri",
       region: "Lombardia",
       image: "city-milano",
+      word: { it: "la Madonnina", tr: "Duomo'nun tepesindeki altın Meryem heykeli, Milano'nun sembolü." },
       unis: ["Politecnico di Milano", "Università degli Studi di Milano", "Bocconi"],
       text: "Moda, finans ve tasarımın merkezi. Uluslararası bir öğrenci topluluğu ve güçlü kariyer ağları.",
     },
@@ -228,6 +230,7 @@ export const cities = {
       dsu: "ER.GO",
       region: "Emilia-Romagna",
       image: "city-bologna",
+      word: { it: "le due torri", tr: "Asinelli ve Garisenda: şehrin simgesi iki ortaçağ kulesi." },
       unis: ["Università di Bologna"],
       text: "1088'den beri bir öğrenci şehri. Revaklar, kütüphaneler ve gece geç saate kadar süren sohbetler.",
     },
@@ -236,6 +239,7 @@ export const cities = {
       dsu: "DiSCo Lazio",
       region: "Lazio",
       image: "city-roma",
+      word: { it: "i sampietrini", tr: "Tarihi sokakları kaplayan küçük, koyu kesme taşlar." },
       unis: ["Sapienza", "Tor Vergata", "Roma Tre"],
       text: "Avrupa'nın en büyük üniversitelerinden biri, sonsuz bir açık hava müzesinin içinde.",
     },
@@ -244,6 +248,7 @@ export const cities = {
       dsu: "ESU Padova",
       region: "Veneto",
       image: "city-padova",
+      word: { it: "il Bo", tr: "Üniversitenin tarihî ana binası; adını yerinde bulunan eski bir handan alır." },
       unis: ["Università di Padova"],
       text: "1222'de kurulan, Galileo'nun ders verdiği üniversite. Venedik'e trenle yarım saat.",
     },
@@ -252,6 +257,7 @@ export const cities = {
       dsu: "DSU Toscana",
       region: "Toscana",
       image: "city-firenze",
+      word: { it: "il Cupolone", tr: "Brunelleschi'nin Duomo kubbesi; şehrin her yerinden görünür." },
       unis: ["Università di Firenze"],
       text: "Rönesans'ın beşiğinde mimarlık, sanat ve beşerî bilimler eğitimi.",
     },
@@ -457,10 +463,12 @@ export const guide = {
         { term: "ISEE parificato", meaning: "Yurt dışındaki gelir ve varlıkların İtalyan ölçütüne çevrilmiş hali; burs bunun üzerinden hesaplanır." },
         { term: "CAF", meaning: "ISEE gibi hesaplamaları ücretsiz ya da düşük ücretle yapan resmi yardım merkezleri." },
         { term: "Fuori sede", meaning: "Aile evinden uzakta, kirada yaşayan öğrenci; en yüksek burs bu gruba verilir." },
-        { term: "Codice fiscale", meaning: "İtalyan vergi numarası; kira, banka ve sağlık kaydı için gerekir." },
+        { term: "Codice fiscale", meaning: "İtalyan vergi numarası; kira, banka ve sağlık kaydı için gerekir. Pasaportla Agenzia delle Entrate ofisinden ücretsiz alınır; bazı İtalyan konsoloslukları gitmeden önce de verir." },
         { term: "Permesso di soggiorno", meaning: "Oturum izni; varıştan sonra 8 iş günü içinde başvurulur." },
         { term: "Questura", meaning: "Oturum izinlerini veren il emniyet müdürlüğü." },
         { term: "Sportello Amico", meaning: "Oturum izni kitinin teslim edildiği postane gişesi." },
+        { term: "Contratto per studenti", meaning: "Üniversite öğrencilerine özel kira sözleşmesi: 6 ile 36 ay arası (Legge 431/1998, md. 5). Bir dönemlik kısa kiralar için 1–18 aylık contratto transitorio kullanılır." },
+        { term: "4+4 / 3+2", meaning: "Uzun süreli standart kira sözleşmeleri (4 yıl + 4 yıl uzatma, ya da kirası belediye anlaşmasına bağlı 3 + 2). Öğrenciler için genellikle fazla uzundur; imzalamadan önce çıkış koşullarına bakın." },
       ],
       note: "Bir terimi listede bulamazsanız Instagram'dan sorun; bu sözlüğü sorularınızla büyütüyoruz.",
       sources: [
@@ -575,6 +583,14 @@ export const faqs = {
     {
       q: "Vize süreci ne kadar sürer?",
       a: "Universitaly ön kaydınız üniversite tarafından onaylandıktan sonra konsolosluk randevusu alınır. Randevu yoğunluğu yaz aylarında artar; bu yüzden ön kaydı erken tamamlamak ve dosyayı randevudan önce hazır etmek en önemli adımdır. 2027/28 için son başvuru tarihi 31 Ekim 2027'dir.",
+    },
+    {
+      q: "Burs alıp alamayacağımı önceden öğrenebilir miyim?",
+      a: "Yaklaşık olarak evet. Bölgesel burslar ailenin gelir ve varlıklarından hesaplanan ISEE değerine bakar; Torino'daki EDISU için 2026/27 sınırı 26.306,25 €'dur. Sayfadaki ISEE hesaplayıcıya ailenizin yıllık gelirini, birikimini ve evlerini girerek tahmini değerinizi ve olası burs tutarını görebilirsiniz. Kesin değeri, belgeleriniz hazır olduğunda CAF hesaplar.",
+    },
+    {
+      q: "Dichiarazione di Valore mı, CIMEA belgesi mi?",
+      a: "İkisi de diplomanızın İtalya'daki karşılığını gösterir. Dichiarazione di Valore İtalyan konsolosluğundan alınır ve randevu gerektirir; CIMEA belgesi ise CIMEA'nın sitesinden çevrim içi istenir. Çoğu üniversite CIMEA belgesini Dichiarazione di Valore yerine kabul ediyor, ama kabul ettiği belgeyi her üniversite kendi ilanında yazar. Hangisinin size daha hızlı olacağına başvurduğunuz üniversitelere göre birlikte karar veririz.",
     },
     {
       q: "Danışmanlık ücreti nasıl belirleniyor?",
@@ -804,4 +820,15 @@ export const contact = {
 export function upcomingTerms(now = new Date()): string[] {
   const first = now.getMonth() < 6 ? now.getFullYear() : now.getFullYear() + 1;
   return [`Eylül ${first}`, `Eylül ${first + 1}`];
+}
+
+/**
+ * Hero badge during the application season: November–June applications for the next
+ * September are under way (e.g. "2027/28 başvuru dönemi"). Empty in July–October.
+ */
+export function applicationSeason(now = new Date()): string {
+  const m = now.getMonth();
+  if (m >= 6 && m <= 9) return "";
+  const year = m >= 10 ? now.getFullYear() + 1 : now.getFullYear();
+  return `${year}/${String(year + 1).slice(2)} başvuru dönemi`;
 }

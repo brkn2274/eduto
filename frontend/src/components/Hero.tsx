@@ -1,17 +1,19 @@
 import { useEffect, useState } from "react";
-import { hero, universities } from "../content";
+import { applicationSeason, hero, universities } from "../content";
 import { site } from "../site";
 import { Frame } from "./ui/Frame";
 import { Arrow, Tricolore } from "./ui/Heading";
 import "./Hero.css";
 
 export function Hero() {
+  const season = applicationSeason();
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="wrap hero__grid">
         <div className="hero__copy">
           <p className="eyebrow eyebrow--rule hero__eyebrow" data-reveal>
             {hero.eyebrow}
+            {season && <span className="hero__season">{season}</span>}
           </p>
           <h1 className="display hero__title" id="hero-title" data-reveal style={{ ["--delay" as string]: "0.1s" }}>
             <span>{hero.titleStart}</span>

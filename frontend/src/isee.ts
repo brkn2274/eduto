@@ -113,3 +113,12 @@ export function grantFor(isee: number, stem: boolean): number {
   const bands = stem ? R.grantFuoriSedeStem : R.grantFuoriSede;
   return bands.find((b) => isee <= b.upTo)?.amount ?? 0;
 }
+
+/** "50,4838", "50.4838" and "50" all read as a rate; "1.234,5" too. */
+export function parseRate(text: string): number {
+  const t = text.trim().replace(/\s/g, "");
+  if (!t) return 0;
+  if (t.includes(",")) return Number(t.replace(/\./g, "").replace(",", "."));
+  const dots = t.split(".").length - 1;
+  return Number(dots === 1 ? t : t.replace(/\./g, ""));
+}

@@ -33,7 +33,7 @@ Bunlar küçük şeyler ama yapay zekâ işi gibi durmamak için önemli:
 1. **Logo:** B, C ve D'deki kule çizimi orijinal logo değil, yeniden çizilmiş. Kulenin gövdesinde anlamsız harfler var. Bunun yerine `frontend/public/brand/` klasöründeki gerçek logo dosyasını koyun.
 2. **A'daki defter ve mektup:** Defterde anlamsız İngilizce yazılar ("Lorem ipsum…") var. Mektup da mühürlü, imzalı sahte bir "Università" mektubu gibi görünüyor. Defter sayfalarını boş bırakın, mektubu da çıkarın; yerine pasaport, takvim ya da harita koyun. Sahte resmî belge görüntüsü güveni zedeler.
 3. **B'deki başlık:** "DSU BURSU" satırındaki **B** harfi bozuk; düzeltilmeli.
-4. **Alan adı:** A'nın köşesinde **eduto.it** yazıyor. Bu alan adı sizin değilse kaldırın. Sitenin şu anki adresi `eduto.onrender.com`.
+4. **Alan adı:** A'nın köşesinde **eduto.it** yazıyor. Bu alan adı kimseye kayıtlı değil (Aralık 2026), kaldırın ya da önce satın alın. Sitenin şu anki adresi `eduto.onrender.com`.
 5. **Fotoğraflardaki kişiler:** B ve C'deki öğrenciler yapay zekâyla üretilmiş. Reklam görseli olarak kullanılabilirler. Ama "Biz kimiz", ekip ya da öğrenci yorumu postlarında **asla** kullanılmamalılar; orada gerçek fotoğraf olmalı.
 6. **Hitap:** Şablonların ikisi "sen" diliyle yazılmış ("şansa bırakma", "Başvurunu Başlat"). D şablonu ve site ise "siz" diyor ("Bize ulaşın"). Birini seçin. Aşağıdaki metinler "siz" ile yazıldı; "sen" seçerseniz ekleri değiştirmek yeterli.
 

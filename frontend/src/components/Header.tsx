@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { nav } from "../content";
 import { site } from "../site";
 import { Arrow, Tricolore } from "./ui/Heading";
@@ -9,6 +9,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("");
   const [progress, setProgress] = useState(0);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
 
   // Highlight the menu item of the section in the middle of the screen
   useEffect(() => {
@@ -41,6 +43,14 @@ export function Header() {
 
   useEffect(() => {
     document.body.classList.toggle("is-locked", open);
+    // While the menu is open, the page behind it cannot be reached with Tab or a screen reader.
+    // .mobile-bar manages its own inert while hidden, so the previous value is put back on close.
+    const behind = Array.from(document.querySelectorAll<HTMLElement>("#main, .footer, .mobile-bar, .float-wa"));
+    const before = behind.map((el) => el.inert);
+    if (open) behind.forEach((el) => (el.inert = true));
+    // Focus stays on the "Kapat" button when opening; when closing from inside the menu it returns there.
+    if (!open && wasOpen.current && document.activeElement === document.body) toggleRef.current?.focus({ preventScroll: true });
+    wasOpen.current = open;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     const onResize = () => window.innerWidth >= 1024 && setOpen(false);
     window.addEventListener("keydown", onKey);
@@ -48,6 +58,7 @@ export function Header() {
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
+      if (open) behind.forEach((el, i) => (el.inert = before[i]));
     };
   }, [open]);
 
@@ -80,6 +91,7 @@ export function Header() {
 
         <button
           type="button"
+          ref={toggleRef}
           className="menu-toggle"
           aria-expanded={open}
           aria-controls="mobile-menu"

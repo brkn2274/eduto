@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /yonetim
 
-Sitemap: https://eduto.it/sitemap.xml
+Sitemap: https://eduto.onrender.com/sitemap.xml

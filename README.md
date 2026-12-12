@@ -32,6 +32,7 @@ npm start          # http://localhost:8000  (FastAPI hem siteyi hem API'yi sunar
 | `npm start` | Derlenmiş siteyi ve API'yi 8000 portunda sunar |
 | `npm run preview` | `build` + `start` |
 | `npm run images` | `frontend/images-src/` içindeki görselleri WebP'ye çevirir |
+| `npm run og` | Link önizleme görselini (`frontend/public/brand/og-image.jpg`) sitenin fontlarıyla yeniden çizer |
 | `npm run qa` | Derler, sunucuyu açar ve sayfayı 5 ekran genişliğinde Playwright ile test eder (bkz. aşağıda) |
 | `npm run setup:api` | Python ortamını yeniden kurar |
 
@@ -67,7 +68,7 @@ Kısaca: görseli doğru adla `frontend/images-src/` klasörüne koyun ve `npm r
 npm run qa
 ```
 
-Siteyi derler, geçici bir sunucu açar ve Chrome ile (bilgisayarınızdaki Chrome kullanılır) 360, 390, 768, 1024 ve 1440 piksel genişlikte şunları kontrol eder: konsol hataları, kırık görseller, alternatif metinler, yatay taşma, başlık yapısı, dokunma hedefleri, şehir kaydırıcısı, rehber sayfalama, SSS, form hataları ve gönderimi, mobil menü. Ekran görüntüleri ve rapor `qa-output/` klasörüne yazılır. Çalışan bir siteyi test etmek için: `QA_URL=https://eduto.it node scripts/qa.mjs`.
+Siteyi derler, geçici bir sunucu açar ve Chrome ile (bilgisayarınızdaki Chrome kullanılır) 360, 390, 768, 1024 ve 1440 piksel genişlikte şunları kontrol eder: konsol hataları, kırık görseller, alternatif metinler, yatay taşma, başlık yapısı, dokunma hedefleri, şehir kaydırıcısı, rehber sayfalama, SSS, form hataları ve gönderimi, mobil menü. Ekran görüntüleri ve rapor `qa-output/` klasörüne yazılır. Çalışan bir siteyi test etmek için: `QA_URL=https://eduto.onrender.com node scripts/qa.mjs`.
 
 Yapılanlar ve sonraki adımlar: **[`docs/GELISTIRME-LISTESI.md`](docs/GELISTIRME-LISTESI.md)** (200 madde).
 
@@ -75,7 +76,7 @@ Yapılanlar ve sonraki adımlar: **[`docs/GELISTIRME-LISTESI.md`](docs/GELISTIRM
 
 Formu dolduran her kişinin bilgileri sunucudaki tek bir dosyaya kaydedilir: `backend/data/eduto.db`. Bu bir SQLite veritabanıdır, ayrı bir program kurmanız gerekmez.
 
-**En kolay yol: yönetim sayfası.** Site açıkken tarayıcıda `/yonetim` adresine gidin (yerelde `http://localhost:8000/yonetim`, canlıda `https://eduto.it/yonetim`). `backend/.env` dosyasındaki `ADMIN_TOKEN` değerini girin. Talepleri görür, arar, seviyeye göre süzer, Excel'e (CSV) indirir ve silebilirsiniz. Bu sayfa arama motorlarına kapalıdır ve anahtar olmadan hiçbir veri göstermez.
+**En kolay yol: yönetim sayfası.** Site açıkken tarayıcıda `/yonetim` adresine gidin (yerelde `http://localhost:8000/yonetim`, canlıda `https://eduto.onrender.com/yonetim`). `backend/.env` dosyasındaki `ADMIN_TOKEN` değerini girin. Talepleri görür, arar, seviyeye göre süzer, Excel'e (CSV) indirir ve silebilirsiniz. Bu sayfa arama motorlarına kapalıdır ve anahtar olmadan hiçbir veri göstermez.
 
 "Ön görüşme talebi" formu `POST /api/leads` adresine gider ve `backend/data/eduto.db` (SQLite) dosyasına kaydedilir. Spam'e karşı bal küpü (honeypot) alanı ve IP başına hız sınırı (10 dakikada 5 istek) vardır.
 
@@ -93,6 +94,10 @@ Bir kaydı silmek için (ör. KVKK silme talebi): `curl -X DELETE -H "X-Admin-To
 **Yeni başvuruda Telegram bildirimi (isteğe bağlı):** `backend/.env` içine `TELEGRAM_BOT_TOKEN` ve `TELEGRAM_CHAT_ID` yazın. Adımlar `backend/.env.example` dosyasında. Boş bırakılırsa bildirim gönderilmez, başvurular yine kaydedilir.
 
 Form ayrıca "Bizi nereden duydunuz?" bilgisini kaydeder (CSV'de `source` sütunu). Yarım kalan form ziyaretçinin tarayıcısında saklanır ve gönderilince silinir.
+
+**Instagram bio linki:** `https://eduto.onrender.com/?utm_source=instagram` yazın. Bu linkten gelenlerde "Bizi nereden duydunuz?" alanı kendiliğinden "Instagram" olarak seçilir; böylece başvuruların kaçının Instagram'dan geldiğini görürsünüz. Google reklamları için `?utm_source=google` kullanılabilir.
+
+**WhatsApp yedeği:** Form gönderildikten sonra ziyaretçiye "WhatsApp'tan da gönder" düğmesi çıkar; cevaplar hazır bir mesaj olarak `site.ts` içindeki numaraya gider. Form sunucuya ulaşamazsa (ör. ücretsiz Render uyanırken) hata mesajının yanında aynı bağlantı görünür. Ücretsiz planda veritabanı silinebildiği için bu, başvuruların kaybolmamasını sağlar.
 
 API dokümantasyonu: `http://localhost:8000/api/docs`
 
@@ -135,4 +140,4 @@ Depoda `Dockerfile` ve `render.yaml` hazır.
 3. Birkaç dakika sonra site `https://eduto-….onrender.com` adresinde açılır. Her `git push` siteyi kendiliğinden günceller.
 4. Yönetici anahtarı: Render → servis → **Environment** → `ADMIN_TOKEN`.
 
-**Ücretsiz planın sınırları:** 15 dakika ziyaret gelmezse site uyur ve ilk açılış yaklaşık 1 dakika sürer. Form kayıtları her yeniden başlatmada silinir. Demo için yeterlidir; gerçek yayında kalıcı depolaması olan bir sunucu kullanın.
+**Ücretsiz planın sınırları:** 15 dakika ziyaret gelmezse site uyur ve ilk açılış yaklaşık 1 dakika sürer. Form kayıtları her yeniden başlatmada (uyuyup uyanınca ve her `git push` sonrasında) silinir. Bu yüzden ücretsiz planda **Telegram bildirimini mutlaka açın** (Render → Environment → `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`): her başvuru anında telefonunuza gelir ve veritabanı silinse de kaybolmaz. Kalıcı kayıt için Render'ın ücretli planında bir disk (Persistent Disk) ekleyip `DATABASE_PATH` değerini o diske yönlendirin.

@@ -6,7 +6,7 @@
 // Writes full-page screenshots and a report to qa-output/. Exits with 1 if anything fails.
 import { chromium } from "playwright-core";
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { rootDir, venvPython, backendDir } from "./paths.mjs";
@@ -61,6 +61,21 @@ if (!base) {
     } catch {}
     await new Promise((r) => setTimeout(r, 250));
   }
+}
+
+// ---------------------------------------------------------------- content freshness
+// Figures change every academic year. Warn when the guide or the ISEE rules have not been reviewed for a long time.
+{
+  const content = readFileSync(path.join(rootDir, "frontend", "src", "content.ts"), "utf8");
+  const months = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  const now = new Date();
+  const age = (y, m) => (now.getFullYear() - y) * 12 + (now.getMonth() - m);
+  const g = content.match(/updated: "(\p{L}+) (\d{4})"/u);
+  if (g && months.includes(g[1]) && age(Number(g[2]), months.indexOf(g[1])) > 12)
+    warn("content", `Bilgi Rehberi en son ${g[1]} ${g[2]} tarihinde kontrol edilmiş; rakamları resmi kaynaklardan yeniden kontrol edin (content.ts → guide.updated).`);
+  const r = content.match(/rate: \{ value: [\d.]+, date: "(\d{2})\.(\d{2})\.(\d{4})" \}/);
+  if (r && age(Number(r[3]), Number(r[2]) - 1) > 20)
+    warn("content", `ISEE kuru ${r[1]}.${r[2]}.${r[3]} tarihli; yeni EDISU ilanına göre iseeRules'u güncelleyin (content.ts).`);
 }
 
 // ---------------------------------------------------------------- server-level checks
@@ -314,6 +329,11 @@ for (const vp of viewports) {
     .catch(() => false);
   if (!shown) fail(vp.name, "form: success message not shown");
   if (shown && !(await page.evaluate(() => document.activeElement?.matches(".contact__success h3")))) fail(vp.name, "form: focus did not move to the success message");
+  // WhatsApp backup: the answers go along as a ready message (the free host can lose the database)
+  if (shown) {
+    const wa = await page.locator('.contact__success a[href^="https://wa.me/"]').first().getAttribute("href").catch(() => null);
+    if (!wa || !decodeURIComponent(wa).includes("Test Öğrenci")) fail(vp.name, "form: WhatsApp backup link with the answers is missing after sending");
+  }
   if (await page.evaluate(() => localStorage.getItem("eduto-form-taslak"))) fail(vp.name, "form: draft not cleared after sending");
 
   // Mobile menu

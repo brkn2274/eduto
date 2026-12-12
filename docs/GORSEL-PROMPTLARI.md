@@ -42,13 +42,13 @@ Bu blok bütün görsellerin aynı elden çıkmış gibi görünmesini sağlar. 
 STYLE — Editorial travel photography for a premium Italian education consultancy.
 Shot on a medium-format film camera (Mamiya 7, 80mm), Kodak Portra 400, natural light only.
 Quiet, timeless, understated luxury; the mood of a printed magazine like Kinfolk or Cereal.
-Colour grade: deep British racing greens, warm Italian stone, ochre and muted antique gold; soft, slightly lifted shadows; gentle warm highlights; fine natural film grain.
+Colour grade: deep forest and bottle greens, warm cream Italian stone, muted olive and a touch of brick red; soft, slightly lifted shadows; gentle warm highlights; fine natural film grain.
 Composition: calm, symmetrical or classical, generous negative space, nothing cluttered.
 Realistic architecture with correct proportions and straight verticals.
 AVOID: text, letters, signage, logos, watermarks, HDR, oversaturation, neon, lens flare, glow, bokeh orbs, fantasy or sci-fi elements, tilt-shift, fisheye, drone-shot look, cartoon or 3D-render look, people looking at the camera, tourists crowds, cars in the foreground.
 ```
 
-**Neden bu ayarlar?** Yapay zekâ görsellerini "AI" gibi gösteren şeyler genellikle aşırı doygun renkler, parlama, HDR ve aşırı keskinlik. Film kamerası, doğal ışık ve sakin kompozisyon tarifi bunları bastırır ve logodaki yeşil–altın paletle uyumlu, "classy" bir sonuç verir.
+**Neden bu ayarlar?** Yapay zekâ görsellerini "AI" gibi gösteren şeyler genellikle aşırı doygun renkler, parlama, HDR ve aşırı keskinlik. Film kamerası, doğal ışık ve sakin kompozisyon tarifi bunları bastırır ve sitenin orman yeşili, krem ve limon yeşili paletiyle uyumlu, "classy" bir sonuç verir.
 
 ---
 
@@ -197,4 +197,4 @@ Redraw this logo as a flat, minimal monoline illustration: pure black lines on a
 
 ## 7. Hazır dosyalar
 
-Logonuzdan otomatik üretilenler (`frontend/public/brand/`): `eduto-crest-192.webp` (menü ve footer), `favicon-64.png`, `apple-touch-icon.png`, `og-image.jpg` (WhatsApp/Instagram link önizlemesi, 1200×630), `eduto-logo.webp`. Kendi SVG'lerinizi hazırladığınızda bunların yerine geçebilir.
+Logonuzdan otomatik üretilenler (`frontend/public/brand/`): `eduto-crest-192.webp` (menü ve footer), `favicon-64.png`, `apple-touch-icon.png`, `og-image.jpg` (WhatsApp/Instagram link önizlemesi, 1200×630; artık `npm run og` ile koddan üretiliyor, GPT'ye çizdirmeyin), `eduto-logo.webp`. Kendi SVG'lerinizi hazırladığınızda bunların yerine geçebilir.

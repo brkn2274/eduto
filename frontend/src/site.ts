@@ -1,7 +1,7 @@
 // Contact details and links. Change everything here; components read from this file.
 export const site = {
   name: "Eduto",
-  url: "https://eduto.it",
+  url: "https://eduto.onrender.com",
   tagline: "İtalya'da Eğitim Danışmanlığı",
   instagram: {
     handle: "_eduto",

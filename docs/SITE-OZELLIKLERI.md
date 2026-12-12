@@ -7,7 +7,7 @@ Son güncelleme: 10 Aralık 2026
 | # | Bölüm | Ne var? |
 |---|---|---|
 | 1 | **Üst menü** | Büyük çerçeveli logo, bölüm linkleri (Hizmetler, Yol Bulucu, Paketler, Süreç, Üniversiteler, Rehber, SSS), "Ön görüşme" düğmesi. Okudukça altta ince limon yeşili bir ilerleme çizgisi dolar. Mobilde tam ekran numaralı menü. |
-| 2 | **Giriş (hero)** | "İtalya'da … okumak bir hayal değil, bir plan." başlığı. Başlıktaki kelime birkaç kez değişir (mimarlık, mühendislik, tıp, tasarım, ekonomi) ve "üniversite"de durur. Torino fotoğrafı (kemer çerçevede), "Ücretsiz Ön Görüşme" ve "Instagram'dan yazın" düğmeleri. Altta yavaşça kayan üniversite isimleri şeridi var; durdurma düğmesi mevcut. |
+| 2 | **Giriş (hero)** | "İtalya'da … okumak bir hayal değil, bir plan." başlığı. Başlıktaki kelime birkaç kez değişir (mimarlık, mühendislik, tıp, tasarım, ekonomi) ve "üniversite"de durur. Torino fotoğrafı (kemer çerçevede), "Ücretsiz Ön Görüşme" ve "Instagram'dan yazın" düğmeleri. Altta yavaşça kayan üniversite isimleri şeridi var; durdurma düğmesi mevcut. Kasım–haziran arasında başlığın üstünde **"2027/28 başvuru dönemi"** etiketi çıkar; yıl kendiliğinden ilerler. |
 | 3 | **Neden İtalya** | 4 madde: köklü üniversiteler, ulaşılabilir maliyet, burslar, İngilizce programlar. |
 | 4 | **Hizmetler** | 6 hizmet, her birinin çizgi ikonu var. Her kartta açılır **"Nasıl ilerliyoruz?"** bölümü 3 adımda süreci anlatır. Altta **"Neden Eduto?"** şeridinde 4 madde var: Torino'da yerinde destek, açık fiyat, resmi kaynaklar, taahhütsüz ilk görüşme. |
 | 4b | **Bir dosyanın yolculuğu** *(yeni)* | Hareketli örnek: Profil, Belgeler, Başvuru, Burs, Vize ve Varış kartlarının durumu "Sırada → Hazırlanıyor → Tamam" diye değişir. Yanındaki kayıt defterinde yapılan işler satır satır belirir. Bölüm ekrana gelince başlar; durdurma ve oynatma düğmesi var. "Temsili örnek" olduğu açıkça yazıyor. |
@@ -15,15 +15,15 @@ Son güncelleme: 10 Aralık 2026
 | 6 | **Yol Bulucu** *(yeni)* | 4 soruluk mini test: seviye, alan, İngilizce, aylık bütçe. Sonuçta şunlar çıkar: bütçeye göre sıralanmış uygun üniversiteler; giriş sınavı, İngilizce, burs ve takvim notları; önerilen ilk paket. "Sonucu ön görüşmede konuşalım" düğmesi bu cevapları forma kendisi yazar. |
 | 7 | **Paketler** | Fiyat listesi: okul ve bölüm önerisi 150 €, başvuru dosyası 275 €, burs belge kontrolü 80 €, burs başvuru desteği 350 €, ev ziyareti 100 €, ön görüşme ücretsiz. Her paketin altındaki "Bu paketle başlayalım" linki formu o paket seçili olarak açar. |
 | 8 | **Süreç** | 6 adımlık takvim. Bulunduğumuz aya denk gelen adımda "Şu an" rozeti çıkar. |
-| 9 | **Şehirler** | Torino, Milano, Bologna, Roma, Padova, Firenze: fotoğraf, üniversiteler, burs kurumu. Kaydırmalı; okla, parmakla ya da klavyeyle gezilir. |
+| 9 | **Şehirler** | Torino, Milano, Bologna, Roma, Padova, Firenze: fotoğraf, üniversiteler, burs kurumu. Kaydırmalı; okla, parmakla ya da klavyeyle gezilir. Her kartta şehre özgü bir İtalyanca kelime var (i portici, la Madonnina, le due torri…). |
 | 10 | **Üniversiteler** *(yeni)* | 9 üniversite kartı: PoliTo, UniTo, PoliMi, Statale, Bocconi, UniBo, Sapienza, UniPd, UniFi. Her kartta şehir, devlet/özel, kısa not, alanlar ve resmi site linki var. Alana göre süzülür; seçilen alanda genellikle istenen sınav da (TOLC, CEnT-S, IMAT…) gösterilir. |
-| 11 | **Bilgi Rehberi** | Başvuru, Vize, Burs, Varış, Çalışma, **Torino** *(yeni)* ve Sözlük sekmeleri. Torino sekmesinde örnek aylık bütçe tablosu (≈ 620–945 €), ulaşım, konaklama, yemek, iklim ve sosyal hayat bilgileri var. Güncel rakamlar ve her bilginin resmi kaynak linki. Her sekmenin paylaşılabilir linki var (ör. `eduto.it/#rehber-torino`). |
+| 11 | **Bilgi Rehberi** | Başvuru, Vize, Burs, Varış, Çalışma, **Torino** *(yeni)* ve Sözlük sekmeleri. Torino sekmesinde örnek aylık bütçe tablosu (≈ 620–945 €), ulaşım, konaklama, yemek, iklim ve sosyal hayat bilgileri var. Güncel rakamlar ve her bilginin resmi kaynak linki. Her sekmenin paylaşılabilir linki var (ör. `eduto.onrender.com/#rehber-torino`). |
 | 11b | **ISEE Hesaplayıcı** *(yeni)* | Aile büyüklüğü, Türkiye'deki yıllık gelir, kira, birikim ve evlerin m²'si girilince tahmini ISEE parificato değerini anında gösterir. Bunu EDISU Piemonte 2026/27 eşiğiyle (26.306,25 €; varlık için ISPE 57.187,53 €) karşılaştırır ve kirada kalan öğrenci için tahmini yıllık bursu verir (kız öğrenci + STEM tutarı ayrı). Formül DPCM 159/2013'ten: (gelir + %20 × varlık) ÷ eşdeğerlik ölçeği; yurt dışındaki evler m² başına 500 €, kur 31.12.2025 ECB/Banca d'Italia (50,4838 TL). Muafiyetlerin uygulanıp uygulanmayacağı belli olmadığı için sonuç bir aralık olarak gösterilir. "Burs dosyamı hazırlayalım" düğmesi sonucu ve Burs Başvuru Desteği paketini forma yazar. Rehber'in Burs sekmesinde de bağlantısı var. |
-| 12 | **SSS** | 10 soru ve cevap (ücretler, İtalyanca, burs şartları, İngilizce belge, vize süresi…). |
+| 12 | **SSS** | 12 soru ve cevap (yeni: burs ön tahmini / ISEE, Dichiarazione di Valore mı CIMEA mı) (ücretler, İtalyanca, burs şartları, İngilizce belge, vize süresi…). |
 | 13 | **Biz kimiz** | *Şu an gizli.* Ekip bilgisi girilince kendiliğinden görünür. |
 | 14 | **Öğrenci deneyimleri** *(yeni)* | *Şu an gizli.* Gerçek bir öğrenci yorumu girilince kendiliğinden görünür. Bkz. `GORSEL-PROMPTLARI-2.md`. |
 | 15 | **Instagram** | 3 örnek gönderiniz, baskı kartı görünümünde; tıklayınca Instagram açılır. |
-| 16 | **İletişim** | Instagram, e-posta, WhatsApp, ofis adresi (harita linki), "Sonra ne olur?" 3 adım, İtalyan atasözü ve ön görüşme formu. |
+| 16 | **İletişim** | Instagram, e-posta, WhatsApp, ofis adresi (harita linki), "Sonra ne olur?" 3 adım, İtalyan atasözü ve ön görüşme formu. Gönderimden sonra **"WhatsApp'tan da gönder"** düğmesi çıkar; form sunucuya ulaşamazsa aynı bağlantı hata mesajında görünür. |
 | 17 | **Alt bilgi (footer)** | Logo, motto, adres, e-posta, WhatsApp, menü, KVKK linki, başa dön. |
 
 **Bilgisayarda sabit WhatsApp düğmesi** *(yeni)*: Ziyaretçi giriş bölümünü geçince sağ altta "WhatsApp'tan yazın" düğmesi belirir. Form ve footer'a gelince gizlenir. Telefonda zaten alttaki sabit bar olduğu için orada çıkmaz.
@@ -43,7 +43,7 @@ Son güncelleme: 10 Aralık 2026
 
 Form gönderildiğinde bilgiler sitenin sunucusunda tek bir dosyaya kaydedilir. Ayrı bir program ya da ücretli bir hizmet yok. Bu kayıtları görmenin üç yolu var:
 
-1. **Yönetim sayfası (en kolayı):** `eduto.it/yonetim` adresine gidip yönetici anahtarını girin. Bütün talepleri kart kart görürsünüz.
+1. **Yönetim sayfası (en kolayı):** `eduto.onrender.com/yonetim` adresine gidip yönetici anahtarını girin. Bütün talepleri kart kart görürsünüz.
    - İsme, e-postaya veya bölüme göre arayabilirsiniz.
    - Seviyeye göre süzebilirsiniz.
    - Tek tıkla Excel'e (CSV) indirebilirsiniz.

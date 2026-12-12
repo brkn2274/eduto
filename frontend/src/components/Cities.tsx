@@ -97,6 +97,9 @@ export function Cities() {
                   </p>
                 </div>
                 <p className="city__text">{city.text}</p>
+                <p className="city__word">
+                  <em lang="it">{city.word.it}</em> {city.word.tr}
+                </p>
                 <p className="city__unis" lang="it">
                   {city.unis.join(" · ")}
                 </p>

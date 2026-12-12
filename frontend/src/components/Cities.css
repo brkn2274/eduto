@@ -131,6 +131,19 @@
   line-height: 1.6;
   color: var(--ink-soft);
 }
+.city__word {
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 2px solid var(--lime);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.city__word em {
+  font: italic 500 18px/1 var(--serif);
+  color: var(--red);
+  margin-right: 4px;
+}
 .city__unis {
   margin-top: 12px;
   padding-top: 12px;
