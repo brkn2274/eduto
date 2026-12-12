@@ -4,11 +4,11 @@ Tasarım ve içerik üzerine 200 madde, rakip sitelerin incelemesinden sonra ekl
 
 | İşaret | Anlamı | Adet |
 |---|---|---|
-| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 151 |
-| ⏳ | Sizin kararınızı veya bilginizi bekliyor | 7 |
-| 🔜 | Önerilen sonraki adım | 63 |
+| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 166 |
+| ⏳ | Sizin kararınızı veya bilginizi bekliyor | 6 |
+| 🔜 | Önerilen sonraki adım | 59 |
 
-Son kontrol: Aralık 2026. QA sonucu 5 ekran genişliğinde (360, 390, 768, 1024, 1440) 0 hata, 0 uyarı; axe-core erişilebilirlik taraması temiz.
+Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, yatay telefon, %200 yakınlaştırma) ve ek sayfalarda 0 hata, 0 uyarı; axe-core erişilebilirlik taraması temiz.
 
 ## Tasarım ve tipografi
 
@@ -86,7 +86,7 @@ Son kontrol: Aralık 2026. QA sonucu 5 ekran genişliğinde (360, 390, 768, 1024
 66. ✅ Gizlilik bilgisi KVKK sayfasında; sitede reklam veya takip çerezi kullanılmadığı açıkça yazıyor. Footer'da link var.
 67. ✅ Rehbere “Torino” sekmesi: kaynaklı örnek aylık bütçe tablosu (≈ 620–945 €), ulaşım (GTT, Piemove), konaklama, yemek, iklim. Diğer şehirler sonraki adım.
 68. ✅ Sınavlar: TOLC, CEnT-S, IMAT ve semestre filtro sözlükte; Üniversiteler bölümünde alana göre “genellikle istenen sınav” notu.
-69. 🔜 Yüksek lisans için not ortalaması ve ders eşleşmesi (CFU) açıklaması.
+69. ✅ Yüksek lisans için not ortalaması ve ders eşleşmesi (CFU) açıklaması. **Yapıldı:** Yüksek lisans sekmesinde asgari kredi (1 CFU = 1 AKTS, ör. matematik ve fizik) ve not ortalaması maddeleri var.
 70. ✅ Dichiarazione di Valore ile CIMEA arasındaki fark, tek ekranda. **Yapıldı:** SSS'ye "Dichiarazione di Valore mı, CIMEA belgesi mi?" sorusu eklendi.
 71. ✅ Codice fiscale nasıl alınır: adım adım. **Yapıldı:** Sözlükte codice fiscale'nin nereden alındığı yazıyor (Agenzia delle Entrate, bazı konsolosluklar).
 72. ✅ Konaklama: yurt, ev arkadaşlığı, sözleşme türleri (contratto transitorio, 4+4). **Yapıldı:** Sözlüğe kira sözleşmesi türleri eklendi: contratto per studenti (6–36 ay), transitorio (1–18 ay), 4+4 ve 3+2.
@@ -132,7 +132,7 @@ Son kontrol: Aralık 2026. QA sonucu 5 ekran genişliğinde (360, 390, 768, 1024
 106. ✅ Mobilde Instagram kartlarının altında kaçıncı gönderide olunduğunu gösteren çizgiler.
 107. 🔜 Kaydırmalı kartlarda ilk açılışta bir kez gösterilen küçük “kaydır” ipucu.
 108. 🔜 Gerçek cihaz testi: iPhone SE ve orta segment bir Android. Playwright yalnızca Chrome motorunu test ediyor.
-109. 🔜 Telefon yatay tutulduğunda görünüm kontrolü.
+109. ✅ Telefon yatay tutulduğunda görünüm kontrolü. **Yapıldı:** QA'ya yatay telefon görünümü (844×390) eklendi; yatayda alt çubuk küçülüyor, menü iki sütun olup tek ekrana sığıyor.
 110. 🔜 Mobilde formu adımlara bölmek: 1) ad ve e-posta, 2) seviye, 3) detaylar.
 111. ✅ Mobil alt barda “WhatsApp” düğmesi; numara hazır mesajla açılıyor.
 112. ✅ Ana ekrana eklenebilir: web manifest ve uygulama simgesi.
@@ -174,12 +174,12 @@ Son kontrol: Aralık 2026. QA sonucu 5 ekran genişliğinde (360, 390, 768, 1024
 142. 🔜 VoiceOver ile baştan sona dinleme testi.
 143. ✅ Şehir kaydırıcısında değişen aralığın ekran okuyucuya duyurulması. **Yapıldı:** Şehir sayacı (01–03 / 06) aria-live ile duyuruluyor.
 144. ✅ Form gönderilince odak başarı mesajına taşınıyor (QA kontrol ediyor).
-145. 🔜 %200 yakınlaştırmada düzen kontrolü.
+145. ✅ %200 yakınlaştırmada düzen kontrolü. **Yapıldı:** QA'ya %200 yakınlaştırma görünümü (640×450) eklendi; taşma ve erişilebilirlik testleri temiz.
 146. 🔜 “Hareketi azalt” açıkken tüm kaydırma animasyonlarının kapandığını doğrulamak.
 147. ✅ Rehberdeki İtalyanca terimlere de `lang="it"` vermek; doğru telaffuz edilsinler. **Yapıldı:** Sözlük terimleri, şehir bölgeleri, üniversite adları ve kaynak linklerinde lang="it" var.
 148. 🔜 Rakam ve birimlerin ekran okuyucuda doğal okunması (€ → avro).
 149. ✅ Mobil menü açıkken klavye odağının menüde kaldığını doğrulamak. **Yapıldı:** Mobil menü açıkken sayfanın geri kalanı devre dışı (inert); Tab menüden çıkmıyor, Esc kapatıyor.
-150. 🔜 Erişilebilirlik beyanı sayfası.
+150. ✅ Erişilebilirlik beyanı sayfası. **Yapıldı:** `/erisilebilirlik` sayfası: hedef WCAG 2.2 AA, yapılanlar, test yöntemi, bilinen sınırlar ve geri bildirim yolu.
 
 ## SEO ve paylaşım
 
@@ -267,5 +267,18 @@ Son kontrol: Aralık 2026. QA sonucu 5 ekran genişliğinde (360, 390, 768, 1024
 217. ✅ SSS'ye "Burs alıp alamayacağımı önceden öğrenebilir miyim?" eklendi; hesaplayıcıya yönlendiriyor. Google'daki soru-cevap verisine de kendiliğinden giriyor.
 218. ✅ Paylaşım görseli yeni paletle ve sitenin fontlarıyla yeniden üretildi; artık Türkçe başlık da içeriyor.
 219. ✅ GPT için yeni görsel promptları: yeni renkli logo amblemi ve SVG sürümü ([GORSEL-PROMPTLARI-3.md](GORSEL-PROMPTLARI-3.md)).
-220. ⏳ Logo görseli hâlâ altın renkli. Yeni renkli amblem hazır olunca menü, alt bilgi, favicon ve paylaşım görseli ondan yeniden üretilir.
+220. ✅ Yeni renkli (limon yeşili–krem, yazısız) logo amblemi üretildi; menü, alt bilgi, favicon, uygulama ikonu ve paylaşım görseli ondan yeniden üretiliyor (`npm run brand`).
 221. ⏳ Ücretsiz Render'da Telegram bildirimini açmak (Render → Environment). Açık değilse yeniden başlatmada silinen başvuruların haberi gelmez.
+
+## Aralık 2026: 3. tur
+
+222. ✅ ISEE hesaplayıcı girilen değerleri sayfa yenilense de hatırlıyor (yalnızca o sekmede; aile geliri hassas bilgi olduğu için sekme kapanınca silinir). "Formu temizle" düğmesi eklendi.
+223. ✅ Yazdırma görünümü: rehber, ISEE sonucu ve fiyat listesi kâğıtta düz koyu yazıyla çıkıyor; menü ve sabit düğmeler gizleniyor, henüz kaydırılmamış bölümler de basılıyor, kaynak linklerinin adresi yazıyor.
+224. ✅ 404 sayfasında Bilgi Rehberi, ISEE hesaplayıcı, Paketler ve ön görüşmeye hızlı linkler.
+225. ✅ KVKK metni güncellendi: ISEE hesaplayıcının veri göndermediği, yarım formun yalnızca tarayıcıda tutulduğu ve WhatsApp bağlantısının nasıl çalıştığı yazıyor.
+226. ✅ İçerik güvenlik politikası (CSP): sayfalarda yalnızca bu sunucudan gelen kod çalışabiliyor; satır içi kodların izin özetleri sunucu açılırken otomatik hesaplanıyor.
+227. ✅ QA, 404 / KVKK / erişilebilirlik / yönetim sayfalarını da açıyor: konsol hatası (CSP engeli dahil) ve axe taraması; yönetim sayfasının kodunun çalıştığını yanlış anahtarla deniyor.
+228. ✅ QA, mobil menü açıkken Tab tuşunun odağı menünün arkasına kaçırmadığını kontrol ediyor.
+229. ✅ Uygulama manifestine açıklama, kapsam ve kategori; sayfaya hreflang etiketleri.
+230. ✅ Başarı ekranında WhatsApp düğmesi varken tekrarlanan "Instagram'dan yazın" cümlesi kaldırıldı.
+231. ✅ Lisans sekmesindeki giriş sınavlarına CEnT-S eklendi.

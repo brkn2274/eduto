@@ -32,8 +32,10 @@ npm start          # http://localhost:8000  (FastAPI hem siteyi hem API'yi sunar
 | `npm start` | Derlenmiş siteyi ve API'yi 8000 portunda sunar |
 | `npm run preview` | `build` + `start` |
 | `npm run images` | `frontend/images-src/` içindeki görselleri WebP'ye çevirir |
+| `npm run brand` | `frontend/images-src/brand-logo-new.png` amblemiyle menü/favicon/uygulama ikonlarını ve paylaşım görselini yeniden üretir |
 | `npm run og` | Link önizleme görselini (`frontend/public/brand/og-image.jpg`) sitenin fontlarıyla yeniden çizer |
-| `npm run qa` | Derler, sunucuyu açar ve sayfayı 5 ekran genişliğinde Playwright ile test eder (bkz. aşağıda) |
+| `npm run brand` | `brand-logo-new.png` kaynağından logo, favicon, Apple simgesi ve paylaşım görselini yeniden üretir |
+| `npm run qa` | Derler, sunucuyu açar ve sayfayı 7 görünümde (5 genişlik, yatay telefon, %200 yakınlaştırma) Playwright ile test eder; 404, KVKK, erişilebilirlik ve yönetim sayfalarını da tarar (bkz. aşağıda) |
 | `npm run setup:api` | Python ortamını yeniden kurar |
 
 ## İçeriği düzenleme
@@ -50,7 +52,9 @@ Bütün metinler tek dosyada: **`frontend/src/content.ts`**. Başlıklar, hizmet
 
 Paket ve fiyatlar: `content.ts` içindeki **`pricing`** bölümü. Fiyatı değiştirdiğinizde sitedeki liste, formdaki paket seçimi ve SSS cevabı birlikte güncellenir (SSS cevabındaki rakamları elle de kontrol edin).
 
-KVKK aydınlatma metni: **`frontend/public/kvkk.html`** (sitede `/kvkk`).
+KVKK aydınlatma metni: **`frontend/public/kvkk.html`** (sitede `/kvkk`). Erişilebilirlik beyanı: **`frontend/public/erisilebilirlik.html`** (sitede `/erisilebilirlik`).
+
+**Güvenlik politikası (CSP):** Sunucu, sayfalara yalnızca kendi dosyalarının çalışmasına izin veren bir CSP başlığı ekler. Sayfalardaki küçük satır içi `<script>` blokları açılışta otomatik olarak izin listesine alınır, elle bir şey yapmanız gerekmez. Dışarıdan bir kod (ör. analitik) eklerseniz `backend/app/main.py` içindeki `CSP` listesine o adresi yazın.
 
 Renkler ve tipografi: **`frontend/src/styles/tokens.css`**.
 

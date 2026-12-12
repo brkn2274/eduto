@@ -161,7 +161,7 @@ export const programs = {
         "Lise diploması ve transkript (son sınıftaysanız başvuru yapılabilir)",
         "Diploma denkliği: Dichiarazione di Valore veya CIMEA belgesi",
         "Programa göre İngilizce ya da İtalyanca dil yeterliliği",
-        "Bazı bölümlerde giriş sınavı: TOLC, SAT veya IMAT",
+        "Bazı bölümlerde giriş sınavı: TOLC, CEnT-S, SAT veya IMAT",
         "Ön kayıt: Universitaly üzerinden",
       ],
     },
@@ -175,7 +175,8 @@ export const programs = {
       who: "Lisans son sınıf öğrencileri ve mezunlar",
       requirements: [
         "Lisans diploması ve transkript (mezuniyet öncesi başvuru çoğu programda mümkün)",
-        "Programın istediği ön koşul derslerle kredi uyumu",
+        "Programın istediği alanlarda asgari kredi (1 CFU = 1 AKTS): ör. mühendislikte matematik ve fizik dersleri",
+        "Not ortalaması: ön değerlendirmede bakılır, bazı programlar asgari ortalama ister",
         "IELTS / TOEFL ya da İtalyanca dil belgesi",
         "Motivasyon mektubu, CV ve referans mektupları",
         "Tasarım ve mimarlık için portfolyo; bazı programlarda GRE/GMAT veya mülakat",

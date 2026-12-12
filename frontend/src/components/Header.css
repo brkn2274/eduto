@@ -241,3 +241,20 @@
 .header[data-scrolled] .header__progress {
   opacity: 1;
 }
+
+/* Phone held sideways: two columns of smaller links so the whole menu fits without scrolling. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .mobile-menu__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+  }
+  .mobile-menu__list a {
+    padding: 10px 0;
+    font-size: 26px;
+  }
+  .mobile-menu__inner {
+    gap: 20px;
+    padding-block: 12px calc(16px + env(safe-area-inset-bottom));
+  }
+}

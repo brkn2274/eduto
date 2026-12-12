@@ -1,13 +1,30 @@
 {
+  "id": "/",
   "name": "Eduto · İtalya'da Eğitim Danışmanlığı",
   "short_name": "Eduto",
+  "description": "İtalya'da lisans ve yüksek lisans: üniversite seçimi, başvuru, DSU bursları, vize ve varış sürecinde birebir danışmanlık.",
   "lang": "tr",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#224629",
   "theme_color": "#224629",
+  "categories": [
+    "education"
+  ],
   "icons": [
-    { "src": "/brand/eduto-crest-192.webp", "sizes": "192x192", "type": "image/webp" },
-    { "src": "/brand/eduto-crest-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "/brand/eduto-crest-192.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/eduto-crest-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

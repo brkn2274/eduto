@@ -24,7 +24,7 @@ Son güncelleme: 10 Aralık 2026
 | 14 | **Öğrenci deneyimleri** *(yeni)* | *Şu an gizli.* Gerçek bir öğrenci yorumu girilince kendiliğinden görünür. Bkz. `GORSEL-PROMPTLARI-2.md`. |
 | 15 | **Instagram** | 3 örnek gönderiniz, baskı kartı görünümünde; tıklayınca Instagram açılır. |
 | 16 | **İletişim** | Instagram, e-posta, WhatsApp, ofis adresi (harita linki), "Sonra ne olur?" 3 adım, İtalyan atasözü ve ön görüşme formu. Gönderimden sonra **"WhatsApp'tan da gönder"** düğmesi çıkar; form sunucuya ulaşamazsa aynı bağlantı hata mesajında görünür. |
-| 17 | **Alt bilgi (footer)** | Logo, motto, adres, e-posta, WhatsApp, menü, KVKK linki, başa dön. |
+| 17 | **Alt bilgi (footer)** | Logo, motto, adres, e-posta, WhatsApp, menü, KVKK ve erişilebilirlik linkleri, başa dön. |
 
 **Bilgisayarda sabit WhatsApp düğmesi** *(yeni)*: Ziyaretçi giriş bölümünü geçince sağ altta "WhatsApp'tan yazın" düğmesi belirir. Form ve footer'a gelince gizlenir. Telefonda zaten alttaki sabit bar olduğu için orada çıkmaz.
 
@@ -83,10 +83,11 @@ Yönetim sayfası arama motorlarına kapalıdır ve anahtar olmadan hiçbir bilg
 
 ## 6. Güven, KVKK ve güvenlik
 
-- **KVKK ve GDPR aydınlatma metni:** `/kvkk` sayfasında. Form onayı ve footer bu sayfaya bağlı.
+- **KVKK ve GDPR aydınlatma metni:** `/kvkk` sayfasında. Form onayı ve footer bu sayfaya bağlı. ISEE hesaplayıcının hiçbir veriyi sunucuya göndermediği de burada yazıyor.
+- **Erişilebilirlik beyanı:** `/erisilebilirlik` sayfasında (hedef WCAG 2.2 AA, test yöntemi, bilinen sınırlar). Footer'dan bağlı.
 - **Çerez:** Sitede reklam ya da takip çerezi yok.
 - **Kayıt silme:** Bir talep istenirse yönetim sayfasından kalıcı olarak silinir.
-- **Güvenlik:** Tarayıcı güvenlik başlıkları açık; sayfa başka sitelerin içine gömülemez. HTTPS'te sıkı güvenlik modu (HSTS) devrede.
+- **Güvenlik:** Tarayıcı güvenlik başlıkları açık; sayfa başka sitelerin içine gömülemez. HTTPS'te sıkı güvenlik modu (HSTS) devrede. İçerik güvenlik politikası (CSP) yalnızca bu sunucudan gelen kodun çalışmasına izin verir; dışarıdan kod sokulamaz.
 
 ## 7. Google ve paylaşım (SEO)
 

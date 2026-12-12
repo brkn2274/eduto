@@ -13,11 +13,14 @@ In production (`npm run build && npm start`) it also serves frontend/dist.
 
 from __future__ import annotations
 
+import base64
 import csv
+import hashlib
 import io
 import json
 import logging
 import os
+import re
 import time
 import urllib.request
 from collections import defaultdict, deque
@@ -61,6 +64,37 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
 )
 
+def _inline_script_hashes() -> str:
+    """CSP hashes of the small inline scripts in the built pages (e.g. the "js" class switch, the /yonetim script).
+
+    Computed from the files actually served, so editing a page never breaks it. JSON-LD blocks are data, not code.
+    """
+    hashes: set[str] = set()
+    if DIST.is_dir():
+        for page in DIST.glob("*.html"):
+            for body in re.findall(r"<script>([\s\S]*?)</script>", page.read_text(encoding="utf-8")):
+                hashes.add("'sha256-" + base64.b64encode(hashlib.sha256(body.encode()).digest()).decode() + "'")
+    return " ".join(sorted(hashes))
+
+
+# Content Security Policy for the pages: everything comes from this server; nothing can be framed or injected.
+# (Not sent on /api/, so the Swagger page at /api/docs can load its files.)
+CSP = "; ".join(
+    [
+        "default-src 'self'",
+        f"script-src 'self' {_inline_script_hashes()}".strip(),
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'none'",
+    ]
+)
+
+
 @app.middleware("http")
 async def _headers(request: Request, call_next):  # type: ignore[no-untyped-def]
     response = await call_next(request)
@@ -72,6 +106,8 @@ async def _headers(request: Request, call_next):  # type: ignore[no-untyped-def]
     if request.url.scheme == "https":
         h.setdefault("Strict-Transport-Security", "max-age=31536000")
     path = request.url.path
+    if not path.startswith("/api/") and response.headers.get("content-type", "").startswith("text/html"):
+        h.setdefault("Content-Security-Policy", CSP)
     if path.startswith("/assets/"):  # file names carry a content hash
         h["Cache-Control"] = "public, max-age=31536000, immutable"
     elif path.startswith("/images/") or path.startswith("/brand/"):
@@ -252,7 +288,7 @@ async def _http_error(_: Request, exc: HTTPException) -> JSONResponse:
 # ---------------------------------------------------------------- frontend (production)
 
 # Short, readable addresses for the stand-alone pages in frontend/public/
-PAGE_ALIASES = {"yonetim": "yonetim.html", "kvkk": "kvkk.html"}
+PAGE_ALIASES = {"yonetim": "yonetim.html", "kvkk": "kvkk.html", "erisilebilirlik": "erisilebilirlik.html"}
 
 if DIST.is_dir():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")

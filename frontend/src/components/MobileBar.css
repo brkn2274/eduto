@@ -40,3 +40,17 @@
     display: none;
   }
 }
+
+/* Phone held sideways: the screen is only ~390px tall, so the bar gets slimmer. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .mobile-bar {
+    left: auto;
+    width: min(460px, 60vw);
+    padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+    border-left: 1px solid var(--line-on-dark);
+  }
+  .mobile-bar a {
+    min-height: 40px;
+    letter-spacing: 0.16em;
+  }
+}

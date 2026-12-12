@@ -44,6 +44,10 @@
         transition: background 0.3s, color 0.3s;
       }
       a:hover, a:focus-visible { background: #b2ce56; color: #224629; outline: none; }
+      .quick { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin-top: 30px; }
+      .quick a { display: inline-flex; align-items: center; min-height: 32px; margin-top: 0; padding: 0; border: 0; letter-spacing: 0.04em; text-transform: none; font-size: 14px; color: rgba(248, 235, 209, 0.8); text-decoration: underline; text-underline-offset: 4px; }
+      .quick a:hover, .quick a:focus-visible { color: #b2ce56; background: none; }
+      .quick a:focus-visible { outline: 2px solid #b2ce56; outline-offset: 4px; }
     </style>
   </head>
   <body>
@@ -54,6 +58,12 @@
       <h1>Aradığınız sayfa burada değil.</h1>
       <p>Adres değişmiş ya da yanlış yazılmış olabilir. Ana sayfadan devam edebilirsiniz.</p>
       <a href="/">Ana sayfaya dön &rarr;</a>
+      <nav class="quick" aria-label="Sık aranan bölümler">
+        <a href="/#rehber">Bilgi Rehberi</a>
+        <a href="/#isee">ISEE hesaplayıcı</a>
+        <a href="/#paketler">Paketler</a>
+        <a href="/#iletisim">Ücretsiz ön görüşme</a>
+      </nav>
     </main>
   </body>
 </html>

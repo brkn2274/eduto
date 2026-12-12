@@ -523,3 +523,64 @@ ol {
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;
 }
+
+/* Printing (rehber, ISEE sonucu, fiyat listesi): plain ink on paper, nothing hidden by scroll animations. */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+  *,
+  *::before,
+  *::after {
+    color: #17351f !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .skip-link,
+  .header,
+  .mobile-menu,
+  .mobile-bar,
+  .float-wa,
+  .hero__visual,
+  .marquee,
+  .contact__card,
+  .section::after,
+  .footer::after,
+  video {
+    display: none !important;
+  }
+  .section,
+  .hero,
+  .footer {
+    padding-block: 10mm !important;
+    border-top: 1px solid #c9c2b0;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  li,
+  figure,
+  table,
+  .isee__result,
+  .listino__item {
+    break-inside: avoid;
+  }
+  img {
+    max-height: 70mm;
+    width: auto !important;
+  }
+  .guide__sources a::after,
+  .isee__sources a::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    word-break: break-all;
+  }
+}

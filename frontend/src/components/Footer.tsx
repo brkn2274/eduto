@@ -50,6 +50,9 @@ export function Footer() {
           © {year} Eduto. Tüm hakları saklıdır. ·{" "}
           <a href={site.kvkkUrl} className="footer__legal">
             KVKK ve gizlilik
+          </a> ·{" "}
+          <a href="/erisilebilirlik.html" className="footer__legal">
+            Erişilebilirlik
           </a>
         </p>
         <Tricolore />

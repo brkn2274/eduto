@@ -12,6 +12,7 @@ import path from "node:path";
 import { rootDir, venvPython, backendDir } from "./paths.mjs";
 
 const AXE = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
+const AXE_SOURCE = readFileSync(AXE, "utf8");
 const OUT = path.join(rootDir, "qa-output");
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
@@ -22,6 +23,9 @@ const viewports = [
   { name: "tablet-768", width: 768, height: 1024, mobile: true },
   { name: "laptop-1024", width: 1024, height: 768, mobile: false },
   { name: "desktop-1440", width: 1440, height: 900, mobile: false },
+  // A phone held sideways, and a 1280px laptop at 200% zoom (WCAG 1.4.4 / 1.4.10)
+  { name: "phone-landscape", width: 844, height: 390, mobile: true },
+  { name: "zoom-200", width: 640, height: 450, mobile: false },
 ];
 
 const EXPECTED_404 = [];
@@ -85,7 +89,7 @@ if (!base) {
   const missing = await fetch(`${base}/olmayan-bir-sayfa`);
   const body = await missing.text();
   if (missing.status !== 404 || !body.includes("bulunamadı")) fail("server", `unknown address should show the 404 page, got HTTP ${missing.status}`);
-  for (const file of ["/robots.txt", "/sitemap.xml", "/site.webmanifest", "/kvkk", "/kvkk.html", "/yonetim"]) {
+  for (const file of ["/robots.txt", "/sitemap.xml", "/site.webmanifest", "/kvkk", "/kvkk.html", "/erisilebilirlik", "/erisilebilirlik.html", "/yonetim"]) {
     if (!(await fetch(base + file)).ok) fail("server", `${file} is not served`);
   }
 }
@@ -173,7 +177,7 @@ for (const vp of viewports) {
 
   // 6. Accessibility (axe-core, WCAG 2.1 A/AA). Paper and velvet textures are background images,
   // which axe cannot measure contrast against, so they are switched off while it runs.
-  await page.addScriptTag({ path: AXE });
+  await page.evaluate(AXE_SOURCE); // evaluate, not a <script> tag: the page CSP rightly blocks injected scripts
   const axe = await page.evaluate(async () => {
     const style = document.createElement("style");
     style.textContent =
@@ -344,11 +348,47 @@ for (const vp of viewports) {
     const visible = await page.locator(".mobile-menu").evaluate((m) => getComputedStyle(m).visibility === "visible" && m.getBoundingClientRect().height > 200);
     if (!visible) fail(vp.name, "mobile menu did not open");
     await page.screenshot({ path: path.join(OUT, `${vp.name}-menu.png`) });
+    // Focus must stay in the header/menu while the menu is open
+    for (let i = 0; i < 14; i++) await page.keyboard.press("Tab");
+    const escaped = await page.evaluate(() => {
+      const el = document.activeElement;
+      return el && el !== document.body && !el.closest(".header, #mobile-menu") ? `${el.tagName.toLowerCase()}.${el.className}` : "";
+    });
+    if (escaped) fail(vp.name, `mobile menu: Tab moved focus behind the open menu (${escaped})`);
     await page.keyboard.press("Escape");
+    if (await page.locator("#main").evaluate((m) => m.inert)) fail(vp.name, "mobile menu: page stayed inert after closing");
   }
 
   await context.close();
   console.log(`✓ ${vp.name}`);
+}
+
+// ---------------------------------------------------------------- stand-alone pages
+// 404, KVKK, accessibility statement and /yonetim: no console errors (this also catches CSP blocks) and a clean axe scan.
+{
+  const res = await fetch(`${base}/`);
+  if (!process.env.QA_URL && !(res.headers.get("content-security-policy") || "").includes("frame-ancestors 'none'")) fail("server", "Content-Security-Policy header missing on pages");
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  for (const [name, url] of [["404", "/olmayan-bir-sayfa"], ["kvkk", "/kvkk"], ["erisilebilirlik", "/erisilebilirlik"], ["yonetim", "/yonetim"]]) {
+    const page = await context.newPage();
+    // "Failed to load resource" is the expected 404 status of the 404 page and the 401 of a wrong admin key.
+    page.on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && fail(name, `console: ${m.text()}`));
+    page.on("pageerror", (e) => fail(name, `page error: ${e.message}`));
+    await page.goto(base + url, { waitUntil: "networkidle" });
+    if (name === "yonetim") {
+      // The inline script must run (CSP hash): a wrong key shows an error instead of nothing.
+      await page.locator("input[type=password]").fill("yanlis-anahtar");
+      await page.locator("input[type=password]").press("Enter");
+      await page.waitForTimeout(800);
+      if (!(await page.locator("#error").textContent())?.trim()) fail(name, "yonetim: script did not run (blocked by CSP?) — wrong key showed no error");
+    }
+    await page.evaluate(AXE_SOURCE); // evaluate, not a <script> tag: the page CSP rightly blocks injected scripts
+    const v = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa"], resultTypes: ["violations"] })).violations.map((x) => `${x.id}: ${x.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(", ")}`));
+    for (const x of v) fail(name, `a11y ${x}`);
+    await page.close();
+  }
+  await context.close();
+  console.log("✓ ek sayfalar");
 }
 
 await browser.close();

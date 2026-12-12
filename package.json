@@ -18,7 +18,8 @@
     "images": "node scripts/optimize-images.mjs",
     "typecheck": "npm run typecheck -w frontend",
     "qa": "npm run build && node scripts/qa.mjs",
-    "og": "node scripts/og-image.mjs"
+    "og": "node scripts/og-image.mjs",
+    "brand": "node scripts/brand-assets.mjs && npm run og"
   },
   "engines": {
     "node": ">=20.12"

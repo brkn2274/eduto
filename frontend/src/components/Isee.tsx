@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { isee, iseeRules, pricing } from "../content";
 import { computeIsee, grantFor, parseRate, verdict, type Housing, type IseeInput } from "../isee";
 import { PREFILL_EVENT, type Prefill } from "./Finder";
@@ -32,10 +32,48 @@ const initial: IseeInput = {
   rate: iseeRules.rate.value,
 };
 
+// Answers survive a reload but not closing the tab: family income is sensitive, so sessionStorage, not localStorage.
+const STORE_KEY = "eduto-isee";
+
+function loadInput(): IseeInput {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || "null");
+    if (!saved || typeof saved !== "object") return initial;
+    const out = { ...initial };
+    for (const k of Object.keys(initial) as (keyof IseeInput)[]) {
+      const val = saved[k];
+      if (typeof initial[k] === "number" && typeof val === "number" && Number.isFinite(val) && val >= 0) (out[k] as number) = val;
+      if (typeof initial[k] === "boolean" && typeof val === "boolean") (out[k] as boolean) = val;
+    }
+    if (saved.housing === "rent" || saved.housing === "own" || saved.housing === "other") out.housing = saved.housing;
+    out.members = Math.min(10, Math.max(1, Math.round(out.members)));
+    out.children = Math.min(out.members, Math.round(out.children));
+    return out;
+  } catch {
+    return initial;
+  }
+}
+
 export function Isee() {
-  const [v, setV] = useState<IseeInput>(initial);
+  const [v, setV] = useState<IseeInput>(loadInput);
   const [stem, setStem] = useState(false);
-  const [rateText, setRateText] = useState(iseeRules.rate.value.toLocaleString("tr-TR", { maximumFractionDigits: 4 }));
+  const [rateText, setRateText] = useState(() => v.rate.toLocaleString("tr-TR", { maximumFractionDigits: 4 }));
+  const touched = JSON.stringify(v) !== JSON.stringify(initial);
+
+  useEffect(() => {
+    try {
+      if (touched) sessionStorage.setItem(STORE_KEY, JSON.stringify(v));
+      else sessionStorage.removeItem(STORE_KEY);
+    } catch {
+      /* storage unavailable */
+    }
+  }, [v, touched]);
+
+  const reset = () => {
+    setV(initial);
+    setStem(false);
+    setRateText(initial.rate.toLocaleString("tr-TR", { maximumFractionDigits: 4 }));
+  };
   const set = <K extends keyof IseeInput>(k: K, value: IseeInput[K]) => setV((p) => ({ ...p, [k]: value }));
 
   const r = useMemo(() => computeIsee(v), [v]);
@@ -152,6 +190,11 @@ export function Isee() {
                   <Stepper label="Engelli üye sayısı" value={v.disabled} min={0} max={v.members} onChange={(n) => set("disabled", n)} />
                 </div>
               </details>
+              {touched && (
+                <button type="button" className="isee__reset" onClick={reset}>
+                  Formu temizle
+                </button>
+              )}
             </form>
             <div className="isee__how" data-reveal>
               <p className="isee__formula">{isee.formula}</p>

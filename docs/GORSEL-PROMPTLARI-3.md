@@ -10,7 +10,7 @@ Site Aralık 2026'da Instagram şablonlarının renklerine geçti: koyu yeşil `
 
 | Görsel | Neden | Öncelik | Durum |
 |---|---|---|---|
-| Logo amblemi, yeni renklerle | Menüde, alt bilgide, favicon'da ve paylaşım görselinde hâlâ altın renkli logo var. | Yüksek | Bekliyor |
+| Logo amblemi, yeni renklerle | Menü, alt bilgi, favicon ve paylaşım görseli yeni limon yeşili–krem amblemi kullanıyor. | Yüksek | ✅ Üretildi ve uygulandı |
 | Paylaşım görseli (`og-image.jpg`) | WhatsApp ve Instagram link önizlemesi | — | ✅ Koddan üretildi (`npm run og`). **GPT'ye çizdirmeyin.** |
 | Şehir çizimleri | İsteğe bağlı süs | Düşük | [GORSEL-PROMPTLARI.md → 6.5](GORSEL-PROMPTLARI.md) |
 
@@ -42,6 +42,10 @@ Perfectly centred, circular emblem, crisp clean lines, flat vector look, square 
 - [ ] 48×48 piksele küçültünce Mole hâlâ seçiliyor mu?
 
 **Siteye ekleme:** Dosyayı `frontend/images-src/brand-logo-new.png` olarak kaydedip Claude'a "yeni logoyu siteye uygula" demeniz yeterli. Şu dosyalar ondan yeniden üretilir: `eduto-crest-192.webp` (menü, alt bilgi), `eduto-crest-512.png`, `favicon-64.png`, `apple-touch-icon.png`, `eduto-logo.webp` ve `og-image.jpg`.
+
+**Üretim kaydı — 12 Aralık 2026:** Yerleşik imagegen ile orijinal amblem referans alınarak yeni renkli, yazısız sürüm üretildi. İlk çıktının şeffaf arka plan kusurları ikinci düzenlemeyle giderildi. Seçilen kaynak `frontend/images-src/brand-logo-new.png`; orijinal logo korundu. Kaynak tamamen opak yeşil kare zemindedir; menü, footer ve paylaşım görselinde mevcut CSS dairesel çerçeveyi uygular. Yeniden üretim: `npm run brand`. Paylaşım görseli GPT ile değil mevcut `npm run og` komutuyla çizildi. Doğrulama: yeni logoyla tam `npm run qa` 7 görünümde ve ek sayfalarda 0 hata, 0 uyarı (12 Aralık 2026); menü ve mobil başlıkta görsel kontrol yapıldı.
+
+Son düzenleme promptu: “Correct ONLY the background and colour flatness in this emblem. Preserve all architecture, mountain and skyline line paths exactly. Every background pixel across the ENTIRE square canvas must be one identical solid opaque dark green #224629. Absolutely no transparency anywhere, no black holes, no texture, no gradients, no vignette, no glow, no shadow. Line art uses exactly solid #B2CE56 and #F8EBD1 with clean antialias edges, no gold. Keep the existing drawing and its position, no text.”
 
 ### 1.1 Alternatif: SVG amblem
 

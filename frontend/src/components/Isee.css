@@ -261,6 +261,20 @@
   color: var(--ink-soft);
   cursor: pointer;
 }
+.isee__reset {
+  justify-self: start;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
 .isee__more-body {
   display: grid;
   gap: 16px;

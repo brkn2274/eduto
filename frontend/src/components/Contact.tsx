@@ -320,7 +320,7 @@ export function Contact() {
                 Teşekkürler{firstName ? `, ${firstName}` : ""}.
               </h3>
               <p>
-                Profilinizi inceleyip en kısa sürede size dönüş yapacağız. Acil bir sorunuz varsa Instagram'dan doğrudan yazabilirsiniz.
+                Profilinizi inceleyip en kısa sürede size dönüş yapacağız.{!summaryUrl && " Acil bir sorunuz varsa Instagram'dan doğrudan yazabilirsiniz."}
               </p>
               {summaryUrl && (
                 <p className="contact__success-wa">
