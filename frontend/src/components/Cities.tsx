@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { cities } from "../content";
 import { Frame } from "./ui/Frame";
 import { Heading } from "./ui/Heading";
-import { useSwipeHint } from "../hooks";
+import { scrollBehavior, useSwipeHint } from "../hooks";
 import "./Cities.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -46,7 +46,7 @@ export function Cities() {
   const goTo = (index: number) => {
     const track = trackRef.current;
     const card = track?.querySelectorAll<HTMLElement>(".city")[Math.max(0, Math.min(index, total - 1))];
-    if (track && card) track.scrollTo({ left: card.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: "smooth" });
+    if (track && card) track.scrollTo({ left: card.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: scrollBehavior() });
   };
 
   const last = Math.min(first + perView, total);

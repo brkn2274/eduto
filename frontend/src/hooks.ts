@@ -111,3 +111,7 @@ export function useSwipeHint(ref: RefObject<HTMLElement | null>, key: string) {
     return () => io.disconnect();
   }, [ref, key]);
 }
+
+/** "smooth" unless the visitor asked the system to reduce motion. */
+export const scrollBehavior = (): ScrollBehavior =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";

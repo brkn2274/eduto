@@ -4,9 +4,9 @@ Tasarım ve içerik üzerine 200 madde, rakip sitelerin incelemesinden sonra ekl
 
 | İşaret | Anlamı | Adet |
 |---|---|---|
-| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 182 |
+| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 188 |
 | ⏳ | Sizin kararınızı veya bilginizi bekliyor | 6 |
-| 🔜 | Önerilen sonraki adım | 58 |
+| 🔜 | Önerilen sonraki adım | 55 |
 
 Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, yatay telefon, %200 yakınlaştırma) ve ek sayfalarda 0 hata, 0 uyarı; axe-core erişilebilirlik taraması temiz.
 
@@ -93,7 +93,7 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 73. 🔜 Bölüm sayfaları: Mimarlık, Mühendislik, İşletme, Tıp.
 74. 🔜 Şehir sayfaları: “Torino'da okumak”, “Milano'da okumak”…
 75. 🔜 Veliler için bölüm: güvenlik, bütçe, süreç boyunca iletişim.
-76. 🔜 Başvuru takvimini PDF ya da takvime eklenebilir dosya (.ics) olarak sunmak.
+76. ✅ Başvuru takvimi takvime eklenebilir dosya (.ics) olarak iniyor: “Süreç” bölümünde önümüzdeki iki Eylül dönemi için birer düğme var; her adımın başladığı gün sabah 9'da hatırlatma çıkar. Geçmiş adımlar dosyaya konmaz. PDF sürümü henüz yok.
 77. ✅ “Yol Bulucu”: 4 soruluk mini test (seviye, alan, İngilizce, bütçe); sonuçta uygun üniversiteler, kontrol listesi, önerilen paket; cevaplar forma kendiliğinden yazılır.
 78. ✅ Yaklaşık burs hesaplayıcı (ISEE tahmini), açık bir uyarı notuyla. **Yapıldı:** ISEE hesaplayıcı eklendi (EDISU Piemonte 2026/27 ilanı, DPCM 159/2013), açık uyarı notuyla.
 79. ✅ Rehbere 16 terimlik “Sözlük” sekmesi eklendi: pre-iscrizione, Dichiarazione di Valore, CIMEA, CFU, ISEE parificato, codice fiscale…
@@ -175,7 +175,7 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 143. ✅ Şehir kaydırıcısında değişen aralığın ekran okuyucuya duyurulması. **Yapıldı:** Şehir sayacı (01–03 / 06) aria-live ile duyuruluyor.
 144. ✅ Form gönderilince odak başarı mesajına taşınıyor (QA kontrol ediyor).
 145. ✅ %200 yakınlaştırmada düzen kontrolü. **Yapıldı:** QA'ya %200 yakınlaştırma görünümü (640×450) eklendi; taşma ve erişilebilirlik testleri temiz.
-146. 🔜 “Hareketi azalt” açıkken tüm kaydırma animasyonlarının kapandığını doğrulamak.
+146. ✅ “Hareketi azalt” açıkken tüm kaydırma animasyonlarının kapandığı QA ile doğrulanıyor: bütün bölümler kaydırmadan görünür, sürekli dönen veya yanıp sönen bir şey kalmaz.
 147. ✅ Rehberdeki İtalyanca terimlere de `lang="it"` vermek; doğru telaffuz edilsinler. **Yapıldı:** Sözlük terimleri, şehir bölgeleri ve üniversite adları İtalyanca işaretli. Aralık 2026'da düzeltildi: Torino sekmesindeki Türkçe başlıklar (Ulaşım, Konaklama…) ve karışık dilli kaynak adları yanlışlıkla İtalyanca işaretliydi, kaldırıldı.
 148. 🔜 Rakam ve birimlerin ekran okuyucuda doğal okunması (€ → avro).
 149. ✅ Mobil menü açıkken klavye odağının menüde kaldığını doğrulamak. **Yapıldı:** Mobil menü açıkken sayfanın geri kalanı devre dışı (inert); Tab menüden çıkmıyor, Esc kapatıyor.
@@ -232,7 +232,7 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 191. 🔜 Birden çok sunucuda çalışılırsa hız sınırını ortak bir depoda tutmak.
 192. ✅ Güvenlik başlıkları: X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, HTTPS'te HSTS.
 193. 🔜 `/api/health` ucunu bir izleme servisine bağlamak.
-194. 🔜 Kolay yayın için Docker dosyası.
+194. ✅ Kolay yayın için Docker dosyası (Render zaten bununla derliyor).
 195. 🔜 İsteğe bağlı: başvuruları Google Sheets'e aktarmak.
 
 ## Test ve bakım
@@ -303,3 +303,9 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 244. ✅ Program bulucunun sonucunda ISEE hesaplayıcıya link.
 245. ✅ Fiyat listesi arama motorlarına yapılandırılmış veri (OfferCatalog) olarak da veriliyor; fiyatlar tek yerden (`content.ts`) okunuyor.
 246. ✅ JavaScript kapalıysa boş sayfa yerine Eduto'nun kısa tanıtımı ile WhatsApp, e-posta ve Instagram bağlantıları görünüyor.
+
+## Aralık 2026: 6. tur
+
+247. ✅ Şehir kartları, gönderiler ve rehber sekmelerindeki otomatik kaydırma, “hareketi azalt” açıksa kaymadan, doğrudan yapılıyor.
+248. ✅ QA, takvim düğmesinin geçerli bir .ics dosyası indirdiğini kontrol ediyor (satır uzunluğu dahil, takvim uygulamalarının kuralına göre).
+249. ✅ KVKK metnine takvim dosyasının tarayıcıda oluşturulduğu ve hiçbir bilgi gönderilmediği eklendi.

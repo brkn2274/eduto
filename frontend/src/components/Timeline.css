@@ -125,3 +125,26 @@
     margin-left: auto;
   }
 }
+
+/* "Takviminize ekleyin" (.ics) */
+.timeline__ics {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 14px;
+  color: rgb(var(--ivory-rgb) / 0.7);
+}
+.timeline__ics > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+.timeline__ics .link {
+  padding-block: 10px;
+}
+.timeline__ics-count {
+  font: italic 400 15px/1 var(--serif);
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgb(var(--ivory-rgb) / 0.66);
+}

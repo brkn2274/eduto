@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { guide } from "../content";
+import { scrollBehavior } from "../hooks";
 import { Frame } from "./ui/Frame";
 import { Arrow, Heading } from "./ui/Heading";
 import { CopyLink } from "./ui/CopyLink";
@@ -39,10 +40,10 @@ export function Guide() {
     setActive(i);
     history.replaceState(null, "", `#rehber-${topics[i].id}`);
     if (focus) tabRefs.current[i]?.focus();
-    tabRefs.current[i]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    tabRefs.current[i]?.scrollIntoView({ block: "nearest", inline: "center", behavior: scrollBehavior() });
     if (scroll) {
       const top = panelRef.current?.getBoundingClientRect().top ?? 0;
-      if (top < 80) document.getElementById("rehber-tabs")?.scrollIntoView({ block: "start", behavior: "smooth" });
+      if (top < 80) document.getElementById("rehber-tabs")?.scrollIntoView({ block: "start", behavior: scrollBehavior() });
     }
   };
 

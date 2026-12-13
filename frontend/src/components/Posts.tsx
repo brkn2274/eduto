@@ -4,7 +4,7 @@ import { site } from "../site";
 import { Frame } from "./ui/Frame";
 import { Arrow, Heading } from "./ui/Heading";
 import "./Posts.css";
-import { useSwipeHint } from "../hooks";
+import { scrollBehavior, useSwipeHint } from "../hooks";
 
 export function Posts() {
   const listRef = useRef<HTMLUListElement>(null);
@@ -36,7 +36,7 @@ export function Posts() {
   const goTo = (i: number) => {
     const list = listRef.current;
     const card = list?.querySelectorAll<HTMLElement>("li")[i];
-    if (list && card) list.scrollTo({ left: card.offsetLeft - list.offsetLeft - parseFloat(getComputedStyle(list).paddingLeft), behavior: "smooth" });
+    if (list && card) list.scrollTo({ left: card.offsetLeft - list.offsetLeft - parseFloat(getComputedStyle(list).paddingLeft), behavior: scrollBehavior() });
   };
 
   return (

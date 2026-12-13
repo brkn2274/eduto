@@ -1,4 +1,5 @@
 import { timeline } from "../content";
+import { buildIcs, downloadIcs, intakesAhead } from "../ics";
 import { Heading } from "./ui/Heading";
 import "./Timeline.css";
 
@@ -22,7 +23,9 @@ function currentStep(steps: { months: number[] | null }[], month: number) {
 }
 
 export function Timeline() {
-  const now = currentStep(timeline.steps, new Date().getMonth() + 1);
+  const today = new Date();
+  const now = currentStep(timeline.steps, today.getMonth() + 1);
+  const intakes = intakesAhead(timeline.steps, today);
   return (
     <section className="section timeline" id="surec" aria-labelledby="timeline-title">
       <div className="wrap">
@@ -33,6 +36,26 @@ export function Timeline() {
           <div className="timeline__intro" data-reveal>
             <p className="lead">{timeline.lead}</p>
             <p className="timeline__note">{timeline.note}</p>
+            {intakes.length > 0 && (
+              <div className="timeline__ics">
+                <p id="ics-label">Adımların başlangıcını takviminize hatırlatma olarak ekleyin:</p>
+                <div role="group" aria-labelledby="ics-label">
+                  {intakes.map(({ year, reminders }) => (
+                    <button
+                      key={year}
+                      type="button"
+                      className="link"
+                      onClick={() =>
+                        downloadIcs(`eduto-basvuru-takvimi-${year}.ics`, buildIcs(year, reminders, location.origin + "/#surec"))
+                      }
+                    >
+                      Eylül {year} dönemi
+                      <span className="timeline__ics-count">{reminders.length} hatırlatma</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
 

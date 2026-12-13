@@ -412,6 +412,47 @@ for (const vp of viewports) {
     if ((await page.inputValue("input[name=email]")) !== "ayse@gmail.com") fail("form", "e-mail suggestion did not fill the field");
     await page.close();
   }
+  // "Reduce motion": every section is visible without scrolling and nothing keeps moving or blinking
+  {
+    const rmContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+    const page = await rmContext.newPage();
+    await page.goto(base, { waitUntil: "networkidle" });
+    await page.waitForTimeout(1500);
+    const hidden = await page.evaluate(() => [...document.querySelectorAll("[data-reveal]")].filter((el) => getComputedStyle(el).opacity !== "1").length);
+    if (hidden) fail("reduced-motion", `${hidden} [data-reveal] blocks are not fully visible before scrolling`);
+    const moving = await page.evaluate(() =>
+      document
+        .getAnimations()
+        .filter((a) => a.playState === "running")
+        .map((a) => {
+          const t = a.effect?.getComputedTiming?.() ?? {};
+          const target = a.effect?.target;
+          const name = a.animationName || a.transitionProperty || "animation";
+          return { name, where: target ? `${target.tagName?.toLowerCase()}.${String(target.className || "").split(" ")[0]}` : "?", infinite: t.iterations === Infinity, long: Number(t.duration) > 50 };
+        })
+        .filter((a) => a.infinite || a.long),
+    );
+    for (const m of moving) fail("reduced-motion", `${m.name} still runs on ${m.where}${m.infinite ? " (endless)" : ""}`);
+    await rmContext.close();
+  }
+  // "Takviminize ekleyin": the first intake button downloads a valid .ics with at least one reminder
+  {
+    const dlContext = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true });
+    const page = await dlContext.newPage();
+    await page.goto(`${base}/#surec`, { waitUntil: "networkidle" });
+    try {
+      const [download] = await Promise.all([page.waitForEvent("download", { timeout: 8000 }), page.locator(".timeline__ics button").first().click()]);
+      const file = await download.path();
+      const ics = readFileSync(file, "utf8");
+      const events = (ics.match(/BEGIN:VEVENT/g) || []).length;
+      if (!download.suggestedFilename().endsWith(".ics")) fail("ics", `unexpected file name ${download.suggestedFilename()}`);
+      if (!ics.startsWith("BEGIN:VCALENDAR\r\n") || !ics.trimEnd().endsWith("END:VCALENDAR") || events < 1) fail("ics", `calendar file looks broken (${events} events)`);
+      if (ics.split("\r\n").some((l) => Buffer.byteLength(l) > 75)) fail("ics", "calendar file has lines over 75 octets");
+    } catch (e) {
+      fail("ics", `calendar download failed: ${e.message.split("\n")[0]}`);
+    }
+    await dlContext.close();
+  }
   await context.close();
   console.log("✓ ek sayfalar");
 }
