@@ -381,7 +381,7 @@ export const guide = {
       note: "Öğrenci oturum izni en fazla bir yıllık verilir ve her yıl yenilenir.",
       sources: [
         { label: "Polizia di Stato: Permesso per studio", url: "https://www.poliziadistato.it/articolo/225" },
-        { label: "Politecnico di Milano: Oturum izni masrafı", url: "https://www.polimi.it/en/information-for/international-prospective-students/life/living-in-italy/residence-permit/cost-of-the-residence-permit" },
+        { label: "Università di Padova: Oturum izni masrafı", url: "https://www.unipd.it/rinnovare-permesso-soggiorno-studenti" },
         { label: "Poste Italiane: Permessi di soggiorno", url: "https://www.poste.it/guida-rilascio-e-rinnovo-permesso-di-soggiorno" },
       ],
     },
@@ -599,12 +599,12 @@ export const faqs = {
     {
       id: "burs-tahmini",
       q: "Burs alıp alamayacağımı önceden öğrenebilir miyim?",
-      a: "Yaklaşık olarak evet. Bölgesel burslar ailenin gelir ve varlıklarından hesaplanan ISEE değerine bakar; Torino'daki EDISU için 2026/27 sınırı 26.306,25 €'dur. Sayfadaki ISEE hesaplayıcıya ailenizin yıllık gelirini, birikimini ve evlerini girerek tahmini değerinizi ve olası burs tutarını görebilirsiniz. Kesin değeri, belgeleriniz hazır olduğunda CAF hesaplar.",
+      a: "Yaklaşık olarak evet. Bölgesel burslar ailenin gelir ve varlıklarından hesaplanan ISEE değerine bakar (Torino'da EDISU için 2026/27 sınırı 26.306,25 €). Sayfadaki ISEE hesaplayıcıyla tahmini değerinizi ve olası burs tutarını görebilirsiniz; kesin değeri belgeleriniz hazır olunca CAF hesaplar.",
     },
     {
       id: "denklik",
       q: "Dichiarazione di Valore mı, CIMEA belgesi mi?",
-      a: "İkisi de diplomanızın İtalya'daki karşılığını gösterir. Dichiarazione di Valore İtalyan konsolosluğundan alınır ve randevu gerektirir; CIMEA belgesi ise CIMEA'nın sitesinden çevrim içi istenir. Çoğu üniversite CIMEA belgesini Dichiarazione di Valore yerine kabul ediyor, ama kabul ettiği belgeyi her üniversite kendi ilanında yazar. Hangisinin size daha hızlı olacağına başvurduğunuz üniversitelere göre birlikte karar veririz.",
+      a: "İkisi de diplomanızın İtalya'daki karşılığını gösterir. Dichiarazione di Valore İtalyan konsolosluğundan randevuyla alınır; CIMEA belgesi ise çevrim içi istenir. Çoğu üniversite CIMEA belgesini de kabul ediyor, ama hangisini istediğini her üniversite kendi ilanında yazar. Size hangisinin daha hızlı olacağına birlikte karar veririz.",
     },
     {
       id: "ucret",

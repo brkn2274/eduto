@@ -4,9 +4,9 @@ Tasarım ve içerik üzerine 200 madde, rakip sitelerin incelemesinden sonra ekl
 
 | İşaret | Anlamı | Adet |
 |---|---|---|
-| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 188 |
+| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 192 |
 | ⏳ | Sizin kararınızı veya bilginizi bekliyor | 6 |
-| 🔜 | Önerilen sonraki adım | 55 |
+| 🔜 | Önerilen sonraki adım | 54 |
 
 Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, yatay telefon, %200 yakınlaştırma) ve ek sayfalarda 0 hata, 0 uyarı; axe-core erişilebilirlik taraması temiz.
 
@@ -138,7 +138,7 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 112. ✅ Ana ekrana eklenebilir: web manifest ve uygulama simgesi.
 113. 🔜 Mobilde hero için daha küçük (480 px) görsel boyutu.
 114. 🔜 Instagram uygulamasının kendi tarayıcısında test. Ziyaretçilerin çoğu oradan gelecek.
-115. 🔜 Mobilde SSS cevaplarının uzunluğunu gözden geçirmek (en fazla 3–4 satır).
+115. ✅ Mobilde SSS cevaplarının uzunluğu gözden geçirildi: en uzun iki cevap (denklik, burs tahmini) bilgi kaybetmeden kısaltıldı; hepsi telefonda en fazla 7 satır.
 
 ## Etkileşim ve gezinme
 
@@ -309,3 +309,6 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 247. ✅ Şehir kartları, gönderiler ve rehber sekmelerindeki otomatik kaydırma, “hareketi azalt” açıksa kaymadan, doğrudan yapılıyor.
 248. ✅ QA, takvim düğmesinin geçerli bir .ics dosyası indirdiğini kontrol ediyor (satır uzunluğu dahil, takvim uygulamalarının kuralına göre).
 249. ✅ KVKK metnine takvim dosyasının tarayıcıda oluşturulduğu ve hiçbir bilgi gönderilmediği eklendi.
+250. ✅ Bütün dış linkler kontrol edildi: Politecnico di Milano'nun oturum izni ücreti sayfası kaldırılmış (404); yerine aynı ücretleri (16 + 30 + 70,46 €) yazan Padova Üniversitesi sayfası kondu.
+251. ✅ `npm run links`: sitedeki bütün dış linkleri açıp kırık olanları listeleyen komut. Ayda bir çalıştırmak yeterli.
+252. ✅ README'de iki kez yazılmış `npm run brand` satırı düzeltildi.

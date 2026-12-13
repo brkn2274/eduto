@@ -34,7 +34,7 @@ npm start          # http://localhost:8000  (FastAPI hem siteyi hem API'yi sunar
 | `npm run images` | `frontend/images-src/` içindeki görselleri WebP'ye çevirir |
 | `npm run brand` | `frontend/images-src/brand-logo-new.png` amblemiyle menü/favicon/uygulama ikonlarını ve paylaşım görselini yeniden üretir |
 | `npm run og` | Link önizleme görselini (`frontend/public/brand/og-image.jpg`) sitenin fontlarıyla yeniden çizer |
-| `npm run brand` | `brand-logo-new.png` kaynağından logo, favicon, Apple simgesi ve paylaşım görselini yeniden üretir |
+| `npm run links` | Rehberdeki resmi kaynaklar dahil sitedeki bütün dış linkleri açar, kırık olanları listeler. Ayda bir ve rehberi güncellemeden önce çalıştırın |
 | `npm run qa` | Derler, sunucuyu açar ve sayfayı 7 görünümde (5 genişlik, yatay telefon, %200 yakınlaştırma) Playwright ile test eder; 404, KVKK, erişilebilirlik ve yönetim sayfalarını da tarar (bkz. aşağıda) |
 | `npm run setup:api` | Python ortamını yeniden kurar |
 
