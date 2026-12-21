@@ -52,6 +52,8 @@ LEVEL_LABELS = {"lisans": "Lisans", "yuksek-lisans": "Yüksek lisans", "henuz-ka
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     db.init()
+    # Which storage is in use (never the address or password): "postgres" once DATABASE_URL is set.
+    print(f"[eduto] başvurular: {'Supabase / PostgreSQL' if db.backend() == 'postgres' else 'SQLite dosyası'}", flush=True)
     yield
 
 
@@ -232,7 +234,8 @@ def _notify(lead_id: int, lead: LeadIn) -> None:
 
 @app.api_route("/api/health", methods=["GET", "HEAD"])
 def health() -> dict[str, str]:
-    return {"status": "ok"}
+    # "storage" shows whether applications go to Supabase ("postgres") or the local file ("sqlite").
+    return {"status": "ok", "storage": db.backend()}
 
 
 @app.post("/api/leads", status_code=201)
@@ -288,7 +291,7 @@ async def _http_error(_: Request, exc: HTTPException) -> JSONResponse:
 # ---------------------------------------------------------------- frontend (production)
 
 # Short, readable addresses for the stand-alone pages in frontend/public/
-PAGE_ALIASES = {"yonetim": "yonetim.html", "kvkk": "kvkk.html", "erisilebilirlik": "erisilebilirlik.html"}
+PAGE_ALIASES = {"yonetim": "yonetim.html", "kvkk": "kvkk.html", "erisilebilirlik": "erisilebilirlik.html", "rehber": "rehber.html"}
 
 if DIST.is_dir():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")

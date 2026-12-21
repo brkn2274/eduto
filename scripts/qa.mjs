@@ -55,7 +55,8 @@ if (!base) {
   server = spawn(venvPython, ["-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", String(port)], {
     cwd: backendDir,
     stdio: "ignore",
-    env: { ...process.env, DATABASE_PATH: path.join(OUT, "qa.db") },
+    // Always a throwaway SQLite file: QA test submissions must never reach a real (Supabase) database.
+    env: { ...process.env, DATABASE_URL: "", DATABASE_PATH: path.join(OUT, "qa.db") },
   });
   // Never leave the temporary server running, even if a check crashes.
   process.on("exit", () => server.kill());
@@ -90,7 +91,7 @@ if (!base) {
   const missing = await fetch(`${base}/olmayan-bir-sayfa`);
   const body = await missing.text();
   if (missing.status !== 404 || !body.includes("bulunamadı")) fail("server", `unknown address should show the 404 page, got HTTP ${missing.status}`);
-  for (const file of ["/robots.txt", "/sitemap.xml", "/site.webmanifest", "/kvkk", "/kvkk.html", "/erisilebilirlik", "/erisilebilirlik.html", "/yonetim"]) {
+  for (const file of ["/robots.txt", "/sitemap.xml", "/site.webmanifest", "/kvkk", "/kvkk.html", "/erisilebilirlik", "/erisilebilirlik.html", "/rehber", "/rehber/eduto-italya-basvuru-rehberi-2027-2028.pdf", "/yonetim"]) {
     if (!(await fetch(base + file)).ok) fail("server", `${file} is not served`);
   }
 }
@@ -381,7 +382,7 @@ for (const vp of viewports) {
   const res = await fetch(`${base}/`);
   if (!process.env.QA_URL && !(res.headers.get("content-security-policy") || "").includes("frame-ancestors 'none'")) fail("server", "Content-Security-Policy header missing on pages");
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  for (const [name, url] of [["404", "/olmayan-bir-sayfa"], ["kvkk", "/kvkk"], ["erisilebilirlik", "/erisilebilirlik"], ["yonetim", "/yonetim"]]) {
+  for (const [name, url] of [["404", "/olmayan-bir-sayfa"], ["kvkk", "/kvkk"], ["erisilebilirlik", "/erisilebilirlik"], ["rehber", "/rehber"], ["yonetim", "/yonetim"]]) {
     const page = await context.newPage();
     // "Failed to load resource" is the expected 404 status of the 404 page and the 401 of a wrong admin key.
     page.on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && fail(name, `console: ${m.text()}`));

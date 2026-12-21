@@ -1,6 +1,6 @@
 # Render Blueprint: New → Blueprint → pick this repository.
 # Free plan: the site sleeps after 15 minutes without visitors (first visit then takes ~1 minute)
-# and the database is wiped on every restart. Fine for a demo; see README before going live.
+# and the SQLite database is wiped on every restart, unless DATABASE_URL points to Supabase (README → Supabase).
 services:
   - type: web
     name: eduto
@@ -15,4 +15,7 @@ services:
       - key: TELEGRAM_BOT_TOKEN
         sync: false
       - key: TELEGRAM_CHAT_ID
+        sync: false
+      # Supabase "Session pooler" URI: applications then survive restarts (README → Supabase)
+      - key: DATABASE_URL
         sync: false

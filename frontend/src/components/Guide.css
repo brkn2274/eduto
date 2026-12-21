@@ -20,6 +20,35 @@
   text-transform: uppercase;
   color: var(--lime);
 }
+/* Link to the full 2027/28 guide page (/rehber) */
+.guide__full {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  margin-top: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--line-on-dark);
+  background: rgb(var(--green-990-rgb) / 0.35);
+}
+.guide__full .link {
+  padding-block: 8px;
+  letter-spacing: 0.16em;
+  line-height: 1.35;
+}
+.guide__full p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgb(var(--ivory-rgb) / 0.7);
+}
+.guide__pdf {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 14px;
+  color: var(--lime-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .guide__updated::before {
   content: "";
   width: 6px;

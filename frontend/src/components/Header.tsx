@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { nav } from "../content";
+import { guide, nav } from "../content";
 import { site } from "../site";
 import { Arrow, Tricolore } from "./ui/Heading";
 import "./Header.css";
@@ -118,6 +118,9 @@ export function Header() {
             ))}
           </ol>
           <div className="mobile-menu__foot">
+            <a className="mobile-menu__guide" href={guide.full.href}>
+              {guide.full.label} <Arrow />
+            </a>
             <a className="btn btn--lime" href="#iletisim" onClick={close}>
               Ücretsiz Ön Görüşme <Arrow />
             </a>

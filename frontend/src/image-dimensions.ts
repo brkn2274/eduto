@@ -36,17 +36,21 @@ export const imageDimensions: Record<string, { small: number; large: number }> =
     "large": 1402,
     "small": 800
   },
-  "post-dogru-plan": {
-    "large": 1280,
-    "small": 800
+  "post-okul-ucretleri": {
+    "large": 551,
+    "small": 551
   },
-  "post-planlayalim": {
-    "large": 818,
-    "small": 800
+  "post-polimi-rehberi": {
+    "large": 551,
+    "small": 551
   },
-  "post-sansa-birakma": {
-    "large": 1280,
-    "small": 800
+  "post-schengen-vize": {
+    "large": 551,
+    "small": 551
+  },
+  "post-yol-haritasi": {
+    "large": 551,
+    "small": 551
   },
   "scholarship-still": {
     "large": 1122,

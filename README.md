@@ -62,7 +62,7 @@ Renkler ve tipografi: **`frontend/src/styles/tokens.css`**.
 
 Görsel alanları ve GPT / Nano Banana promptları: **[`docs/GORSEL-PROMPTLARI.md`](docs/GORSEL-PROMPTLARI.md)**
 
-Kısaca: görseli doğru adla `frontend/images-src/` klasörüne koyun ve `npm run images` çalıştırın. Görseli olmayan alanlar zarif bir yer tutucu gösterir. Instagram bölümündeki gönderiler de aynı klasörde: `post-dogru-plan`, `post-sansa-birakma`, `post-planlayalim`. Yeni gönderi eklemek için görseli koyup `content.ts` içindeki `posts` listesine ekleyin.
+Kısaca: görseli doğru adla `frontend/images-src/` klasörüne koyun ve `npm run images` çalıştırın. Görseli olmayan alanlar zarif bir yer tutucu gösterir. Instagram bölümündeki gönderiler @_eduto'daki gerçek gönderiler: `post-polimi-rehberi`, `post-schengen-vize`, `post-okul-ucretleri`, `post-yol-haritasi`. Yeni gönderi eklemek için görseli (3:4 veya 4:5) koyup `content.ts` içindeki `posts` listesinin başına ekleyin; kartın doğrudan o gönderiyi açması için `url` alanına gönderinin linkini yazın.
 
 **İkonlar:** Hizmetler, "Neden Eduto?" ve Bilgi Rehberi'ndeki 17 ikon yerinde. GPT promptları: **[`docs/IKON-PROMPTLARI.md`](docs/IKON-PROMPTLARI.md)**. SVG dosyasını doğru adla `frontend/src/icons/` klasörüne koymanız yeterli; başka bir işlem gerekmez.
 
@@ -78,7 +78,7 @@ Yapılanlar ve sonraki adımlar: **[`docs/GELISTIRME-LISTESI.md`](docs/GELISTIRM
 
 ## Form başvuruları (veritabanı)
 
-Formu dolduran her kişinin bilgileri sunucudaki tek bir dosyaya kaydedilir: `backend/data/eduto.db`. Bu bir SQLite veritabanıdır, ayrı bir program kurmanız gerekmez.
+Formu dolduran her kişinin bilgileri sunucudaki tek bir dosyaya kaydedilir: `backend/data/eduto.db`. Bu bir SQLite veritabanıdır, ayrı bir program kurmanız gerekmez. `DATABASE_URL` ayarlıysa kayıtlar bunun yerine Supabase'e (PostgreSQL) gider; aşağıda **Supabase** başlığına bakın.
 
 **En kolay yol: yönetim sayfası.** Site açıkken tarayıcıda `/yonetim` adresine gidin (yerelde `http://localhost:8000/yonetim`, canlıda `https://eduto.onrender.com/yonetim`). `backend/.env` dosyasındaki `ADMIN_TOKEN` değerini girin. Talepleri görür, arar, seviyeye göre süzer, Excel'e (CSV) indirir ve silebilirsiniz. Bu sayfa arama motorlarına kapalıdır ve anahtar olmadan hiçbir veri göstermez.
 
@@ -94,6 +94,18 @@ curl -H "X-Admin-Token: <token>" "http://localhost:8000/api/leads?format=csv" -o
 ```
 
 Bir kaydı silmek için (ör. KVKK silme talebi): `curl -X DELETE -H "X-Admin-Token: <token>" http://localhost:8000/api/leads/12`
+
+### Supabase: başvuruları kalıcı bir veritabanında tutmak
+
+Render'ın ücretsiz planında SQLite dosyası her yeniden başlatmada silinir. `DATABASE_URL` ayarlanınca site başvuruları **Supabase**'e (PostgreSQL) yazar: kayıtlar kalıcı olur ve Supabase'in **Table Editor** ekranında tablo olarak görülüp aranabilir, düzenlenebilir, CSV'ye indirilebilir. Kod hazır; yalnızca hesap açıp adresi girmeniz gerekiyor:
+
+1. [supabase.com](https://supabase.com) → ücretsiz hesap → **New project**. Bölge: **Central EU (Frankfurt)** (KVKK metninde verilerin AB'de, Frankfurt'ta saklandığı yazıyor). Güçlü bir veritabanı şifresi belirleyip bir yere kaydedin.
+2. Proje açılınca üstteki **Connect** düğmesi → **Session pooler** satırındaki adresi kopyalayın. Şuna benzer: `postgresql://postgres.abcd1234:[YOUR-PASSWORD]@aws-0-eu-central-1.pooler.supabase.com:5432/postgres`. `[YOUR-PASSWORD]` yerine şifrenizi yazın. (Render IPv6 desteklemediği için "Direct connection" değil, **Session pooler** adresi kullanılmalı.)
+3. Render → eduto servisi → **Environment** → `DATABASE_URL` anahtarına bu adresi yapıştırıp kaydedin. Render siteyi yeniden başlatır.
+4. Kontrol: `https://eduto.onrender.com/api/health` adresi `"storage":"postgres"` gösteriyorsa başvurular artık Supabase'e gidiyor. `leads` tablosu ilk açılışta kendiliğinden oluşturulur.
+5. Başvurular: Supabase → **Table Editor** → `leads`. `/yonetim` sayfası da aynı tabloyu göstermeye devam eder.
+
+Güvenlik: tabloda Row Level Security açık ve hiçbir izin kuralı yok. Supabase'in herkese açık API anahtarlarıyla (anon / publishable) tabloya erişilemez; yalnızca sitenin sunucusu (şifreli bağlantı adresiyle) ve Supabase paneline giren siz görebilirsiniz. Bağlantı adresini ve şifreyi kimseyle paylaşmayın, koda yazmayın; yalnızca Render Environment'ta ve kendi `backend/.env` dosyanızda dursun. Yereldeki eski SQLite kayıtları otomatik taşınmaz.
 
 **Yeni başvuruda Telegram bildirimi (isteğe bağlı):** `backend/.env` içine `TELEGRAM_BOT_TOKEN` ve `TELEGRAM_CHAT_ID` yazın. Adımlar `backend/.env.example` dosyasında. Boş bırakılırsa bildirim gönderilmez, başvurular yine kaydedilir.
 
@@ -146,4 +158,4 @@ Depoda `Dockerfile` ve `render.yaml` hazır.
 3. Birkaç dakika sonra site `https://eduto-….onrender.com` adresinde açılır. Her `git push` siteyi kendiliğinden günceller.
 4. Yönetici anahtarı: Render → servis → **Environment** → `ADMIN_TOKEN`.
 
-**Ücretsiz planın sınırları:** 15 dakika ziyaret gelmezse site uyur ve ilk açılış yaklaşık 1 dakika sürer. Form kayıtları her yeniden başlatmada (uyuyup uyanınca ve her `git push` sonrasında) silinir. Bu yüzden ücretsiz planda **Telegram bildirimini mutlaka açın** (Render → Environment → `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`): her başvuru anında telefonunuza gelir ve veritabanı silinse de kaybolmaz. Kalıcı kayıt için Render'ın ücretli planında bir disk (Persistent Disk) ekleyip `DATABASE_PATH` değerini o diske yönlendirin.
+**Ücretsiz planın sınırları:** 15 dakika ziyaret gelmezse site uyur ve ilk açılış yaklaşık 1 dakika sürer. Form kayıtları, `DATABASE_URL` ile Supabase bağlanmadıysa her yeniden başlatmada (uyuyup uyanınca ve her `git push` sonrasında) silinir: kalıcı kayıt için yukarıdaki **Supabase** adımlarını uygulayın. Ayrıca ücretsiz planda **Telegram bildirimini de açın** (Render → Environment → `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`): her başvuru anında telefonunuza gelir ve veritabanı silinse de kaybolmaz. Kalıcı kayıt için Render'ın ücretli planında bir disk (Persistent Disk) ekleyip `DATABASE_PATH` değerini o diske yönlendirin.

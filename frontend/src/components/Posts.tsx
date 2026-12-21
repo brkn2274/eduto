@@ -59,11 +59,12 @@ export function Posts() {
         <ul className="posts__list" ref={listRef}>
           {posts.items.map((p, i) => (
             <li key={p.image} data-reveal style={{ ["--delay" as string]: `${i * 0.08}s` }}>
-              <a className="post" href={site.instagram.url} target="_blank" rel="noopener">
+              <a className="post" href={p.url ?? site.instagram.url} target="_blank" rel="noopener">
                 <Frame name={p.image} alt={p.alt} className="post__image" sizes="(min-width: 960px) 30vw, 74vw" />
                 <span className="post__bar">
                   <img src="/brand/eduto-crest-192.webp" alt="" width={24} height={24} loading="lazy" />
                   <span className="post__handle">{site.instagram.handle}</span>
+                  {p.video && <span className="post__kind">Video</span>}
                   <span className="post__open">
                     <span className="sr-only">Instagram'da</span> Aç <Arrow />
                   </span>

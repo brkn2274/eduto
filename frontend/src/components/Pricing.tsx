@@ -36,40 +36,40 @@ export function Pricing() {
                 </a>
               )}
 
-              {g.packages.map((p) => (
-                <article className="listino__item" key={p.id}>
-                  <h4 className="listino__line">
-                    <span className="listino__name">{p.name}</span>
-                    <span className="listino__dots" aria-hidden="true" />
-                    <span className="listino__price">{p.price} €</span>
-                  </h4>
-                  <p className="listino__summary">{p.summary}</p>
-                  <ul className="listino__includes">
-                    {p.includes.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                  <a className="listino__choose" href="#iletisim" onClick={() => choose(p)}>
-                    Bu paketle başlayalım <Arrow />
-                  </a>
-                </article>
-              ))}
-
-              {g.id === "konaklama" && (
-                <div className="listino__free">
-                  <p className="listino__line">
-                    <span className="listino__name">{pricing.free.name}</span>
-                    <span className="listino__dots" aria-hidden="true" />
-                    <span className="listino__price listino__price--free">Ücretsiz</span>
-                  </p>
-                  <p className="listino__summary">{pricing.free.text}</p>
-                  <a className="btn btn--ink listino__cta" href="#iletisim">
-                    Ön görüşme isteyin <Arrow />
-                  </a>
-                </div>
-              )}
+              <div className="listino__packages" data-count={g.packages.length}>
+                {g.packages.map((p) => (
+                  <article className="listino__item" key={p.id}>
+                    <h4 className="listino__line">
+                      <span className="listino__name">{p.name}</span>
+                      <span className="listino__dots" aria-hidden="true" />
+                      <span className="listino__price">{p.price} €</span>
+                    </h4>
+                    <p className="listino__summary">{p.summary}</p>
+                    <ul className="listino__includes">
+                      {p.includes.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                    <a className="listino__choose" href="#iletisim" onClick={() => choose(p)}>
+                      Bu paketle başlayalım <Arrow />
+                    </a>
+                  </article>
+                ))}
+              </div>
             </section>
           ))}
+        </div>
+
+        <div className="pricing__free" data-reveal>
+          <div>
+            <p className="pricing__free-name">
+              {pricing.free.name} <span>Ücretsiz</span>
+            </p>
+            <p className="listino__summary">{pricing.free.text}</p>
+          </div>
+          <a className="btn btn--ink" href="#iletisim">
+            Ön görüşme isteyin <Arrow />
+          </a>
         </div>
 
         <p className="pricing__note" data-reveal>

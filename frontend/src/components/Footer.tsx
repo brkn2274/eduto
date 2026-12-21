@@ -1,4 +1,4 @@
-import { nav } from "../content";
+import { guide, nav } from "../content";
 import { site, whatsappUrl } from "../site";
 import { Tricolore } from "./ui/Heading";
 import "./Footer.css";
@@ -38,6 +38,9 @@ export function Footer() {
                 <a href={item.href}>{item.label}</a>
               </li>
             ))}
+            <li>
+              <a href={guide.full.href}>2027/28 Rehberi</a>
+            </li>
             <li>
               <a href="#iletisim">İletişim</a>
             </li>

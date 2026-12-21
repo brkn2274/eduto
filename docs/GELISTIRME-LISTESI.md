@@ -4,8 +4,8 @@ Tasarım ve içerik üzerine 200 madde, rakip sitelerin incelemesinden sonra ekl
 
 | İşaret | Anlamı | Adet |
 |---|---|---|
-| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 192 |
-| ⏳ | Sizin kararınızı veya bilginizi bekliyor | 6 |
+| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 200 |
+| ⏳ | Sizin kararınızı veya bilginizi bekliyor | 8 |
 | 🔜 | Önerilen sonraki adım | 54 |
 
 Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, yatay telefon, %200 yakınlaştırma) ve ek sayfalarda 0 hata, 0 uyarı; axe-core erişilebilirlik taraması temiz.
@@ -67,7 +67,7 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 47. ✅ Danışmanlık sitelerinden metin kopyalanmadı (telif ve Google'ın kopya içerik cezası). Bilgiler resmi kaynaklardan doğrulanıp yeniden yazıldı.
 48. ✅ Rehberde “Son güncelleme: Aralık 2026” etiketi.
 49. ✅ Vize başvurusu son tarihi rehberde: 2027/28 için 31 Ekim 2027.
-50. ✅ 2026/27 mali yeterlilik tutarı güncellendi: yılda 10.179,85 € (≈ 783 €/ay).
+50. ✅ 2026/27 mali yeterlilik tutarı güncellendi: yılda 10.179,85 € (≈ 848 €/ay).
 51. ✅ EDISU Piemonte ISEE / ISPE eşikleri ve yaklaşık burs tutarı.
 52. ✅ Oturum izni (8 iş günü içinde, ≈ 116 €) ve SSN sağlık sigortası (yılda en az 700 €).
 53. ✅ Okurken çalışma: haftada 20 saat, yılda 1.040 saat.
@@ -195,7 +195,7 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 160. 🔜 “Torino'da mimarlık okumak” gibi uzun aramalar için bölüm ve şehir sayfaları.
 161. 🔜 Rehber konularını ayrı adreslerde yayınlamak (şu an tek sayfa).
 162. 🔜 Rehber sayfaları için Article / HowTo yapılandırılmış verisi.
-163. 🔜 Instagram görsellerinin alternatif metinlerini gönderi metinleriyle zenginleştirmek.
+163. ✅ Instagram görsellerinin alternatif metinleri gönderideki yazılarla zenginleştirildi (ör. okul ücretleri gönderisindeki bütün rakamlar ekran okuyucuda okunuyor).
 164. 🔜 İngilizce veya İtalyanca sürüm eklenirse hreflang etiketleri.
 165. ✅ WhatsApp önizlemesi için kare paylaşım görseli. **Yapıldı:** Yeni paylaşım görseli: önemli kısım ortadaki kare alanda, WhatsApp'ın kare kırpmasında da okunuyor (`npm run og`).
 166. 🔜 Çerezsiz analitik (Plausible veya Umami): ziyaret ve form dönüşümü.
@@ -227,7 +227,7 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 186. ✅ Yeni başvuruda Telegram bildirimi (isteğe bağlı; `backend/.env` içine bot bilgisi girilince açılır).
 187. ✅ Yönetim sayfası (/yonetim): talepleri görme, arama, seviyeye göre süzme, Excel'e indirme, silme. Anahtarla korunuyor.
 188. 🔜 Başvurana otomatik “talebiniz alındı” e-postası.
-189. 🔜 Günlük veritabanı yedeği.
+189. 🔜 Günlük veritabanı yedeği. (Supabase bağlanınca: ücretsiz planda Supabase günlük yedek almaz; Table Editor'dan ya da `/yonetim`'den düzenli CSV indirin.)
 190. ✅ KVKK silme talepleri için tek kayıt silme: `DELETE /api/leads/{id}` (yönetici anahtarıyla).
 191. 🔜 Birden çok sunucuda çalışılırsa hız sınırını ortak bir depoda tutmak.
 192. ✅ Güvenlik başlıkları: X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, HTTPS'te HSTS.
@@ -312,3 +312,16 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 250. ✅ Bütün dış linkler kontrol edildi: Politecnico di Milano'nun oturum izni ücreti sayfası kaldırılmış (404); yerine aynı ücretleri (16 + 30 + 70,46 €) yazan Padova Üniversitesi sayfası kondu.
 251. ✅ `npm run links`: sitedeki bütün dış linkleri açıp kırık olanları listeleyen komut. Ayda bir çalıştırmak yeterli.
 252. ✅ README'de iki kez yazılmış `npm run brand` satırı düzeltildi.
+
+## Aralık 2026: 7. tur
+
+253. ✅ Instagram bölümündeki yer tutucu gönderiler kaldırıldı; @_eduto'daki 4 gerçek gönderi kondu (Politecnico di Milano 2027/28 rehberi, Schengen vize rehberi, yıllık okul ücretleri, eğitim yol haritası). Görseller ekran görüntüsünden tek tek kırpıldı, Instagram'ın köşe simgeleri temizlendi. Videoya "Video" etiketi eklendi. Masaüstünde 4, tablette 2, telefonda kaydırmalı.
+254. 🔜 Gönderilerin orijinal dosyalarını (Canva vb. dışa aktarım) gönderin: ekran görüntüsünden kırpılanlar 551 px genişliğinde, orijinaller daha keskin görünür. Her kartın o gönderiyi açması için gönderi linkleri de `content.ts` → `posts` → `url` alanına yazılabilir.
+255. ✅ Yeni fiyat listesi: başvuru dosyası 200 € (275 €'du), burs başvuru desteği 250 € (350 €'du), yeni **Vize Başvuru Desteği 250 €** paketi (vize belge listesi ve kontrolü, randevu ve başvuru sürecinde yönlendirme, eksik ve hatalı belgeler için geri bildirim). SSS'deki ücret cevabı, formdaki paket seçimi ve Google için fiyat verisi aynı listeden güncellendi.
+256. ✅ Paketler bölümü gönderilen fiyat listesi düzenine geçti: her grup tam genişlik bir kart, iki paket yan yana; tek paketli gruplarda kapsam sağda; "Ön görüşme · Ücretsiz" ayrı bir şerit, düğme sağda.
+257. ✅ 2027/28 başvuru rehberi (PDF) siteye gömüldü: `/rehber` adresinde tam metin, tablolar ve kontrol listeleriyle; telefonda tablolar kart olarak okunuyor. PDF de indirilebiliyor. Bilgi Rehberi bölümünde, mobil menüde, alt bilgide, 404 sayfasında ve site haritasında linki var. QA bu sayfayı da tarıyor.
+258. ✅ Vize rehberindeki aylık tutar düzeltildi: resmî genelge yalnızca yıllık 10.179,85 € yazıyor; aylık karşılık sitede 13'e bölünmüştü (≈ 783 €), rehberle aynı şekilde 12'ye bölündü (≈ 848 €).
+259. ✅ Supabase (PostgreSQL) desteği: `DATABASE_URL` ayarlanınca başvurular kalıcı olarak Supabase'e yazılır ve Table Editor'da görünür; ayarlanmazsa eskisi gibi SQLite. Tabloda Row Level Security açık, Supabase'in açık API anahtarlarıyla erişilemiyor. Gerçek bir PostgreSQL üzerinde kaydetme, listeleme, CSV, silme ve yeniden başlatma denendi. `/api/health` hangi depolamanın kullanıldığını gösteriyor.
+260. ⏳ Supabase hesabını açıp bağlantı adresini Render → Environment → `DATABASE_URL`'e girmek (adımlar README → Supabase). Hesap sizin adınıza açılmalı; ben açamam.
+261. ✅ QA, yerelde başlattığı sunucuyu her zaman geçici bir SQLite dosyasıyla açıyor: `backend/.env`'e Supabase adresi yazılsa bile test başvuruları gerçek veritabanına gitmez.
+262. ⏳ Alan adı satın almak (ör. eduto.it, eduto.com.tr veya eduto.co): ödeme gerektirdiği için sizin yapmanız gerekiyor. Alındığında Render'a bağlamak ve sitedeki bütün adresleri yeni alan adına çevirmek benim işim.

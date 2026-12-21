@@ -32,7 +32,7 @@ Rakamların hepsi sitedeki **Bilgi Rehberi**nden alındı. Rehberdeki bilgiler A
 
 ### Görünüm
 - Sitedeki renkler: koyu yeşil zemin, altın başlık, krem kâğıt dokusu.
-- Elinizdeki üç post (`post-dogru-plan`, `post-sansa-birakma`, `post-planlayalim`) şablon olsun. Hepsi aynı aileden görünürse profil düzenli durur.
+- Profildeki mevcut gönderiler (Politecnico di Milano rehberi, Schengen vize rehberi, yıllık okul ücretleri, yol haritası) şablon olsun: krem zemin, koyu yeşil kalın başlık, limon yeşili vurgu şeridi, kırmızı elle çizilmiş halka, altta şehir silueti. Hepsi aynı aileden görünürse profil düzenli durur.
 - Carousel kapağında tek büyük cümle olsun. İç sayfalarda sayfa başına en fazla 3–4 satır yazı.
 - Her bilgi carousel'inin **son sayfası** sabit:
   - Kaynak
@@ -101,7 +101,7 @@ Kaynak: [kurum adı] · Bilgiler [ay yıl] itibarıyla
   - Üç konu: hedefiniz, not ortalamanız ve dil düzeyiniz, bütçeniz.
   - Görüşmeden ne ile çıkacağınız.
 - [ ] **7. Carousel · "Fiyatlarımız, açıkça"**
-  - 150 / 275 / 80 / 350 / 100 € ve her paketin kapsamı.
+  - 150 / 200 / 80 / 250 / 250 / 100 € ve her paketin kapsamı.
   - Son sayfada şu not: resmî harçlar (vize, oturum izni, üniversite başvuru ücreti) dahil değildir.
   - Sabitlenecek post.
 - [ ] **8. Story → Öne çıkan "Paketler"**
@@ -268,7 +268,7 @@ Kaynak: [kurum adı] · Bilgiler [ay yıl] itibarıyla
 - [ ] **80. Story · Soru kutusu: "Burs hakkında ne merak ediyorsunuz?"**
   - Gelen sorularla bir carousel hazırlayın.
 - [ ] **81. Carousel · "Burs Belge Kontrolü mü, Burs Başvuru Desteği mi?"**
-  - 80 € ile 350 € arasındaki farkı anlatın.
+  - 80 € ile 250 € arasındaki farkı anlatın.
 - [ ] **82. Tek görsel · "Burs son tarihine X gün kaldı."**
   - Her yıl tekrar kullanılabilecek bir geri sayım şablonu.
 
@@ -276,7 +276,7 @@ Kaynak: [kurum adı] · Bilgiler [ay yıl] itibarıyla
 
 - [ ] **83. Carousel · "D tipi öğrenci vizesi nedir?"**
 - [ ] **84. Carousel · "2026/27 mali yeterlilik: yıllık 10.179,85 €"**
-  - Aylık ≈ 783 € (13 aya bölününce).
+  - Aylık ≈ 848 € (12 aya bölününce).
   - 2025/26'da 6.947,33 € idi.
 - [ ] **85. Tek görsel · "Hesapta para olması tek başına vize garantisi değildir."**
 - [ ] **86. Carousel · "Vize dosyası kontrol listesi"**
@@ -478,9 +478,9 @@ Her bölüm için şu kalıp:
 
 - [ ] **185. Carousel · "Okul ve Bölüm Önerisi: 150 €"**
   - Neler dahil, kime uygun.
-- [ ] **186. Carousel · "Başvuru Dosyası: 275 €"**
+- [ ] **186. Carousel · "Başvuru Dosyası: 200 €"**
   - Belge listesi ve tek tek kontrol.
-- [ ] **187. Carousel · "Burs Başvuru Desteği: 350 €"**
+- [ ] **187. Carousel · "Burs Başvuru Desteği: 250 €"**
   - ISEE parificato sürecinde rehberlik.
 - [ ] **188. Carousel · "Hangi paket size uygun?"**
   - Evet/hayır sorularıyla basit bir karar şeması.

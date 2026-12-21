@@ -63,6 +63,15 @@ export function Guide() {
           <div className="guide__intro" data-reveal>
             <p className="lead">{guide.lead}</p>
             <p className="guide__updated">Son güncelleme: {guide.updated}</p>
+            <div className="guide__full">
+              <a className="link" href={guide.full.href}>
+                {guide.full.label} <Arrow />
+              </a>
+              <p>{guide.full.text}</p>
+              <a className="guide__pdf" href={guide.full.pdf} download>
+                PDF olarak indirin
+              </a>
+            </div>
           </div>
         </div>
 

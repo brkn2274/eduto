@@ -40,7 +40,15 @@
     0 26px 46px -24px rgba(40, 30, 10, 0.5);
 }
 .post__image {
-  --ratio: 4 / 5;
+  --ratio: 3 / 4;
+}
+.post__kind {
+  padding: 4px 7px 3px;
+  border: 1px solid var(--line-on-light);
+  font: 500 9.5px/1 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 .post__bar {
   display: flex;
@@ -121,7 +129,13 @@
     display: none;
   }
   .posts__list {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 28px;
+  }
+}
+@media (min-width: 1100px) {
+  .posts__list {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
   }
 }

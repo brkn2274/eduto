@@ -293,6 +293,13 @@ export const guide = {
   titleEmphasis: "resmi kaynaklardan.",
   lead: "Başvurudan oturum iznine kadar en çok sorulan konuları güncel rakamlarla özetledik. Her bilginin kaynağı altında.",
   updated: "Aralık 2026",
+  // The full 2027/28 guide on its own page (frontend/rehber.html), with the PDF to download
+  full: {
+    href: "/rehber",
+    pdf: "/rehber/eduto-italya-basvuru-rehberi-2027-2028.pdf",
+    label: "2027/28 başvuru rehberinin tamamı",
+    text: "Takvim, YKS ve dil şartı, giriş sınavları, apostil ve denklik, DSU bursu ve ISEE, iDATA vize dosyası, oturum izni ve şehir şehir yaşam maliyeti: hepsi tek sayfada.",
+  },
   image: "scholarship-still",
   imageAlt: "Kurdeleyle bağlanmış belgeler, dolma kalem ve espresso fincanı",
   topics: [
@@ -323,7 +330,7 @@ export const guide = {
         "Uzun süreli (D tipi) öğrenci vizesi, İtalya'nın Türkiye'deki konsolosluklarından alınır. Dosyanın en kritik parçası, eğitim süresince geçiminizi karşılayabileceğinizi gösteren mali yeterliliktir.",
       facts: [
         { value: "10.179,85 €", label: "2026/27 için yıllık asgari mali yeterlilik" },
-        { value: "≈ 783 €", label: "Aylık karşılığı (13 aya bölündüğünde)" },
+        { value: "≈ 848 €", label: "Aylık karşılığı (12 aya bölündüğünde)" },
       ],
       steps: [
         "Pasaport ve onaylı Universitaly ön kayıt özeti",
@@ -609,7 +616,7 @@ export const faqs = {
     {
       id: "ucret",
       q: "Danışmanlık ücreti nasıl belirleniyor?",
-      a: "Hizmetlerimiz paketler halinde ve fiyatları sitede açıkça yazıyor: okul ve bölüm önerisi 150 €, başvuru dosyası 275 €, burs belge kontrolü 80 €, burs başvuru desteği 350 €, ev ziyareti 100 €. Ön görüşme ücretsizdir; ihtiyacınıza uygun paketi birlikte seçeriz. Sürpriz maliyet yok.",
+      a: "Hizmetlerimiz paketler halinde ve fiyatları sitede açıkça yazıyor: okul ve bölüm önerisi 150 €, başvuru dosyası 200 €, burs belge kontrolü 80 €, burs başvuru desteği 250 €, vize başvuru desteği 250 €, ev ziyareti 100 €. Ön görüşme ücretsizdir; ihtiyacınıza uygun paketi birlikte seçeriz. Sürpriz maliyet yok.",
     },
   ],
 };
@@ -717,7 +724,7 @@ export const pricing = {
         {
           id: "basvuru-dosyasi",
           name: "Başvuru Dosyası",
-          price: 275,
+          price: 200,
           summary: "Seçtiğiniz programlar için belge listenizi hazırlıyor, her belgeyi tek tek kontrol ediyoruz.",
           includes: ["Size özel başvuru belge listesi", "Tüm belgelerin eksiksiz kontrolü", "Eksik ve hatalı belgeler için geri bildirim"],
         },
@@ -739,9 +746,23 @@ export const pricing = {
         {
           id: "burs-basvuru",
           name: "Burs Başvuru Desteği",
-          price: 350,
+          price: 250,
           summary: "Belge kontrolünün yanında başvurunun kendisinde de adım adım yanınızdayız.",
           includes: ["Burs belge listesi ve kontrolü", "Başvuru sürecinde adım adım yönlendirme", "ISEE parificato sürecinde rehberlik"],
+        },
+      ],
+    },
+    {
+      id: "vize",
+      title: "Vize",
+      titleIt: "visto",
+      packages: [
+        {
+          id: "vize-basvuru",
+          name: "Vize Başvuru Desteği",
+          price: 250,
+          summary: "Belge kontrolünün yanında vize başvuru sürecinizde de adım adım yanınızdayız.",
+          includes: ["Vize belge listesi ve kontrolü", "Randevu ve başvuru sürecinde yönlendirme", "Eksik ve hatalı belgeler için geri bildirim"],
         },
       ],
     },
@@ -811,11 +832,27 @@ export const posts = {
   title: "Bizi takip edin,",
   titleEmphasis: "süreci birlikte izleyin.",
   lead: "Başvuru takvimleri, burs dönemleri ve İtalya'da öğrenci hayatı üzerine paylaşımlarımız.",
+  // The real posts on @_eduto, newest first. To link a card to its own post instead of the
+  // profile, add url: "https://www.instagram.com/p/…/" (Instagram → ⋯ → Bağlantıyı kopyala).
   items: [
-    { image: "post-dogru-plan", alt: "Eduto gönderisi: İtalya'da okumak bir hayal değil, doğru plan." },
-    { image: "post-sansa-birakma", alt: "Eduto gönderisi: İtalya'da eğitim hayalini şansa bırakma." },
-    { image: "post-planlayalim", alt: "Eduto gönderisi: Başvuru sürecini birlikte planlayalım. Ücretsiz ön görüşme için DM." },
-  ],
+    {
+      image: "post-polimi-rehberi",
+      alt: "Eduto gönderisi: Politecnico di Milano 2027/28 Başvuru Rehberi. Lisans, yüksek lisans, burs ve vize özeti.",
+    },
+    {
+      image: "post-schengen-vize",
+      video: true,
+      alt: "Eduto videosu: İtalya Schengen Vize Rehberi.",
+    },
+    {
+      image: "post-okul-ucretleri",
+      alt: "Eduto gönderisi: Yıllık okul ücretleri, 2026-27, 1 EUR = 55,41 TL. İtalya'da devlet üniversiteleri: Bologna 8.701 TL (157 €), Padova 165.665 TL (2.990 €), Polimi 218.470 TL (3.943 €). Türkiye'de vakıf üniversiteleri: Bilkent 1.295.000 TL, Özyeğin 1.975.000 TL, Sabancı 2.170.000 TL.",
+    },
+    {
+      image: "post-yol-haritasi",
+      alt: "Eduto gönderisi: İtalya'da Eğitim Yol Haritası. Altta Torino'nun simgesi Mole Antonelliana.",
+    },
+  ] as { image: string; alt: string; video?: boolean; url?: string }[],
 };
 
 export const contact = {
