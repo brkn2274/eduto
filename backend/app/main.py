@@ -51,7 +51,12 @@ LEVEL_LABELS = {"lisans": "Lisans", "yuksek-lisans": "Yüksek lisans", "henuz-ka
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    db.init()
+    # The site must open even when the database is down: Supabase pauses free projects after a quiet week, and
+    # Render starts this server again after every sleep. The connection is tried again with every request.
+    try:
+        db.init()
+    except db.Unavailable as exc:
+        log.error("Database is not available, applications cannot be saved: %s", exc)
     # Which storage is in use (never the address or password): "postgres" once DATABASE_URL is set.
     print(f"[eduto] başvurular: {'Supabase / PostgreSQL' if db.backend() == 'postgres' else 'SQLite dosyası'}", flush=True)
     yield
@@ -238,6 +243,28 @@ def health() -> dict[str, str]:
     return {"status": "ok", "storage": db.backend()}
 
 
+_db_check: dict[str, float | bool] = {"at": -1e9, "ok": False}
+
+
+@app.api_route("/api/health/db", methods=["GET", "HEAD"])
+def health_db() -> JSONResponse:
+    """Asks the database itself: 200 when it answers, 503 when not. For an uptime monitor (README → Supabase).
+
+    Separate from /api/health on purpose: Render restarts the site when that one fails, which would not help here.
+    """
+    now = time.monotonic()
+    if now - _db_check["at"] > 30:  # public address: at most one question every 30 seconds
+        _db_check["at"] = now
+        try:
+            db.ping()
+            _db_check["ok"] = True
+        except db.Unavailable as exc:
+            log.error("Database check failed: %s", exc)
+            _db_check["ok"] = False
+    ok = bool(_db_check["ok"])
+    return JSONResponse(status_code=200 if ok else 503, content={"database": "ok" if ok else "unavailable", "storage": db.backend()})
+
+
 @app.post("/api/leads", status_code=201)
 def create_lead(lead: LeadIn, request: Request, background: BackgroundTasks) -> dict[str, object]:
     if lead.website:  # bot filled the honeypot: pretend success, store nothing
@@ -281,6 +308,13 @@ def delete_lead(lead_id: int, x_admin_token: str = Header(default="")) -> dict[s
         raise HTTPException(status_code=404, detail="Kayıt bulunamadı.")
     log.info("Lead #%s deleted", lead_id)
     return {"ok": True}
+
+
+@app.exception_handler(db.Unavailable)
+async def _db_error(request: Request, exc: db.Unavailable) -> JSONResponse:
+    log.error("Request failed, database not available: %s", exc)
+    detail = "Talebiniz şu an kaydedilemedi, ama cevaplarınız formda duruyor." if request.method == "POST" else "Veritabanına şu an ulaşılamıyor."
+    return JSONResponse(status_code=503, content={"ok": False, "detail": detail})
 
 
 @app.exception_handler(HTTPException)

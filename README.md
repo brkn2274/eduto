@@ -105,6 +105,8 @@ Render'ın ücretsiz planında SQLite dosyası her yeniden başlatmada silinir. 
 4. Kontrol: `https://eduto.onrender.com/api/health` adresi `"storage":"postgres"` gösteriyorsa başvurular artık Supabase'e gidiyor. `leads` tablosu ilk açılışta kendiliğinden oluşturulur.
 5. Başvurular: Supabase → **Table Editor** → `leads`. `/yonetim` sayfası da aynı tabloyu göstermeye devam eder.
 
+**Supabase uyursa:** Ücretsiz projeler yaklaşık bir hafta az kullanılırsa [durdurulur](https://supabase.com/docs/guides/platform/free-project-pausing); Supabase öncesinde e-posta atar. Bunu önlemek için `.github/workflows/veritabani-kontrol.yml` günde 3 kez `https://eduto.onrender.com/api/health/db` adresini açar (200: veritabanı cevap veriyor, 503: vermiyor) ve sorun olursa GitHub e-posta gönderir. Yine de durursa: Supabase → proje → **Resume project**. Bu sırada site açık kalır; form, cevapları WhatsApp'tan göndermeyi önerir ve veritabanı dönünce kendiliğinden düzelir. Alan adı değişirse bu dosyadaki adresi de güncelleyin.
+
 Güvenlik: tabloda Row Level Security açık ve hiçbir izin kuralı yok. Supabase'in herkese açık API anahtarlarıyla (anon / publishable) tabloya erişilemez; yalnızca sitenin sunucusu (şifreli bağlantı adresiyle) ve Supabase paneline giren siz görebilirsiniz. Bağlantı adresini ve şifreyi kimseyle paylaşmayın, koda yazmayın; yalnızca Render Environment'ta ve kendi `backend/.env` dosyanızda dursun. Yereldeki eski SQLite kayıtları otomatik taşınmaz.
 
 **Yeni başvuruda Telegram bildirimi (isteğe bağlı):** `backend/.env` içine `TELEGRAM_BOT_TOKEN` ve `TELEGRAM_CHAT_ID` yazın. Adımlar `backend/.env.example` dosyasında. Boş bırakılırsa bildirim gönderilmez, başvurular yine kaydedilir.

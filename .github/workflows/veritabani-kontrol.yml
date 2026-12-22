@@ -1,0 +1,20 @@
+# Asks the live site three times a day whether its database answers. Two reasons:
+#  - Supabase pauses free projects after about a week with little use; these few queries count as use.
+#  - When the check fails, GitHub e-mails the repository owner, so a stopped database is noticed.
+# To stop it: GitHub → Actions → "Veritabanı kontrolü" → ... → Disable workflow.
+name: Veritabanı kontrolü
+
+on:
+  schedule:
+    - cron: "17 6,12,18 * * *" # UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Retries: on the free plan the site may need a minute to wake up.
+      - run: curl --fail --silent --show-error --max-time 90 --retry 5 --retry-delay 40 --retry-all-errors https://eduto.onrender.com/api/health/db

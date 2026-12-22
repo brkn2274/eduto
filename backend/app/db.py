@@ -13,7 +13,8 @@ from __future__ import annotations
 
 import os
 import sqlite3
-from contextlib import closing
+from collections.abc import Iterator
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -80,7 +81,36 @@ def backend() -> str:
 # ---------------------------------------------------------------- connections
 
 
-def _pg() -> Any:
+class Unavailable(RuntimeError):
+    """The database cannot be reached. The message never contains the address or the password."""
+
+
+_ready = False
+
+
+@contextmanager
+def _pg() -> Iterator[Any]:
+    """A connection to PostgreSQL, with the table created on the first successful one."""
+    global _ready
+    import psycopg
+
+    try:
+        with _pg_connect() as conn:
+            if not _ready:
+                conn.execute(POSTGRES_SCHEMA)
+                for column in ADDED_LATER:
+                    conn.execute(f"ALTER TABLE leads ADD COLUMN IF NOT EXISTS {column} TEXT NOT NULL DEFAULT ''")
+                conn.commit()
+                _ready = True
+            yield conn
+    except psycopg.OperationalError as exc:  # wrong password, paused project, network
+        reason = "şifre yanlış" if "password authentication failed" in str(exc) else type(exc).__name__
+        raise Unavailable(f"veritabanına bağlanılamadı ({reason})") from None
+    except psycopg.ProgrammingError as exc:  # DATABASE_URL is not a valid address: its text may hold the password
+        raise Unavailable(f"DATABASE_URL okunamadı ya da sorgu geçersiz ({type(exc).__name__})") from None
+
+
+def _pg_connect() -> Any:
     import psycopg  # only needed when DATABASE_URL is set
     from psycopg.rows import dict_row
 
@@ -103,10 +133,7 @@ def _sqlite() -> sqlite3.Connection:
 
 def init() -> None:
     if DATABASE_URL:
-        with _pg() as conn:
-            conn.execute(POSTGRES_SCHEMA)
-            for column in ADDED_LATER:
-                conn.execute(f"ALTER TABLE leads ADD COLUMN IF NOT EXISTS {column} TEXT NOT NULL DEFAULT ''")
+        ping()
         return
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     with closing(_sqlite()) as conn, conn:
@@ -116,6 +143,16 @@ def init() -> None:
         for column in ADDED_LATER:
             if column not in existing:
                 conn.execute(f"ALTER TABLE leads ADD COLUMN {column} TEXT NOT NULL DEFAULT ''")
+
+
+def ping() -> None:
+    """Raise Unavailable when the database does not answer."""
+    if DATABASE_URL:
+        with _pg() as conn:
+            conn.execute("SELECT count(*) FROM leads")
+        return
+    with closing(_sqlite()) as conn:
+        conn.execute("SELECT count(*) FROM leads")
 
 
 def insert_lead(data: dict[str, str], *, ip: str, user_agent: str) -> int:
