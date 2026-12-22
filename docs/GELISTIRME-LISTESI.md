@@ -4,7 +4,7 @@ Tasarım ve içerik üzerine 200 madde, rakip sitelerin incelemesinden sonra ekl
 
 | İşaret | Anlamı | Adet |
 |---|---|---|
-| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 216 |
+| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 217 |
 | ⏳ | Sizin kararınızı veya bilginizi bekliyor | 6 |
 | 🔜 | Önerilen sonraki adım | 56 |
 
@@ -347,3 +347,4 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 276. ✅ `/api/health/db`: veritabanının gerçekten cevap verip vermediğini gösterir (200 ya da 503). Hata kayıtlarına bağlantı adresi ve şifre yazılmıyor.
 277. ✅ Supabase ücretsiz projeleri az kullanılınca durdurduğu için GitHub günde 3 kez veritabanını kontrol ediyor; sorun olursa e-posta gelir.
 278. ✅ `ADMIN_TOKEN` Render'da tanımlandı, `/yonetim` canlıda açık. Sayfadaki açıklama artık anahtarın Render'da nerede olduğunu söylüyor.
+279. ✅ KVKK metnine, yeni başvuruların Telegram bildirimi olarak da iletildiği eklendi (hukukçu kontrolü hâlâ öneriliyor, madde 65).
