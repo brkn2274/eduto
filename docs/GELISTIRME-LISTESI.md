@@ -4,8 +4,8 @@ Tasarım ve içerik üzerine 200 madde, rakip sitelerin incelemesinden sonra ekl
 
 | İşaret | Anlamı | Adet |
 |---|---|---|
-| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 210 |
-| ⏳ | Sizin kararınızı veya bilginizi bekliyor | 8 |
+| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 211 |
+| ⏳ | Sizin kararınızı veya bilginizi bekliyor | 7 |
 | 🔜 | Önerilen sonraki adım | 56 |
 
 Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, yatay telefon, %200 yakınlaştırma) ve ek sayfalarda 0 hata, 0 uyarı; axe-core erişilebilirlik taraması temiz.
@@ -322,7 +322,7 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 257. ✅ 2027/28 başvuru rehberi (PDF) siteye gömüldü: `/rehber` adresinde tam metin, tablolar ve kontrol listeleriyle; telefonda tablolar kart olarak okunuyor. PDF de indirilebiliyor. Bilgi Rehberi bölümünde, mobil menüde, alt bilgide, 404 sayfasında ve site haritasında linki var. QA bu sayfayı da tarıyor.
 258. ✅ Vize rehberindeki aylık tutar düzeltildi: resmî genelge yalnızca yıllık 10.179,85 € yazıyor; aylık karşılık sitede 13'e bölünmüştü (≈ 783 €), rehberle aynı şekilde 12'ye bölündü (≈ 848 €).
 259. ✅ Supabase (PostgreSQL) desteği: `DATABASE_URL` ayarlanınca başvurular kalıcı olarak Supabase'e yazılır ve Table Editor'da görünür; ayarlanmazsa eskisi gibi SQLite. Tabloda Row Level Security açık, Supabase'in açık API anahtarlarıyla erişilemiyor. Gerçek bir PostgreSQL üzerinde kaydetme, listeleme, CSV, silme ve yeniden başlatma denendi. `/api/health` hangi depolamanın kullanıldığını gösteriyor.
-260. ⏳ Supabase hesabını açıp bağlantı adresini Render → Environment → `DATABASE_URL`'e girmek (adımlar README → Supabase). Hesap sizin adınıza açılmalı; ben açamam.
+260. ✅ Supabase bağlandı (22 Aralık 2026): bağlantı adresi Render → Environment → `DATABASE_URL`'de, `/api/health` `postgres` gösteriyor. Başvurular artık yeni yayınlarda silinmiyor; Supabase → Table Editor → `leads` tablosunda görünür.
 261. ✅ QA, yerelde başlattığı sunucuyu her zaman geçici bir SQLite dosyasıyla açıyor: `backend/.env`'e Supabase adresi yazılsa bile test başvuruları gerçek veritabanına gitmez.
 262. ⏳ Alan adı satın almak (ör. eduto.it, eduto.com.tr veya eduto.co): ödeme gerektirdiği için sizin yapmanız gerekiyor. Alındığında Render'a bağlamak ve sitedeki bütün adresleri yeni alan adına çevirmek benim işim.
 
