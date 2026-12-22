@@ -50,7 +50,7 @@
     </header>
     <main>
       <h1>Ön görüşme talepleri</h1>
-      <p class="muted">Formdan gelen başvurular. Yönetici anahtarı <code>backend/.env</code> dosyasındaki <code>ADMIN_TOKEN</code> değeridir.</p>
+      <p class="muted">Formdan gelen başvurular. Yönetici anahtarı, Render → eduto → Environment sayfasındaki <code>ADMIN_TOKEN</code> değeridir (kendi bilgisayarınızda: <code>backend/.env</code>).</p>
 
       <form class="login" id="login">
         <input type="password" id="token" placeholder="Yönetici anahtarı" autocomplete="current-password" required />
@@ -91,7 +91,7 @@
       async function api(path, options = {}) {
         const res = await fetch(path, { ...options, headers: { "X-Admin-Token": token, ...(options.headers || {}) } });
         if (res.status === 401) throw new Error("Anahtar hatalı.");
-        if (res.status === 404 && path === "/api/leads") throw new Error("Yönetim kapalı: backend/.env içinde ADMIN_TOKEN tanımlı değil.");
+        if (res.status === 404 && path === "/api/leads") throw new Error("Yönetim kapalı: ADMIN_TOKEN tanımlı değil (Render → eduto → Environment).");
         if (!res.ok) throw new Error("Bir sorun oluştu (" + res.status + ").");
         return res;
       }

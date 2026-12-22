@@ -4,8 +4,8 @@ Tasarım ve içerik üzerine 200 madde, rakip sitelerin incelemesinden sonra ekl
 
 | İşaret | Anlamı | Adet |
 |---|---|---|
-| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 214 |
-| ⏳ | Sizin kararınızı veya bilginizi bekliyor | 8 |
+| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 215 |
+| ⏳ | Sizin kararınızı veya bilginizi bekliyor | 7 |
 | 🔜 | Önerilen sonraki adım | 56 |
 
 Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, yatay telefon, %200 yakınlaştırma) ve ek sayfalarda 0 hata, 0 uyarı; axe-core erişilebilirlik taraması temiz.
@@ -346,4 +346,4 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 275. ✅ Veritabanına ulaşılamasa bile site açılıyor. Önceden, uyuyan site uyanırken Supabase kapalıysa hiç açılmazdı. Form bu durumda cevapların durduğunu söylüyor ve WhatsApp'tan göndermeyi öneriyor; veritabanı dönünce kendiliğinden düzeliyor. Gerçek bir PostgreSQL kapatılıp açılarak denendi.
 276. ✅ `/api/health/db`: veritabanının gerçekten cevap verip vermediğini gösterir (200 ya da 503). Hata kayıtlarına bağlantı adresi ve şifre yazılmıyor.
 277. ✅ Supabase ücretsiz projeleri az kullanılınca durdurduğu için GitHub günde 3 kez veritabanını kontrol ediyor; sorun olursa e-posta gelir.
-278. ⏳ Render → Environment → `ADMIN_TOKEN`: canlıda tanımlı değil, bu yüzden `/yonetim` sayfası açılsa da başvuruları göstermiyor. Uzun ve rastgele bir değer girilmeli. (Başvurular Supabase → Table Editor'da görünür.)
+278. ✅ `ADMIN_TOKEN` Render'da tanımlandı, `/yonetim` canlıda açık. Sayfadaki açıklama artık anahtarın Render'da nerede olduğunu söylüyor.
