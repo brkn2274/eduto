@@ -4,8 +4,8 @@ Tasarım ve içerik üzerine 200 madde, rakip sitelerin incelemesinden sonra ekl
 
 | İşaret | Anlamı | Adet |
 |---|---|---|
-| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 215 |
-| ⏳ | Sizin kararınızı veya bilginizi bekliyor | 7 |
+| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 216 |
+| ⏳ | Sizin kararınızı veya bilginizi bekliyor | 6 |
 | 🔜 | Önerilen sonraki adım | 56 |
 
 Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, yatay telefon, %200 yakınlaştırma) ve ek sayfalarda 0 hata, 0 uyarı; axe-core erişilebilirlik taraması temiz.
@@ -268,7 +268,7 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 218. ✅ Paylaşım görseli yeni paletle ve sitenin fontlarıyla yeniden üretildi; artık Türkçe başlık da içeriyor.
 219. ✅ GPT için yeni görsel promptları: yeni renkli logo amblemi ve SVG sürümü ([GORSEL-PROMPTLARI-3.md](GORSEL-PROMPTLARI-3.md)).
 220. ✅ Yeni renkli (limon yeşili–krem, yazısız) logo amblemi üretildi; menü, alt bilgi, favicon, uygulama ikonu ve paylaşım görseli ondan yeniden üretiliyor (`npm run brand`).
-221. ⏳ Ücretsiz Render'da Telegram bildirimini açmak (Render → Environment). Açık değilse yeniden başlatmada silinen başvuruların haberi gelmez.
+221. ✅ Telegram bildirimi canlıda açık (22 Aralık 2026): her yeni başvuru anında mesaj olarak geliyor; gerçek bir deneme başvurusuyla görüldü.
 
 ## Aralık 2026: 3. tur
 
