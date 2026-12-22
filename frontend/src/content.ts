@@ -124,7 +124,7 @@ export const services = {
       title: "Burs başvuruları",
       text: "DSU bölgesel bursları ve üniversite bursları için gereken ISEE parificato belgelerini eksiksiz ve zamanında hazırlıyoruz.",
       tags: ["DSU", "ISEE parificato", "Harç muafiyeti"],
-      steps: ["Gelir ve varlık belgelerinizin listesini hazırlıyoruz", "ISEE parificato sürecinde CAF randevusuna kadar yol gösteriyoruz", "Bölgesel burs başvurusunu son tarihten önce tamamlıyoruz"],
+      steps: ["Gelir ve varlık belgelerinizin listesini hazırlıyoruz", "ISEE parificato belgelerini, hesabı yapan kurumun istediği biçimde hazırlıyoruz", "Bölgesel burs başvurusunu son tarihten önce tamamlıyoruz"],
     },
     {
       n: "V",
@@ -358,7 +358,7 @@ export const guide = {
       ],
       steps: [
         "Türkiye'den gelir, mülk ve aile belgeleri; tercüme ve apostil",
-        "CAF üzerinden ISEE parificato hesaplaması",
+        "ISEE parificato hesabı: Torino'da belgelerinizden EDISU yapar, bazı bölgelerde anlaşmalı CAF",
         "Bölgesel kurumun portalından başvuru (EDISU'da temmuz–eylül)",
         "Kirada kaldığınızı gösteren beyan ve kira sözleşmesi",
       ],
@@ -490,26 +490,30 @@ export const guide = {
   ] satisfies GuideTopic[],
 };
 
-// ISEE calculator. Rules from DPCM 159/2013 (arts. 4, 5, 8; Allegato 1) and the EDISU Piemonte
-// 2026/27 call (art. 5 amounts, art. 6 thresholds, art. 30 and Allegato E for families abroad).
+// ISEE calculator. Method: "How is the ISEE Parificato calculated?" in EDISU Piemonte's 2026/27 ISEE guide.
+// Amounts and thresholds: the 2026/27 call (arts. 5, 6, 30; Allegati E and F, 13th month included).
+// Entries marked "extra" come from DPCM 159/2013 and are not in EDISU's guide: they only feed the "could be lower" note.
+// `npm run test:isee` checks the arithmetic.
 // Checked December 2026: update every year when the new call is published.
 export const iseeRules = {
   limits: { isee: 26306.25, ispe: 57187.53 },
   /** EUR/TRY used by EDISU: Banca d'Italia (ECB reference rate) on 31 December of the income year. */
   rate: { value: 50.4838, date: "31.12.2025" },
+  /** Share of the assets that counts as income. */
+  assetShare: 0.2,
   /** Buildings abroad are valued at a conventional amount per square metre. */
   perSqm: 500,
   /** Equivalence scale by household size; each member beyond 5 adds `extraMember`. */
   scale: [1, 1.57, 2.04, 2.46, 2.85],
   extraMember: 0.35,
-  /** Scale surcharges: 3, 4, 5+ children; minor children with working parents; per disabled member. */
+  /** Extra. Scale surcharges: 3, 4, 5+ children; minor children with working parents; per disabled member. */
   childSurcharge: { 3: 0.2, 4: 0.35, 5: 0.5 } as Record<number, number>,
   workingParents: 0.2,
   disability: 0.5,
-  /** Rent deducted from income: up to 7.000 €, +500 € per child after the second. */
+  /** Rent deducted from income: up to 7.000 € (extra: +500 € per child after the second). */
   rentCap: 7000,
   rentCapPerChild: 500,
-  /** Allowances that apply to an Italian ISEE; for families abroad the CAAF may not apply them. */
+  /** Allowances in EDISU's guide: 6.000 € on savings; 52.500 € on the family home, then 2/3 of the rest. Per-member and per-child parts are extra. */
   savingsFranchise: { base: 6000, perMember: 2000, max: 10000, perChild: 1000 },
   homeFranchise: { base: 52500, perChild: 2500, excessShare: 2 / 3 },
   /** EDISU Piemonte 2026/27 yearly grant, fuori sede, by ISEE band (net of the 150 € meal contribution). */
@@ -535,19 +539,24 @@ export const isee = {
   lead: "Ailenizin Türkiye'deki gelirini, birikimini ve evlerini girin. ISEE parificato değerinizi ve Torino'daki EDISU bursuna göre durumunuzu hemen tahmin edelim.",
   region: "EDISU Piemonte · 2026/27 ilanı",
   how: [
-    { k: "Gelir", v: "Hanenin bir yıllık brüt geliri, euroya çevrilir. Kirada oturuyorsanız kira düşülür." },
-    { k: "Varlık", v: "Banka hesapları ve birikimler, artı evler: Türkiye'deki her m² 500 € sayılır, kalan kredi düşülür." },
+    { k: "Gelir", v: "18 yaşını doldurmuş herkesin bir yıllık brüt geliri, euroya çevrilir. Belgede 13. maaş açıkça yazmıyorsa EDISU bir maaş daha ekler. Kirada oturuyorsanız kira düşülür (en fazla 7.000 €)." },
+    { k: "Varlık", v: "Birikimin 6.000 €'yu aşan kısmı, artı evler. Her m² 500 € sayılır ve kalan kredi düşülür. Oturduğunuz evin ilk 52.500 €'su sayılmaz, kalanın üçte ikisi sayılır. Tarla ve arsa girmez." },
     { k: "Ölçek", v: "Hane büyüdükçe bölen büyür: 1 kişi 1,00 · 3 kişi 2,04 · 4 kişi 2,46 · 5 kişi 2,85." },
   ],
   formula: "ISEE = (Gelir + %20 × Varlık) ÷ Ölçek",
   yearNote:
-    "2026/27 ilanında Türkiye'den başvuranlar için 2025 geliri ve 31.12.2025 tarihli varlıklar esas alındı. 2027/28 için bir sonraki yılın rakamları istenecek.",
+    "2026/27 ilanında Türkiye'den başvuranlar için 2025 geliri ve 31.12.2025 tarihli varlıklar esas alındı. 2027/28 ilanında bir sonraki yılın (2026) istenmesi beklenir; 2026 geliriyle deniyorsanız ek ayarlardan güncel kuru yazın.",
+  bonusHelp: "Belge yalnızca 12 maaşı gösteriyorsa ya da ikramiyelerin dahil olduğunu açıkça yazmıyorsa EDISU bir maaş daha ekler: maaş gelirine yaklaşık %8,3.",
+  polito:
+    "Politecnico di Torino, 2026/27 harç rehberine göre ailesinin İtalya'da geliri ve varlığı olmayan AB dışı öğrencilerden harç indirimi başvurusu almıyor. Bu hesap EDISU bursu içindir.",
   disclaimer:
     "Bu bir tahmindir. Resmî ISEE parificato değerini, belgelerinize göre EDISU anlaşmalı CAAF aracılığıyla hesaplar. Eşik ve tutarlar EDISU Piemonte 2026/27 ilanına göredir; diğer bölgelerde farklıdır.",
   sources: [
+    { label: "EDISU Piemonte: ISEE parificato nasıl hesaplanır (2026/27 rehberi)", url: "https://www.edisu.piemonte.it/sites/default/files/schede-informative-borse-e-contributi-documenti/bando-20262027/ISEE_Guide_2026_EN.pdf" },
     { label: "EDISU Piemonte: 2026/27 burs ilanı", url: "https://www.edisu.piemonte.it/borse-e-contributi/benefici-economici/borsa-di-studio" },
     { label: "DPCM 159/2013 (ISEE)", url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.del.consiglio.dei.ministri:2013-12-05;159" },
     { label: "Università di Parma: yurt dışındaki evler 500 €/m²", url: "https://www.unipr.it/presentazione-isee-e-documentazione-richiesta" },
+    { label: "Politecnico di Torino: harç indirimi için ISEE (2026/27)", url: "https://www.polito.it/sites/default/files/2026-07/ENG_ISEE.pdf" },
     { label: "ECB: EUR/TRY referans kuru", url: "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-try.en.html" },
   ],
 };
@@ -606,7 +615,7 @@ export const faqs = {
     {
       id: "burs-tahmini",
       q: "Burs alıp alamayacağımı önceden öğrenebilir miyim?",
-      a: "Yaklaşık olarak evet. Bölgesel burslar ailenin gelir ve varlıklarından hesaplanan ISEE değerine bakar (Torino'da EDISU için 2026/27 sınırı 26.306,25 €). Sayfadaki ISEE hesaplayıcıyla tahmini değerinizi ve olası burs tutarını görebilirsiniz; kesin değeri belgeleriniz hazır olunca CAF hesaplar.",
+      a: "Yaklaşık olarak evet. Bölgesel burslar ailenin gelir ve varlıklarından hesaplanan ISEE değerine bakar (Torino'da EDISU için 2026/27 sınırı 26.306,25 €). Sayfadaki ISEE hesaplayıcıyla tahmini değerinizi ve olası burs tutarını görebilirsiniz; kesin değeri Torino'da, gönderdiğiniz belgelerden EDISU hesaplar.",
     },
     {
       id: "denklik",

@@ -110,7 +110,7 @@ async function scrollThrough(page) {
   });
 }
 
-for (const vp of viewports) {
+async function checkViewport(vp) {
   const context = await browser.newContext({
     viewport: { width: vp.width, height: vp.height },
     isMobile: vp.mobile,
@@ -304,6 +304,16 @@ for (const vp of viewports) {
   const iseeValue = (await page.locator(".isee__value").textContent()) ?? "";
   if (!/\d.*€/.test(iseeValue)) fail(vp.name, `isee: no result shown (${iseeValue})`);
   if (!(await page.locator(".isee__verdict").isVisible())) fail(vp.name, "isee: verdict not shown");
+  if (!/–/.test(iseeValue)) fail(vp.name, `isee: an unanswered 13th-month question should give a range (${iseeValue})`);
+  await page.locator(".isee__pill", { hasText: "Evet, yazıyor" }).click();
+  const iseeSingle = (await page.locator(".isee__value").textContent()) ?? "";
+  if (/–/.test(iseeSingle)) fail(vp.name, `isee: answering the 13th-month question should give one figure (${iseeSingle})`);
+  // 1.200.000 TL ÷ 50,4838 ÷ 2,46 (four people, nothing else entered)
+  if (iseeSingle.trim() !== "9.663 €") fail(vp.name, `isee: expected 9.663 €, got ${iseeSingle}`);
+  // Axe cannot judge text on a textured card, so check that the link on the green card is a light colour
+  const printColour = await page.locator(".isee__print").evaluate((el) => getComputedStyle(el).color.match(/[\d.]+/g).slice(0, 3).map(Number));
+  if (Math.max(...printColour) < 170) fail(vp.name, `isee: print link is dark on the dark card (${printColour})`);
+  await page.locator(".isee__pill", { hasText: "Emin değilim" }).click();
   await iseeIncome.fill("");
 
   // Floating WhatsApp button (desktop): visible mid-page, hidden at the form
@@ -376,9 +386,10 @@ for (const vp of viewports) {
   console.log(`✓ ${vp.name}`);
 }
 
+
 // ---------------------------------------------------------------- stand-alone pages
 // 404, KVKK, accessibility statement and /yonetim: no console errors (this also catches CSP blocks) and a clean axe scan.
-{
+async function checkOtherPages() {
   const res = await fetch(`${base}/`);
   if (!process.env.QA_URL && !(res.headers.get("content-security-policy") || "").includes("frame-ancestors 'none'")) fail("server", "Content-Security-Policy header missing on pages");
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -457,6 +468,14 @@ for (const vp of viewports) {
   await context.close();
   console.log("✓ ek sayfalar");
 }
+
+// Four viewports at a time, with the other pages alongside. Each has its own browser context, so they share
+// nothing, and most of the time is spent waiting for animations rather than on the processor.
+const queue = [...viewports];
+const worker = async () => {
+  while (queue.length) await checkViewport(queue.shift());
+};
+await Promise.all([checkOtherPages(), worker(), worker(), worker(), worker()]);
 
 await browser.close();
 server?.kill();

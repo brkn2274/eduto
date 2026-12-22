@@ -218,6 +218,11 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+.isee__help {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
 .isee__pill {
   position: relative;
   cursor: pointer;
@@ -371,6 +376,11 @@
   border-color: #d9707b;
 }
 
+.isee__tip {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgb(var(--ivory-rgb) / 0.8);
+}
 .isee__facts {
   display: grid;
   margin-top: 6px;
@@ -441,6 +451,17 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+.isee__breakdown caption {
+  padding: 4px 0;
+  font-size: 13px;
+  text-align: left;
+  color: rgb(var(--ivory-rgb) / 0.7);
+}
+.isee__breakdown [data-total] th,
+.isee__breakdown [data-total] td {
+  font-weight: 500;
+  color: var(--ivory);
+}
 .isee__breakdown p {
   margin-top: 10px;
   font-size: 13.5px;
@@ -448,6 +469,10 @@
   color: rgb(var(--ivory-rgb) / 0.7);
 }
 
+/* The paper section turns links dark green; this one sits on the green card. */
+.isee__result .isee__print.link {
+  color: var(--lime-soft);
+}
 .isee__cta {
   justify-self: start;
   margin-top: 8px;

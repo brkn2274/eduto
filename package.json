@@ -17,7 +17,8 @@
     "preview": "npm run build && npm start",
     "images": "node scripts/optimize-images.mjs",
     "typecheck": "npm run typecheck -w frontend",
-    "qa": "npm run build && node scripts/qa.mjs",
+    "test:isee": "node scripts/isee-test.mjs",
+    "qa": "npm run test:isee && npm run build && node scripts/qa.mjs",
     "links": "node scripts/links.mjs",
     "og": "node scripts/og-image.mjs",
     "brand": "node scripts/brand-assets.mjs && npm run og"

@@ -4,9 +4,9 @@ Tasarım ve içerik üzerine 200 madde, rakip sitelerin incelemesinden sonra ekl
 
 | İşaret | Anlamı | Adet |
 |---|---|---|
-| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 200 |
+| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 210 |
 | ⏳ | Sizin kararınızı veya bilginizi bekliyor | 8 |
-| 🔜 | Önerilen sonraki adım | 54 |
+| 🔜 | Önerilen sonraki adım | 56 |
 
 Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, yatay telefon, %200 yakınlaştırma) ve ek sayfalarda 0 hata, 0 uyarı; axe-core erişilebilirlik taraması temiz.
 
@@ -325,3 +325,18 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 260. ⏳ Supabase hesabını açıp bağlantı adresini Render → Environment → `DATABASE_URL`'e girmek (adımlar README → Supabase). Hesap sizin adınıza açılmalı; ben açamam.
 261. ✅ QA, yerelde başlattığı sunucuyu her zaman geçici bir SQLite dosyasıyla açıyor: `backend/.env`'e Supabase adresi yazılsa bile test başvuruları gerçek veritabanına gitmez.
 262. ⏳ Alan adı satın almak (ör. eduto.it, eduto.com.tr veya eduto.co): ödeme gerektirdiği için sizin yapmanız gerekiyor. Alındığında Render'a bağlamak ve sitedeki bütün adresleri yeni alan adına çevirmek benim işim.
+
+## Aralık 2026: 8. tur (ISEE hesabı)
+
+263. ✅ ISEE hesabı EDISU Piemonte'nin 2026/27 ISEE rehberindeki adımlara geçirildi. Birikimdeki 6.000 € ve oturulan evdeki 52.500 € indirim artık "belki" değil, hesabın parçası; bu yüzden sonuç geniş bir aralık olmaktan çıktı.
+264. ✅ 13. maaş kuralı eklendi: gelir belgesi 12 maaş gösteriyorsa ya da ikramiyeleri açıkça yazmıyorsa EDISU bir maaş ekliyor (maaş gelirine yaklaşık %8,3). Hesaplayıcı bunu soruyor; "Emin değilim" seçilirse iki ihtimal birlikte gösteriliyor.
+265. ✅ Gelir ikiye ayrıldı: maaş/emekli ve diğer (serbest meslek, kira, faiz, devlet desteği). 13. maaş yalnızca ilkine eklenir.
+266. ✅ "Eşiğe kalan pay" satırı: eşiğe ne kadar brüt gelir kaldığını (ya da eşiğin ne kadar aşıldığını) TL olarak yazar.
+267. ✅ "Hesabın ayrıntısı" tablosu her adımı gösteriyor: ISR, ISP, %20 pay, ölçek, sonuç.
+268. ✅ EDISU rehberinde yazmayan ek indirimler (3+ çocuk, çalışan ebeveyn, engelli üye, kişi başı birikim payı) sonuca katılmıyor; uygulanırsa ISEE'nin nereye inebileceği ayrıca not ediliyor.
+269. ✅ `npm run test:isee`: 6 elle çözülmüş örnek, ayrıca yazılmış ikinci bir hesapla 20.000 rastgele aile karşılaştırması. `npm run qa` içinde de çalışıyor.
+270. ✅ Metinler düzeltildi: Torino'da ISEE parificato'yu öğrencinin CAF'tan alması gerekmiyor, EDISU gönderilen belgelerden hesaplıyor. `/rehber` sayfasına EDISU'nun AB dışı öğrencilerden 2025 gelirini istediği eklendi. Politecnico di Torino'nun, ailesinin İtalya'da geliri ve varlığı olmayan AB dışı öğrencilerden harç indirimi başvurusu almadığı da yazıldı.
+271. ✅ Sonuç kartındaki "Sonucu yazdır ya da PDF olarak kaydet" düğmesi koyu zeminde koyu yeşildi ve okunmuyordu; açık yeşile çevrildi, QA artık bunu kontrol ediyor.
+272. ✅ QA ekranları sırayla değil, dörder dörder tarıyor; kontroller aynı, süre daha kısa.
+273. 🔜 EDISU'dan sonucu gelen öğrencilerin (izinle, isimsiz) belge rakamları ve resmî ISEE'si: hesaplayıcıyı gerçek sonuçlarla karşılaştırmak için en değerli veri. 10–20 örnek yeter.
+274. 🔜 PDF rehberin 4. bölümünde 2026/27 için "2024 yılı geliri" yazıyor; EDISU Piemonte için doğrusu 2025. PDF'in kaynağı sizde olduğu için yalnızca web sayfasına not eklendi.
