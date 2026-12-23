@@ -1,0 +1,72 @@
+.pagebar {
+  background: var(--green-950);
+  border-bottom: 1px solid var(--line-on-dark-soft);
+  padding-top: env(safe-area-inset-top);
+}
+.pagebar__inner,
+.pagebar nav {
+  display: flex;
+  align-items: center;
+}
+.pagebar__inner {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 24px;
+  min-height: 72px;
+  padding-block: 8px;
+}
+.pagebar__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  font: 500 16px/1 var(--sans);
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.pagebar__home img {
+  border-radius: 50%;
+  border: 1px solid var(--lime);
+}
+.pagebar nav {
+  gap: clamp(16px, 3vw, 32px);
+}
+.pagebar nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  color: rgb(var(--ivory-rgb) / 0.84);
+}
+.pagebar nav a:hover,
+.pagebar nav a[aria-current] {
+  color: var(--lime);
+}
+.pagebar nav a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.pagebar nav .pagebar__cta {
+  padding: 0 18px;
+  border: 1px solid var(--lime);
+  color: var(--lime);
+}
+.pagebar nav .pagebar__cta:hover {
+  background: var(--lime);
+  color: var(--green-990);
+}
+@media (max-width: 719px) {
+  .pagebar nav .pagebar__cta {
+    display: none;
+  }
+}
+/* No fixed bar here, so linked headings need no extra room */
+html:has(.pagebar) {
+  scroll-padding-top: 20px;
+}
+@media print {
+  .pagebar {
+    display: none !important;
+  }
+}

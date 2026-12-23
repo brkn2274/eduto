@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cities } from "../content";
+import { CityMap } from "./CityMap";
 import { Frame } from "./ui/Frame";
 import { Heading } from "./ui/Heading";
 import { scrollBehavior, useSwipeHint } from "../hooks";
@@ -70,6 +71,8 @@ export function Cities() {
           </button>
         </div>
       </div>
+
+      <CityMap onSelect={goTo} />
 
       <div className="wrap cities__wrap">
         <ul

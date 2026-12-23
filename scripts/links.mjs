@@ -7,6 +7,7 @@ import { rootDir } from "./paths.mjs";
 
 const files = [
   path.join(rootDir, "frontend/src/content.ts"),
+  path.join(rootDir, "frontend/src/tools-content.ts"),
   ...readdirSync(path.join(rootDir, "frontend/public"))
     .filter((f) => f.endsWith(".html"))
     .map((f) => path.join(rootDir, "frontend/public", f)),

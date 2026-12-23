@@ -3,7 +3,8 @@ import { site, whatsappUrl } from "../site";
 import { Tricolore } from "./ui/Heading";
 import "./Footer.css";
 
-export function Footer() {
+/** `base`: "/" on the pages beside the home page, where "#paketler" has to lead back to it. */
+export function Footer({ base = "" }: { base?: string }) {
   const year = new Date().getFullYear();
   return (
     <footer className="footer" id="site-footer">
@@ -35,14 +36,14 @@ export function Footer() {
           <ul className="footer__nav">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
+                <a href={item.href.startsWith("#") ? base + item.href : item.href}>{item.label}</a>
               </li>
             ))}
             <li>
               <a href={guide.full.href}>2027/28 Rehberi</a>
             </li>
             <li>
-              <a href="#iletisim">İletişim</a>
+              <a href={`${base}#iletisim`}>İletişim</a>
             </li>
           </ul>
         </nav>
@@ -56,6 +57,10 @@ export function Footer() {
           </a> ·{" "}
           <a href="/erisilebilirlik.html" className="footer__legal">
             Erişilebilirlik
+          </a>{" "}
+          ·{" "}
+          <a href="/kosullar.html" className="footer__legal">
+            Kullanım koşulları
           </a>
         </p>
         <Tricolore />

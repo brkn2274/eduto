@@ -50,32 +50,27 @@ function fold(line: string) {
   return parts.join("\r\n ");
 }
 
-export function buildIcs(intake: number, reminders: Reminder[], site: string, now = new Date()) {
+export type CalendarEvent = { uid: string; date: Date; summary: string; description: string; url: string; alarm: string };
+
+/** A calendar of all-day reminders, each with an alert at 9 in the morning. */
+export function buildCalendar(name: string, events: CalendarEvent[], now = new Date()) {
   const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const lines = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Eduto//Basvuru takvimi//TR",
-    "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
-    `X-WR-CALNAME:Eduto · Eylül ${intake} başvuru takvimi`,
-  ];
-  for (const { date, step } of reminders) {
-    const next = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
-    const slug = step.title.toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Eduto//Basvuru takvimi//TR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", `X-WR-CALNAME:${escape(name)}`];
+  for (const e of events) {
+    const next = new Date(e.date.getFullYear(), e.date.getMonth(), e.date.getDate() + 1);
     lines.push(
       "BEGIN:VEVENT",
-      `UID:${intake}-${slug}@eduto`,
+      `UID:${e.uid}@eduto`,
       `DTSTAMP:${stamp}`,
-      `DTSTART;VALUE=DATE:${ymd(date)}`,
+      `DTSTART;VALUE=DATE:${ymd(e.date)}`,
       `DTEND;VALUE=DATE:${ymd(next)}`,
-      `SUMMARY:${escape(`Eduto · ${step.title} başlıyor`)}`,
-      `DESCRIPTION:${escape(`${step.when}: ${step.text}\n\nTarihler üniversiteye ve programa göre değişir. ${site}`)}`,
-      `URL:${site}`,
+      `SUMMARY:${escape(e.summary)}`,
+      `DESCRIPTION:${escape(e.description)}`,
+      `URL:${e.url}`,
       "TRANSP:TRANSPARENT",
       "BEGIN:VALARM",
       "ACTION:DISPLAY",
-      `DESCRIPTION:${escape(step.title)}`,
+      `DESCRIPTION:${escape(e.alarm)}`,
       "TRIGGER;RELATED=START:PT9H",
       "END:VALARM",
       "END:VEVENT",
@@ -83,6 +78,21 @@ export function buildIcs(intake: number, reminders: Reminder[], site: string, no
   }
   lines.push("END:VCALENDAR");
   return lines.map(fold).join("\r\n") + "\r\n";
+}
+
+export function buildIcs(intake: number, reminders: Reminder[], site: string, now = new Date()) {
+  return buildCalendar(
+    `Eduto · Eylül ${intake} başvuru takvimi`,
+    reminders.map(({ date, step }) => ({
+      uid: `${intake}-${step.title.toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
+      date,
+      summary: `Eduto · ${step.title} başlıyor`,
+      description: `${step.when}: ${step.text}\n\nTarihler üniversiteye ve programa göre değişir. ${site}`,
+      url: site,
+      alarm: step.title,
+    })),
+    now,
+  );
 }
 
 export function downloadIcs(filename: string, body: string) {

@@ -325,7 +325,7 @@ async def _http_error(_: Request, exc: HTTPException) -> JSONResponse:
 # ---------------------------------------------------------------- frontend (production)
 
 # Short, readable addresses for the stand-alone pages in frontend/public/
-PAGE_ALIASES = {"yonetim": "yonetim.html", "kvkk": "kvkk.html", "erisilebilirlik": "erisilebilirlik.html", "rehber": "rehber.html"}
+PAGE_ALIASES = {"yonetim": "yonetim.html", "kvkk": "kvkk.html", "erisilebilirlik": "erisilebilirlik.html", "rehber": "rehber.html", "planim": "planim.html", "veliler": "veliler.html", "kosullar": "kosullar.html"}
 
 if DIST.is_dir():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")

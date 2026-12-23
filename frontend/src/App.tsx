@@ -1,5 +1,8 @@
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
+import { QuickTest } from "./components/QuickTest";
+import { Compare } from "./components/Compare";
+import { Ask } from "./components/Ask";
 import { Reasons } from "./components/Reasons";
 import { Services } from "./components/Services";
 import { Programs } from "./components/Programs";
@@ -32,17 +35,20 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
+        <QuickTest />
         <Reasons />
         <Services />
         <Journey />
         <Programs />
         <Finder />
+        <Compare />
         <Pricing />
         <Timeline />
         <Cities />
         <Universities />
         <Guide />
         <Isee />
+        <Ask />
         <Faq />
         <About />
         <Testimonials />

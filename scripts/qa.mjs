@@ -91,7 +91,7 @@ if (!base) {
   const missing = await fetch(`${base}/olmayan-bir-sayfa`);
   const body = await missing.text();
   if (missing.status !== 404 || !body.includes("bulunamadı")) fail("server", `unknown address should show the 404 page, got HTTP ${missing.status}`);
-  for (const file of ["/robots.txt", "/sitemap.xml", "/site.webmanifest", "/kvkk", "/kvkk.html", "/erisilebilirlik", "/erisilebilirlik.html", "/rehber", "/rehber/eduto-italya-basvuru-rehberi-2027-2028.pdf", "/yonetim"]) {
+  for (const file of ["/robots.txt", "/sitemap.xml", "/site.webmanifest", "/kvkk", "/kvkk.html", "/erisilebilirlik", "/erisilebilirlik.html", "/rehber", "/rehber/eduto-italya-basvuru-rehberi-2027-2028.pdf", "/yonetim", "/planim", "/veliler", "/kosullar"]) {
     if (!(await fetch(base + file)).ok) fail("server", `${file} is not served`);
   }
 }
@@ -264,6 +264,35 @@ async function checkViewport(vp) {
   await page.waitForTimeout(1600);
   if ((await page.locator(".jlog__lines li[data-shown]").count()) !== frozen) fail(vp.name, "journey: pause did not stop the example");
 
+  // Burs testi: four answers give a verdict and a grant; the family link carries the level only
+  const quickCard = page.locator(".quick__card");
+  await quickCard.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  for (const label of ["4 kişi", "1,2 – 2 milyon", "Tek ev, 120 m²'ye", "300 bin – 1"]) await quickCard.locator(".quick__option", { hasText: label }).click();
+  if ((await page.locator(".quick__stamp").textContent()) !== "Uygun görünüyor") fail(vp.name, "burs testi: unexpected verdict");
+  // The bottom of the bands: 1.200.000 TL ÷ 50,4838 ÷ 2,46, as in the full calculator
+  if (!(await page.locator(".quick__figures dd").first().textContent())?.startsWith("9.663 €")) fail(vp.name, "burs testi: ISEE differs from the calculator");
+  if (!/\d.*€/.test((await page.locator(".quick__grant strong").textContent()) ?? "")) fail(vp.name, "burs testi: no grant shown");
+  const shareHref = decodeURIComponent((await page.locator('.quick__chip[href^="https://wa.me/"]').getAttribute("href")) ?? "");
+  if (!shareHref.includes("/veliler#sonuc=uygun") || /\d[.,]\d{3}/.test(shareHref)) fail(vp.name, `burs testi: share link is wrong (${shareHref})`);
+  const [card] = await Promise.all([page.waitForEvent("download", { timeout: 8000 }).catch(() => null), page.locator("button.quick__chip", { hasText: "Kartı" }).click()]);
+  if (card && readFileSync(await card.path()).length < 20_000) fail(vp.name, "burs testi: picture looks empty");
+  if (!card && !vp.mobile) fail(vp.name, "burs testi: picture was not downloaded");
+
+  // Eduto'ya sorun: a typed question finds its answer with a source; an unknown one is not guessed at
+  await page.fill(".ask__form input", "cimea kaç günde çıkar");
+  await page.locator(".ask__form button").click();
+  if (!(await page.locator(".ask__answer").textContent())?.includes("60 iş günü")) fail(vp.name, "ask: CIMEA question did not find its answer");
+  if (!(await page.locator(".ask__proof a").count())) fail(vp.name, "ask: answer shown without a source");
+  await page.fill(".ask__form input", "yarın hava nasıl olacak");
+  await page.locator(".ask__form button").click();
+  if (!(await page.locator(".ask__answer").textContent())?.includes("kontrol edilmiş bir cevabı bizde yok")) fail(vp.name, "ask: an unknown question should not get an answer");
+
+  // City map: a pin shows that city and moves the photo strip
+  await page.locator(".citymap__pin", { hasText: "Padova" }).click();
+  if ((await page.locator(".citymap__info h3").textContent()) !== "Padova") fail(vp.name, "map: Padova did not open");
+  await page.waitForTimeout(900);
+  if ((await page.locator(".cities__track").evaluate((el) => el.scrollLeft)) < 50) fail(vp.name, "map: photo strip did not move");
+
   // Services: "Nasıl ilerliyoruz?" opens the steps
   const howTo = page.locator(".services__steps").first();
   await howTo.locator("summary").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
@@ -387,13 +416,92 @@ async function checkViewport(vp) {
 }
 
 
+// ---------------------------------------------------------------- /planim and /veliler
+async function checkTools(vp) {
+  const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.mobile, hasTouch: vp.mobile, locale: "tr-TR", acceptDownloads: true });
+  const page = await context.newPage();
+  const at = `araçlar ${vp.name}`;
+  page.on("console", (m) => m.type() === "error" && fail(at, `console: ${m.text()}`));
+  page.on("pageerror", (e) => fail(at, `page error: ${e.message}`));
+
+  const layout = async (name) => {
+    await page.evaluate(() => document.fonts.ready);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (overflow > 0) fail(at, `${name}: horizontal overflow ${overflow}px`);
+    if ((await page.locator("h1").count()) !== 1) fail(at, `${name}: expected one <h1>`);
+    if (vp.mobile) {
+      const small = await page.evaluate(() => [...document.querySelectorAll("main a, main button, main label, .pagebar a")].filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height < 24; }).map((el) => el.textContent.trim().slice(0, 40)));
+      for (const s of small) warn(at, `${name}: small tap target "${s}"`);
+    }
+    await page.evaluate(AXE_SOURCE);
+    const v = await page.evaluate(async () => {
+      const style = document.createElement("style");
+      style.textContent = ".section--light,.section--paper,.ticket,.parents__note{background-image:none!important}.section::after,.footer::after{display:none!important}";
+      document.head.append(style);
+      const r = await window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"], resultTypes: ["violations"] });
+      style.remove();
+      return r.violations.map((x) => `${x.id}: ${x.nodes.slice(0, 4).map((n) => `${n.target.join(" ")} ${n.any[0]?.message ?? ""}`).join(" | ")}`);
+    });
+    for (const x of v) fail(at, `${name}: a11y ${x}`);
+    await page.screenshot({ path: path.join(OUT, `${name}-${vp.name}.png`), fullPage: true });
+  };
+
+  // Planım: progress is kept after a reload, moves to another browser with the link, and can be deleted
+  await page.goto(`${base}/planim`, { waitUntil: "networkidle" });
+  await layout("planim");
+  const firstJob = page.locator(".line__stops ul label").first();
+  await firstJob.click();
+  await page.reload({ waitUntil: "networkidle" });
+  if (!(await page.locator(".line__stops ul input").first().isChecked())) fail(at, "planim: finished job was lost after a reload");
+  if (!/\b1 tanesi/.test((await page.locator(".ticket__done").textContent()) ?? "")) fail(at, "planim: ticket does not count the finished job");
+  const jobs = await page.locator(".line__stops ul > li").count();
+  await page.locator(".choice label", { hasText: "Başvurmayacağım" }).click();
+  if ((await page.locator(".line__stops ul > li").count()) >= jobs) fail(at, "planim: scholarship jobs stay when no scholarship is wanted");
+  const year = (await page.locator(".choice input[name=year]").first().getAttribute("value")) ?? "";
+  await page.goto("about:blank");
+  await page.goto(`${base}/planim#plan=yuksek-lisans.${year}.1.sinav-dil`, { waitUntil: "networkidle" });
+  if ((await page.locator(".line__stops ul input:checked").count()) !== 2) fail(at, "planim: link did not add its job to the plan here");
+  if (!(await page.locator(".choice input[value=yuksek-lisans]").isChecked())) fail(at, "planim: link did not set the level");
+
+  // Counting back: a past start is reported as late, a far one is not; the calendar file is valid
+  const date = page.locator("#back-date");
+  await page.locator(".choice label", { hasText: "CIMEA" }).click();
+  const soon = new Date(Date.now() + 12 * 864e5).toISOString().slice(0, 10);
+  await date.fill(soon);
+  if (!(await page.locator(".back__verdict[data-late]").count())) fail(at, "takvim: 12 days cannot be enough for CIMEA");
+  await date.fill(`${Number(year) + 1}-06-15`);
+  if (await page.locator(".back__verdict[data-late]").count()) fail(at, "takvim: a far deadline is shown as late");
+  const [file] = await Promise.all([page.waitForEvent("download", { timeout: 8000 }).catch(() => null), page.locator(".back__foot button").click()]);
+  const ics = file ? readFileSync(await file.path(), "utf8") : "";
+  if ((ics.match(/BEGIN:VEVENT/g) || []).length !== 5 || ics.split("\r\n").some((l) => Buffer.byteLength(l) > 75)) fail(at, "takvim: calendar file looks broken");
+
+  // The summary reaches the form on the home page
+  await page.locator(".plan-cta .btn").click();
+  await page.waitForLoadState("networkidle");
+  if (!(await page.inputValue("[name=message]")).startsWith("Planım: Yüksek lisans")) fail(at, "planim: summary did not reach the form");
+  await page.goto(`${base}/planim`, { waitUntil: "networkidle" });
+  await page.locator(".line__tool", { hasText: "Baştan" }).click();
+  await page.locator(".line__tool", { hasText: "Planı silin" }).click();
+  if (await page.locator(".line__stops ul input:checked").count()) fail(at, "planim: plan was not deleted");
+
+  // Veliler: the shared level opens as a summary; a grant lowers the budget
+  await page.goto(`${base}/veliler#sonuc=uygun`, { waitUntil: "networkidle" });
+  if (!(await page.locator(".parents__note").textContent())?.includes("Uygun görünüyor")) fail(at, "veliler: shared result not shown");
+  const without = await page.locator(".budget__total").textContent();
+  await page.locator(".budget label", { hasText: "Burs çıkarsa" }).click();
+  if ((await page.locator(".budget__total").textContent()) === without) fail(at, "veliler: grant did not change the budget");
+  await layout("veliler");
+  await context.close();
+  console.log(`✓ ${at}`);
+}
+
 // ---------------------------------------------------------------- stand-alone pages
 // 404, KVKK, accessibility statement and /yonetim: no console errors (this also catches CSP blocks) and a clean axe scan.
 async function checkOtherPages() {
   const res = await fetch(`${base}/`);
   if (!process.env.QA_URL && !(res.headers.get("content-security-policy") || "").includes("frame-ancestors 'none'")) fail("server", "Content-Security-Policy header missing on pages");
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  for (const [name, url] of [["404", "/olmayan-bir-sayfa"], ["kvkk", "/kvkk"], ["erisilebilirlik", "/erisilebilirlik"], ["rehber", "/rehber"], ["yonetim", "/yonetim"]]) {
+  for (const [name, url] of [["404", "/olmayan-bir-sayfa"], ["kvkk", "/kvkk"], ["erisilebilirlik", "/erisilebilirlik"], ["rehber", "/rehber"], ["kosullar", "/kosullar"], ["yonetim", "/yonetim"]]) {
     const page = await context.newPage();
     // "Failed to load resource" is the expected 404 status of the 404 page and the 401 of a wrong admin key.
     page.on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && fail(name, `console: ${m.text()}`));
@@ -471,9 +579,9 @@ async function checkOtherPages() {
 
 // Four viewports at a time, with the other pages alongside. Each has its own browser context, so they share
 // nothing, and most of the time is spent waiting for animations rather than on the processor.
-const queue = [...viewports];
+const queue = [...viewports.map((vp) => () => checkViewport(vp)), ...viewports.filter((vp) => ["mobile-360", "tablet-768", "desktop-1440", "zoom-200"].includes(vp.name)).map((vp) => () => checkTools(vp))];
 const worker = async () => {
-  while (queue.length) await checkViewport(queue.shift());
+  while (queue.length) await queue.shift()();
 };
 await Promise.all([checkOtherPages(), worker(), worker(), worker(), worker()]);
 

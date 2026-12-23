@@ -1,25 +1,30 @@
 # Eduto web sitesi: tüm özellikler
 
-Son güncelleme: 10 Aralık 2026
+Son güncelleme: 23 Aralık 2026
 
 ## 1. Sayfanın bölümleri (yukarıdan aşağıya)
 
 | # | Bölüm | Ne var? |
 |---|---|---|
-| 1 | **Üst menü** | Büyük çerçeveli logo, bölüm linkleri (Hizmetler, Yol Bulucu, Paketler, Süreç, Üniversiteler, Rehber, SSS), "Ön görüşme" düğmesi. Okudukça altta ince limon yeşili bir ilerleme çizgisi dolar. Mobilde tam ekran numaralı menü. |
+| 1 | **Üst menü** | Büyük çerçeveli logo, bölüm linkleri (Hizmetler, Burs Testi, Yol Bulucu, Paketler, Planım, Veliler, SSS; diğerleri mobil menüde ve alt bilgide), "Ön görüşme" düğmesi. Okudukça altta ince limon yeşili bir ilerleme çizgisi dolar. Mobilde tam ekran numaralı menü. |
 | 2 | **Giriş (hero)** | "İtalya'da … okumak bir hayal değil, bir plan." başlığı. Başlıktaki kelime birkaç kez değişir (mimarlık, mühendislik, tıp, tasarım, ekonomi) ve "üniversite"de durur. Torino fotoğrafı (kemer çerçevede), "Ücretsiz Ön Görüşme" ve "Instagram'dan yazın" düğmeleri. Altta yavaşça kayan üniversite isimleri şeridi var; durdurma düğmesi mevcut. Kasım–haziran arasında başlığın üstünde **"2027/28 başvuru dönemi"** etiketi çıkar; yıl kendiliğinden ilerler. |
+| 2b | **Burs Testi** *(yeni)* | 4 soru (kişi, gelir, ev, birikim), hepsi aralık seçerek. Hesap ISEE hesaplayıcıyla aynı yöntemi aralığın iki ucunda çalıştırır; iki uç aynı sonucu vermezse "Sınırda" der. Yanında Bilkent, Padova ve Politecnico di Torino'nun bir yıllık ücreti ölçekli çubuklarla durur. Sonuç WhatsApp'tan, resim olarak ya da bağlantıyla paylaşılır; gelir ve ev bilgisi paylaşılmaz. |
 | 3 | **Neden İtalya** | 4 madde: köklü üniversiteler, ulaşılabilir maliyet, burslar, İngilizce programlar. |
 | 4 | **Hizmetler** | 6 hizmet, her birinin çizgi ikonu var. Her kartta açılır **"Nasıl ilerliyoruz?"** bölümü 3 adımda süreci anlatır. Altta **"Neden Eduto?"** şeridinde 4 madde var: Torino'da yerinde destek, açık fiyat, resmi kaynaklar, taahhütsüz ilk görüşme. |
 | 4b | **Bir dosyanın yolculuğu** *(yeni)* | Hareketli örnek: Profil, Belgeler, Başvuru, Burs, Vize ve Varış kartlarının durumu "Sırada → Hazırlanıyor → Tamam" diye değişir. Yanındaki kayıt defterinde yapılan işler satır satır belirir. Bölüm ekrana gelince başlar; durdurma ve oynatma düğmesi var. "Temsili örnek" olduğu açıkça yazıyor. |
 | 5 | **Programlar** | Lisans / Yüksek Lisans sekmeleri: süre ve gereken belgeler. |
 | 6 | **Yol Bulucu** *(yeni)* | 4 soruluk mini test: seviye, alan, İngilizce, aylık bütçe. Sonuçta şunlar çıkar: bütçeye göre sıralanmış uygun üniversiteler; giriş sınavı, İngilizce, burs ve takvim notları; önerilen ilk paket. "Sonucu ön görüşmede konuşalım" düğmesi bu cevapları forma kendisi yazar. |
+| 6b | **Danışman Gerekli mi?** *(yeni)* | "Kendi başınıza" ve "Eduto ile" karşılaştırması, bir de her danışmana sorulması gereken 5 soru. |
 | 7 | **Paketler** | Fiyat listesi: okul ve bölüm önerisi 150 €, başvuru dosyası 200 €, burs belge kontrolü 80 €, burs başvuru desteği 250 €, vize başvuru desteği 250 €, ev ziyareti 100 €, ön görüşme ücretsiz. Her paketin altındaki "Bu paketle başlayalım" linki formu o paket seçili olarak açar. |
 | 8 | **Süreç** | 6 adımlık takvim. Bulunduğumuz aya denk gelen adımda "Şu an" rozeti çıkar. "Eylül 2027 dönemi" gibi düğmeler adımları telefon takvimine hatırlatma olarak ekleyen bir .ics dosyası indirir. |
-| 9 | **Şehirler** | Torino, Milano, Bologna, Roma, Padova, Firenze: fotoğraf, üniversiteler, burs kurumu. Kaydırmalı; okla, parmakla ya da klavyeyle gezilir. Her kartta şehre özgü bir İtalyanca kelime var (i portici, la Madonnina, le due torri…). |
+| 8b | **Planım** *(yeni, `/planim`)* | Sekiz duraklı kişisel plan: seviye, dönem ve burs seçimine göre iş listesi, ilerleme bileti, sıradaki iş. Hesap açılmaz; plan tarayıcıda saklanır, "Başka cihaza taşıyın" bağlantısıyla taşınır. Altında **"Ne zaman başlamalısınız?"**: son tarihten geriye doğru, hafta sonu, resmi tatil ve CIMEA'nın kapalı olduğu günleri atlayarak her işin en geç başlangıcını hesaplar ve takvim dosyası verir. |
+| 9 | **Şehirler** | Torino, Milano, Bologna, Roma, Padova, Firenze: fotoğraf, üniversiteler, burs kurumu. Üstte tıklanabilir **İtalya haritası** *(yeni)*: şehri seçince Türk öğrenci sayısı (2024/25), üniversiteler ve burs kurumu görünür. Kartlar kaydırmalı; okla, parmakla ya da klavyeyle gezilir. Her kartta şehre özgü bir İtalyanca kelime var (i portici, la Madonnina, le due torri…). |
 | 10 | **Üniversiteler** *(yeni)* | 9 üniversite kartı: PoliTo, UniTo, PoliMi, Statale, Bocconi, UniBo, Sapienza, UniPd, UniFi. Her kartta şehir, devlet/özel, kısa not, alanlar ve resmi site linki var. Alana göre süzülür; seçilen alanda genellikle istenen sınav da (TOLC, CEnT-S, IMAT…) gösterilir. |
 | 11 | **Bilgi Rehberi** | Başvuru, Vize, Burs, Varış, Çalışma, **Torino** *(yeni)* ve Sözlük sekmeleri. Torino sekmesinde örnek aylık bütçe tablosu (≈ 620–945 €), ulaşım, konaklama, yemek, iklim ve sosyal hayat bilgileri var. Güncel rakamlar ve her bilginin resmi kaynak linki. Her sekmenin paylaşılabilir linki var (ör. `eduto.onrender.com/#rehber-torino`). |
 | 11c | **2027/28 Başvuru Rehberi** *(yeni, `/rehber`)* | PDF rehberin tamamı ayrı bir sayfada: kritik değişiklikler, takvim tablosu, YKS ve dil şartı, giriş sınavları (CEnT-S, IMAT, ARCHED, PoliTO), apostil sırası, CIMEA ile DV karşılaştırması, DSU bursu ve ISEE parificato belgeleri, MAECI ve IYT, iDATA ücretleri ve vize kontrol listesi, oturum izni masrafları ve şehir şehir yaşam maliyeti. Telefonda tablolar kart olarak okunur. Sayfada ve Bilgi Rehberi bölümünde "PDF olarak indirin" linki var. Mobil menüden, alt bilgiden ve 404 sayfasından da açılıyor. |
 | 11b | **ISEE Hesaplayıcı** *(yöntem yenilendi)* | Hanedeki kişi sayısı, brüt maaş ve diğer gelirler, kira, birikim ve evlerin m²'si girilince tahmini ISEE parificato değerini anında gösterir. Hesap EDISU Piemonte'nin 2026/27 ISEE rehberindeki adımları izler: kira indirimi (en fazla 7.000 €), 6.000 € birikim indirimi, oturulan evde 52.500 € indirim ve kalanın 2/3'ü, m² başına 500 €, (gelir + %20 × varlık) ÷ ölçek, kur 31.12.2025 (50,4838 TL). Gelir belgesi 13. maaşı açıkça göstermiyorsa EDISU'nun eklediği bir maaşı da hesaba katar; bu soru yanıtlanınca sonuç aralık yerine tek rakam olur. EDISU eşiğiyle (26.306,25 €; ISPE 57.187,53 €) karşılaştırır, eşiğe kalan payı TL olarak yazar ve kirada kalan öğrenci için tahmini yıllık bursu verir (kız öğrenci + STEM tutarı ayrı). "Hesabın ayrıntısı" her adımı gösterir. "Burs dosyamı hazırlayalım" düğmesi sonucu ve Burs Başvuru Desteği paketini forma yazar. Rehber'in Burs sekmesinde de bağlantısı var. |
+| 11d | **Eduto'ya Sorun** *(yeni)* | Ziyaretçi Türkçe soru yazar; 25 hazır ve kontrol edilmiş cevap ile sözlük içinde arama yapılır. Her cevapta kaynak ve güncellik etiketi var. Cevabı yoksa uydurmaz, soruyu WhatsApp'tan göndermeyi önerir. Yapay zekâ kullanmaz, ücreti yoktur. |
+| 11e | **Veliler** *(yeni, `/veliler`)* | İlk yıl bütçesi hesaplayıcısı (şehir, süre, burs), masraf tablosu, aileden istenecek belgeler, güvenlik önerileri ve velilerin soruları. Burs testinden paylaşılan sonuç burada özetlenir. |
 | 12 | **SSS** | Her sorunun paylaşılabilir linki var (`/#sss-…`, "Bağlantıyı kopyala"). 12 soru ve cevap (yeni: burs ön tahmini / ISEE, Dichiarazione di Valore mı CIMEA mı) (ücretler, İtalyanca, burs şartları, İngilizce belge, vize süresi…). |
 | 13 | **Biz kimiz** | *Şu an gizli.* Ekip bilgisi girilince kendiliğinden görünür. |
 | 14 | **Öğrenci deneyimleri** *(yeni)* | *Şu an gizli.* Gerçek bir öğrenci yorumu girilince kendiliğinden görünür. Bkz. `GORSEL-PROMPTLARI-2.md`. |
@@ -107,6 +112,9 @@ Yönetim sayfası arama motorlarına kapalıdır ve anahtar olmadan hiçbir bilg
 | Ne | Dosya |
 |---|---|
 | Bütün metinler, paketler ve fiyatlar, SSS, rehber, ekip, üniversiteler, Yol Bulucu, ISEE hesaplayıcının rakamları (`iseeRules`), öğrenci yorumları | `frontend/src/content.ts` |
+| Burs testi, Eduto'ya Sorun cevapları, Planım işleri ve süreleri, Veliler sayfası, güncel kur | `frontend/src/tools-content.ts` |
+| Dini bayram tarihleri (her yıl eklenir) | `frontend/src/planner.ts` |
+| Kullanım koşulları | `frontend/public/kosullar.html` |
 | E-posta, WhatsApp, Instagram, adres, KVKK linki | `frontend/src/site.ts` |
 | KVKK metni | `frontend/public/kvkk.html` |
 | Fotoğraflar | `frontend/images-src/` klasörüne koyup `npm run images` |

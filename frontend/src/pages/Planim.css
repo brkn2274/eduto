@@ -1,0 +1,451 @@
+.plan__head {
+  display: grid;
+  gap: 40px;
+}
+.plan__intro {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.plan__setup {
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+/* Two or three options side by side */
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.choice legend {
+  padding: 0 0 8px;
+  font: 500 15px/1.3 var(--sans);
+}
+.choice label {
+  position: relative;
+  cursor: pointer;
+}
+.choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choice span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid currentColor;
+  font-size: 16px;
+}
+.choice input:checked + span {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--green-990);
+}
+.choice input:focus-visible + span {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.section--light .choice input:checked + span {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--ivory);
+}
+.section--light .choice input:focus-visible + span {
+  outline-color: var(--red);
+}
+
+/* A railway ticket, with punched notches where the stub tears off */
+.ticket {
+  position: relative;
+  align-self: center;
+  padding: clamp(24px, 4vw, 38px);
+  background-color: var(--ivory);
+  background-image: var(--tex-grain), var(--tex-fibre);
+  background-size: 220px 220px, 600px 300px;
+  color: var(--ink);
+  -webkit-mask: radial-gradient(circle 13px at 0 calc(100% - 116px), #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 13px at 100% calc(100% - 116px), #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+  mask: radial-gradient(circle 13px at 0 calc(100% - 116px), #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 13px at 100% calc(100% - 116px), #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+}
+.ticket small {
+  display: block;
+  font: 400 14px/1.4 var(--sans);
+  color: var(--ink-soft);
+}
+.ticket__route {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  font: 500 clamp(28px, 3.4vw, 42px) / 1.05 var(--serif);
+  color: var(--forest);
+}
+.ticket__route .arrow {
+  margin-bottom: 0.45em;
+  color: var(--red);
+}
+.ticket__meta {
+  margin-top: 10px;
+}
+.ticket__bar {
+  height: 10px;
+  margin-top: 22px;
+  background: rgb(var(--ink-rgb) / 0.12);
+}
+.ticket__bar span {
+  display: block;
+  height: 100%;
+  background: var(--forest);
+  transition: width 0.5s var(--ease);
+}
+.ticket__done {
+  margin-top: 8px;
+  font-weight: 500;
+}
+.ticket__next {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 116px;
+  margin: 24px 0 calc(-1 * clamp(24px, 4vw, 38px));
+  border-top: 2px dashed rgb(var(--ink-rgb) / 0.3);
+}
+.ticket__next a,
+.ticket__next span {
+  font: 500 18px/1.3 var(--sans);
+  color: var(--forest);
+}
+.ticket__next a {
+  padding-block: 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ticket__next a:focus-visible {
+  outline: 2px solid var(--red);
+}
+@media (min-width: 960px) {
+  .plan__head {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 72px;
+  }
+}
+
+/* The line: a rail on the left, one station per stop */
+.line__stops > li {
+  position: relative;
+  display: grid;
+  gap: 14px 48px;
+  padding: 0 0 44px 44px;
+}
+.line__stops > li::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 16px;
+  bottom: -16px;
+  width: 4px;
+  background: rgb(var(--ink-rgb) / 0.2);
+}
+.line__stops > li:last-child::before {
+  display: none;
+}
+.line__stops > li[data-state="done"]::before {
+  background: var(--forest);
+}
+.line__stops > li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 26px;
+  height: 26px;
+  border: 4px solid rgb(var(--ink-rgb) / 0.45);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.line__stops > li[data-state="done"]::after {
+  border-color: var(--forest);
+  background: var(--forest);
+}
+.line__stops > li[data-state="now"]::after {
+  border-color: var(--red);
+  box-shadow: 0 0 0 5px rgb(var(--red-rgb) / 0.18);
+}
+.line__name h2 {
+  font: 500 31px/1.1 var(--serif);
+  color: var(--forest);
+}
+.line__name em {
+  display: block;
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--red);
+}
+.line__name p {
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+.line__name .line__left {
+  font-weight: 500;
+  color: var(--ink);
+}
+.line__stops ul li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line-on-light);
+}
+.line__stops ul li:target {
+  background: rgb(var(--lime-rgb) / 0.35);
+}
+.line__stops label {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  padding: 14px 0;
+  cursor: pointer;
+}
+.line__stops input {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.line__box {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--forest);
+  background: #fffaf0;
+}
+input:checked + .line__box {
+  background: var(--forest) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f8ebd1' stroke-width='3'%3E%3Cpath d='M5 12.5l5 5L19.5 7'/%3E%3C/svg%3E") center / 20px no-repeat;
+}
+input:focus-visible + .line__box {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+.line__text {
+  min-width: 0;
+}
+.line__text b {
+  display: inline-block;
+  padding: 1px 8px;
+  background: rgb(var(--lime-rgb) / 0.5);
+  font: 500 14px/1.5 var(--sans);
+}
+.line__text small {
+  display: block;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+input:checked ~ .line__text > span {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+.line__stops ul a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  font-weight: 500;
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.line a:focus-visible,
+.line button:focus-visible,
+.back button:focus-visible,
+.back input:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+@media (min-width: 860px) {
+  .line__stops > li {
+    grid-template-columns: 250px 1fr;
+    padding-left: 56px;
+  }
+}
+.line__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  margin-top: 8px;
+}
+.line__tools .btn,
+.back .btn {
+  letter-spacing: 0.12em;
+}
+.line__tool {
+  min-height: 44px;
+  padding: 0 4px;
+  font-weight: 500;
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.line__confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+}
+.line__note {
+  flex-basis: 100%;
+  min-height: 28px;
+  overflow-wrap: anywhere;
+}
+
+/* Counting back */
+.back__form {
+  display: grid;
+  gap: 24px 48px;
+}
+.back__date label {
+  display: block;
+  padding-bottom: 8px;
+  font: 500 15px/1.3 var(--sans);
+}
+.back__date input {
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: #fffaf0;
+  font-size: 17px;
+}
+.back__date p {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+@media (min-width: 760px) {
+  .back__form {
+    grid-template-columns: auto 1fr;
+  }
+}
+.back__verdict {
+  margin: 32px 0 20px;
+  padding: 18px 22px;
+  background: rgb(var(--lime-rgb) / 0.4);
+}
+.back__verdict strong {
+  font: 500 clamp(24px, 3vw, 32px) / 1.2 var(--serif);
+  display: block;
+}
+.back__verdict[data-late] {
+  background: rgb(var(--red-rgb) / 0.12);
+}
+.back__table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.45;
+}
+.back__table th,
+.back__table td {
+  padding: 14px 16px 14px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line-on-light);
+}
+.back__table thead th {
+  font: 500 15px/1.3 var(--sans);
+  color: var(--ink-soft);
+}
+.back__table tbody th {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.back__table [data-late] th {
+  color: var(--red);
+}
+.back__table small {
+  display: block;
+  font: 400 14.5px/1.4 var(--sans);
+  color: var(--ink-soft);
+}
+.back__end th,
+.back__end td {
+  border: 0;
+  font-weight: 500;
+  color: var(--red);
+}
+.back__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 20px;
+}
+.back__foot p {
+  flex: 1 1 260px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+@media (max-width: 719px) {
+  .back__table,
+  .back__table tbody,
+  .back__table tr,
+  .back__table th,
+  .back__table td {
+    display: block;
+  }
+  .back__table thead {
+    display: none;
+  }
+  .back__table tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line-on-light);
+  }
+  .back__table th,
+  .back__table td {
+    padding: 0;
+    border: 0;
+  }
+  .back__table th small,
+  .back__table td[data-label] small {
+    display: inline;
+  }
+  .back__table td[data-label] {
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+}
+.plan-cta .wrap {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+}
+.plan-cta .btn {
+  white-space: normal;
+}
+@media print {
+  .plan-cta,
+  .line__tools,
+  .back__foot,
+  .plan__setup,
+  .line__stops ul a {
+    display: none !important;
+  }
+  .line__box {
+    border: 1.5px solid #17351f !important;
+  }
+}

@@ -14,7 +14,7 @@ export function Header() {
 
   // Highlight the menu item of the section in the middle of the screen
   useEffect(() => {
-    const sections = nav.map((n) => document.querySelector<HTMLElement>(n.href)).filter(Boolean) as HTMLElement[];
+    const sections = nav.filter((n) => n.href.startsWith("#")).map((n) => document.querySelector<HTMLElement>(n.href)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) if (e.isIntersecting) setCurrent(`#${e.target.id}`);

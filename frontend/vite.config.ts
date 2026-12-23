@@ -13,11 +13,13 @@ export default defineConfig({
   build: {
     target: "es2020",
     cssMinify: true,
-    // Two pages: the one-page site and the 2027/28 application guide (/rehber)
+    // The one-page site and the pages beside it: /rehber (guide), /planim (planner), /veliler (parents)
     rollupOptions: {
       input: {
         main: "index.html",
         rehber: "rehber.html",
+        planim: "planim.html",
+        veliler: "veliler.html",
       },
     },
   },

@@ -4,9 +4,9 @@ Tasarım ve içerik üzerine 200 madde, rakip sitelerin incelemesinden sonra ekl
 
 | İşaret | Anlamı | Adet |
 |---|---|---|
-| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 217 |
-| ⏳ | Sizin kararınızı veya bilginizi bekliyor | 6 |
-| 🔜 | Önerilen sonraki adım | 56 |
+| ✅ | Yapıldı ve `npm run qa` ile kontrol edildi | 227 |
+| ⏳ | Sizin kararınızı veya bilginizi bekliyor | 8 |
+| 🔜 | Önerilen sonraki adım | 57 |
 
 Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, yatay telefon, %200 yakınlaştırma) ve ek sayfalarda 0 hata, 0 uyarı; axe-core erişilebilirlik taraması temiz.
 
@@ -348,3 +348,21 @@ Son kontrol: Aralık 2026. QA sonucu 7 görünümde (360, 390, 768, 1024, 1440, 
 277. ✅ Supabase ücretsiz projeleri az kullanılınca durdurduğu için GitHub günde 3 kez veritabanını kontrol ediyor; sorun olursa e-posta gelir.
 278. ✅ `ADMIN_TOKEN` Render'da tanımlandı, `/yonetim` canlıda açık. Sayfadaki açıklama artık anahtarın Render'da nerede olduğunu söylüyor.
 279. ✅ KVKK metnine, yeni başvuruların Telegram bildirimi olarak da iletildiği eklendi (hukukçu kontrolü hâlâ öneriliyor, madde 65).
+
+## Aralık 2026: 10. tur (HeyAdmit incelemesi)
+
+heyadmit.com'un herkese açık sayfaları incelendi. Özellikler kendi metnimiz, tasarımımız ve doğrulanmış rakamlarımızla yeniden kuruldu; metin, görsel ya da kod kopyalanmadı.
+
+280. ✅ Burs Testi: 4 soruluk ön tahmin, bir yıllık ücret karşılaştırması, paylaşım kartı ve veli bağlantısı.
+281. ✅ Planım (`/planim`): kişisel iş listesi, ilerleme, başka cihaza taşıma, yazdırma. Hesap ve şifre gerekmez.
+282. ✅ Geriye doğru takvim: hafta sonu, resmi tatil ve CIMEA'nın 21 Aralık – 17 Ocak kapanışı hesaba katılır.
+283. ✅ Veliler (`/veliler`): ilk yıl bütçesi, masraflar, belgeler, güvenlik, sorular.
+284. ✅ Eduto'ya Sorun: kaynaklı ve güncellik etiketli 25 cevap; bilmediğine cevap uydurmaz.
+285. ✅ Danışman Gerekli mi?: dürüst karşılaştırma ve danışmana sorulacak 5 soru.
+286. ✅ Tıklanabilir İtalya haritası ve Türk öğrenci sayıları.
+287. ✅ Sözlüğe 5 terim: Apostil, Traduzione giurata, Universitaly, SAT, Matricola.
+288. ✅ Kullanım koşulları ve görsel kaynakları sayfası (`/kosullar`); KVKK metnine yeni araçlar eklendi. Hukukçu kontrolü önerilir.
+289. ✅ `npm run test:tools`: 8.640 aile, takvim, arama ve plan bağlantısı testi. QA yeni sayfaları 4 görünümde tarıyor.
+290. ⏳ Yapay zekâ ile serbest sohbet (HeyAdmit'teki "Sofia" gibi): ücretli bir API anahtarı ve KVKK metninde değişiklik ister. Karar sizde.
+291. ⏳ Üyelik ve giriş: öğrenci verisi saklamak, şifre sıfırlama e-postası ve ek KVKK yükümlülüğü ister. Planım şimdilik hesapsız çalışıyor.
+292. 🔜 2028 dini bayram tarihleri Diyanet yayımlayınca `planner.ts`'e eklenecek.

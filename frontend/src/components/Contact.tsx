@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { contact, pricing, proverb, upcomingTerms } from "../content";
 import { PREFILL_EVENT, type Prefill } from "./Finder";
+import { takePrefill } from "../prefill";
 import { PACKAGE_EVENT, packageLabel } from "./Pricing";
 import { emailSuggestion } from "../email";
 import { site, whatsappUrl } from "../site";
@@ -185,8 +186,7 @@ export function Contact() {
 
   // The path finder hands over its answers so nothing has to be typed twice.
   useEffect(() => {
-    const onPrefill = (e: Event) => {
-      const d = (e as CustomEvent<Prefill>).detail;
+    const apply = (d: Prefill) => {
       setForm((f) => ({
         ...f,
         level: d.level ?? f.level,
@@ -196,6 +196,10 @@ export function Contact() {
       }));
       setStatus((s) => (s === "sent" ? "idle" : s));
     };
+    const onPrefill = (e: Event) => apply((e as CustomEvent<Prefill>).detail);
+    // /planim and /veliler leave their summary for this page
+    const waiting = takePrefill();
+    if (waiting) apply(waiting);
     window.addEventListener(PREFILL_EVENT, onPrefill);
     return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
   }, []);

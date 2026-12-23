@@ -1,6 +1,6 @@
 import { timeline } from "../content";
 import { buildIcs, downloadIcs, intakesAhead } from "../ics";
-import { Heading } from "./ui/Heading";
+import { Arrow, Heading } from "./ui/Heading";
 import "./Timeline.css";
 
 /** True if the current month falls inside [from, to] (ranges may wrap past December). */
@@ -36,6 +36,11 @@ export function Timeline() {
           <div className="timeline__intro" data-reveal>
             <p className="lead">{timeline.lead}</p>
             <p className="timeline__note">{timeline.note}</p>
+            <p>
+              <a className="link" href="/planim">
+                Kendi planınızı oluşturun <Arrow />
+              </a>
+            </p>
             {intakes.length > 0 && (
               <div className="timeline__ics">
                 <p id="ics-label">Adımların başlangıcını takviminize hatırlatma olarak ekleyin:</p>
